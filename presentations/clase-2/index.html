@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 2: Especificación, Grilling y Descomposición en Tasks</title>
+  <link rel="stylesheet" href="/shared/curso.css">
+</head>
+<body class="impress-not-supported">
+  <div class="fallback-message">Tu navegador no soporta las transformaciones 3D requeridas por impress.js.</div>
+  <div id="impress" data-transition-duration="650">
+    <div id="portada" class="step" data-x="0" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-meta">Clase 2 de 4</span><span class="badge badge-theory">45m Teoría</span><span class="badge badge-lab">30m Práctica</span><span class="badge badge-qa">15–30m Dudas</span></div>
+      <h1>Especificación, Alineación (<em>Grilling</em>) y Descomposición en <em>Tasks</em></h1>
+      <p>Cómo eliminar la desalineación antes de escribir código combinando <code>/grill-me</code>, <code>/grill-with-docs</code>, <code>/to-spec</code>, <code>/to-tickets</code> y <strong><code>spec-kitty</code></strong>.</p>
+      <div class="grid-3">
+        <div class="card card-accent"><h3>45 min · Teoría</h3><p>4 modos de fallo, fricción intencional, granularidad de WPs y módulos profundos.</p></div>
+        <div class="card card-ok"><h3>30 min · Práctica</h3><p>Sesión de <em>grilling</em> + <code>spec.md</code> + <code>plan.md</code> + <code>WP01/WP02</code>.</p></div>
+        <div class="card card-warn"><h3>15–30 min · Q&amp;A</h3><p>Cómo calibrar el detalle de specs sin frenar entregas.</p></div>
+      </div>
+    
+</div>
+<div id="failure-modes" class="step" data-x="1450" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-theory">Teoría · Diagnóstico</span></div>
+      <h2>Los 4 modos de fallo según Matt Pocock</h2>
+      <div class="grid-2">
+        <div class="card card-warn"><h3>1. El agente no hizo lo que quería</h3><p>Brecha de alineación inicial. Solución: <strong><code>/grill-me</code> / <code>/grill-with-docs</code></strong> antes de codear.</p></div>
+        <div class="card card-warn"><h3>2. El agente es demasiado verboso</h3><p>Falta lenguaje compartido. Solución: <strong><code>GLOSSARY.md</code> + <code>domain-modeling</code></strong>.</p></div>
+        <div class="card card-warn"><h3>3. El código no funciona</h3><p>Falta bucle de feedback real. Solución: <strong>tipos estáticos, <code>/tdd</code>, <code>/diagnosing-bugs</code></strong>.</p></div>
+        <div class="card card-warn"><h3>4. Construimos un "Ball of Mud"</h3><p>Entropía acelerada por IA. Solución: <strong>módulos profundos (<code>codebase-design</code>)</strong> y refactor continuo.</p></div>
+      </div>
+    
+</div>
+<div id="grilling" class="step" data-x="2900" data-y="0" data-z="0" data-rotate-y="8" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-theory">Teoría · Alineación</span></div>
+      <h2>Fricción Intencional: <code>/grill-me</code> y <code>/grill-with-docs</code> → <em>Clarify</em></h2>
+      <div class="quote">"Nadie sabe exactamente lo que quiere hasta que responde las ramas difíciles del árbol de diseño."</div>
+      <ul>
+        <li>En lugar de aceptar un prompt de 2 líneas y empezar a editar archivos, <strong>obligamos al agente a entrevistarnos</strong>.</li>
+        <li>Resuelve dudas de arquitectura, casos borde, contratos de error, permisos y compatibilidad hacia atrás.</li>
+        <li>Con <code>/grill-with-docs</code>, las decisiones quedan registradas en <code>GLOSSARY.md</code> y ADRs — alimentando directamente <code>/spec-kitty.specify</code> y la fase <em>Clarify</em>.</li>
+      </ul>
+    
+</div>
+<div id="spec-precision" class="step" data-x="4350" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-theory">Teoría · Especificación</span></div>
+      <h2>Anatomía de una Spec de Alta Precisión para Agentes</h2>
+      <div class="grid-2">
+        <div class="card card-warn">
+          <h3>Spec ambigua (causa AI drift)</h3>
+          <p><em>"Agregar límites WIP por carril para evitar cuellos de botella en revisión."</em></p>
+          <ul><li>¿Aplica a <code>done</code>?</li><li>¿Qué código de error retorna?</li><li>¿Puede un tech lead sobrescribirlo?</li></ul>
+        </div>
+        <div class="card card-ok">
+          <h3>Spec ejecutable</h3>
+          <ul>
+            <li><strong>Invariantes:</strong> <code>planned</code> y <code>done</code> no tienen límite por defecto; <code>in_progress</code> y <code>for_review</code> aceptan entero &gt; 0 o <code>null</code>.</li>
+            <li><strong>Contrato:</strong> <code>moveLane()</code> lanza <code>TaskBoardError('WIP_LIMIT_EXCEEDED')</code>.</li>
+            <li><strong>Criterio verificable:</strong> test unitario determinista en <code>node --test</code>.</li>
+          </ul>
+        </div>
+      </div>
+    
+</div>
+<div id="slicing" class="step" data-x="0" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-theory">Teoría · Slicing</span></div>
+      <h2>De <code>/to-spec</code> &amp; <code>/to-tickets</code> a <em>Plan &amp; Tasks</em> (<em>Tracer Bullets</em>)</h2>
+      <ul>
+        <li><strong>Vertical Tracer Bullets:</strong> cada <code>WorkPackage</code> (<code>WP01</code>, <code>WP02</code>) atraviesa una rebanada vertical completa y verificable, en lugar de "capa DB hoy, UI la próxima semana".</li>
+        <li><strong>Granularidad óptima:</strong> lo bastante grande para tener sentido de negocio, lo bastante pequeño para caber cómodamente en la <em>Smart Zone</em> del agente.</li>
+        <li><strong>Declarar fronteras y dependencias:</strong> en <code>spec-kitty</code>, definir qué archivos toca cada <code>WP</code> evita conflictos al lanzar <em>worktrees</em> en paralelo.</li>
+      </ul>
+    
+</div>
+<div id="deep-modules" class="step" data-x="1450" data-y="980" data-z="0" data-rotate-y="-8" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-theory">Teoría · Brownfield</span></div>
+      <h2>Evitar el <em>Ball of Mud</em>: Módulos Profundos en Código Existente</h2>
+      <div class="quote">"Los mejores módulos son profundos: ofrecen mucha funcionalidad detrás de una interfaz simple." — John Ousterhout</div>
+      <ul>
+        <li><strong>En proyectos <em>brownfield</em> (Drupal/CMS, APIs, móviles):</strong> antes de generar código, el agente debe explorar qué módulo ya existe y dónde está la costura (<em>seam</em>) limpia.</li>
+        <li>Evitar que el agente cree "wrappers vacíos" o duplique helpers en cada feature nueva.</li>
+        <li>Aplicar el principio <code>codebase-design</code> en el <code>plan.md</code>: definir la interfaz pública y sus pruebas antes de implementar detalles internos.</li>
+      </ul>
+    
+</div>
+<div id="lab-2" class="step" data-x="2900" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-lab">30 min · Práctica Hands-on</span></div>
+      <h2>Laboratorio 2: Del Requerimiento Vago a <code>spec.md</code> + <code>WP01/WP02</code></h2>
+      <p><strong>Requerimiento:</strong> <em>"Soportar límites WIP por carril en mindsoft-taskboard."</em></p>
+      <ol>
+        <li><strong>10 min — Grilling:</strong> ejecuta <code>templates/skills/grill-me-sdd/SKILL.md</code> con tu agente. Cierra todas las decisiones sin generar código aún.</li>
+        <li><strong>10 min — Specify &amp; Plan:</strong> escribe <code>spec.md</code> y <code>plan.md</code> con invariantes, contratos de error y criterios de aceptación.</li>
+        <li><strong>10 min — Tasks:</strong> divide en <code>WP01</code> (guarda de límites WIP en dominio) y <code>WP02</code> (métricas de ocupación/alertas), especificando archivos y dependencias.</li>
+      </ol>
+    
+</div>
+<div id="qa-2" class="step" data-x="4350" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-qa">15–30 min · Dudas y Preguntas</span></div>
+      <h2>Preguntas guía para cerrar la Clase 2</h2>
+      <ul>
+        <li>¿Cuándo basta un <em>grilling</em> de 3 preguntas y cuándo conviene una spec formal con <code>spec-kitty</code>?</li>
+        <li>¿Cómo manejan en Mindsoft requerimientos cambiantes de clientes sin que la spec quede obsoleta a los 2 días?</li>
+        <li>¿Qué partes de sus proyectos actuales (p. ej. Drupal o APIs) sufren más por módulos superficiales o lógica duplicada?</li>
+      </ul>
+    
+</div>
+<div id="overview" class="step overview-step" data-x="2150" data-y="1050" data-scale="4.6"></div>
+  </div>
+  <div class="hud">
+    <a href="/">← Índice</a>
+    <span><strong>Clase 2</strong></span>
+    <span id="hud-counter">Slide 1 / 8</span>
+    <button id="hud-prev" type="button">← Ant</button>
+    <button id="hud-next" type="button">Sig →</button>
+    <button id="hud-overview" type="button">Mapa (O)</button>
+  </div>
+  <script src="/shared/impress.js"></script>
+  <script src="/shared/deck.js"></script>
+</body>
+</html>

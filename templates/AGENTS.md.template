@@ -1,0 +1,20 @@
+# AGENTS.md — Plantilla de Contexto Operativo
+
+> Mantén este archivo conciso (< 150 líneas). Documenta lo que el agente **no puede inferir** solo leyendo el código.
+
+## Propósito del repositorio
+- Descripción en 2–3 líneas del sistema y su arquitectura principal.
+
+## Comandos de verificación (Fuente de Verdad)
+- Instalar dependencias: `npm ci` (o comando del proyecto)
+- Tests: `npm test`
+- Chequeo de tipos / lint: `npm run typecheck && npm run lint`
+
+## Convenciones y límites arquitectónicos
+- **Módulos profundos:** mantén la lógica de negocio en `src/domain/` o `src/services/`; los adaptadores HTTP/CLI solo validan entrada y serializan salida.
+- **Idioma del dominio:** consulta `GLOSSARY.md` antes de nombrar entidades nuevas.
+- **No tocar sin aprobación explícita:** migraciones ya aplicadas, secretos, configuración de despliegue en producción.
+
+## Flujo SDD / Spec-Kitty
+- Toda funcionalidad nueva parte de una spec en `kitty-specs/<feature>/spec.md`.
+- No marques un Work Package como `for_review` sin ejecutar la suite de verificación y confirmar 0 fallos.

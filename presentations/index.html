@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic Coding para el SDLC — Presentaciones (impress.js)</title>
+  <link rel="stylesheet" href="/shared/curso.css">
+  <style>
+    body { padding: 48px 24px; }
+    .container { max-width: 1080px; margin: 0 auto; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 28px; }
+    .deck-card {
+      display: block; text-decoration: none;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      padding: 24px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .deck-card:hover { transform: translateY(-3px); border-color: #38bdf8; }
+    .deck-card h2 { font-size: 24px; margin-bottom: 10px; }
+    .deck-card p { font-size: 17px; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge-row">
+      <span class="badge badge-meta">Mindsoft × Nimblersoft</span>
+      <span class="badge badge-theory">4 Clases × 90 min</span>
+      <span class="badge badge-lab">impress.js</span>
+    </div>
+    <h1>Mejores Prácticas de Agentic Coding para el SDLC</h1>
+    <p>Presentaciones interactivas por clase. Cada sesión sigue la estructura de <strong>45 min teoría</strong> · <strong>30 min práctica</strong> · <strong>15–30 min dudas y preguntas</strong>. Usa flechas <code>←</code> / <code>→</code> o <code>O</code> para vista general.</p>
+
+    <div class="cards">
+      <a class="deck-card" href="/clase-1/">
+        <div class="badge-row"><span class="badge badge-theory">Clase 1</span></div>
+        <h2>SDLC Antes vs. Ahora, Context Engineering y Skills</h2>
+        <p>Evolución del SDLC tradicional al agéntico, 3 niveles de SDD, <code>spec-kitty</code>, Smart Zone, <code>AGENTS.md</code>, <code>GLOSSARY.md</code> y skills de Matt Pocock.</p>
+      </a>
+      <a class="deck-card" href="/clase-2/">
+        <div class="badge-row"><span class="badge badge-theory">Clase 2</span></div>
+        <h2>Especificación, Grilling y Descomposición en Tasks</h2>
+        <p>4 modos de fallo, <code>/grill-me</code> y <code>/grill-with-docs</code> hacia <em>Specify &amp; Clarify</em>, <em>Plan &amp; Tasks</em> y módulos profundos en <em>brownfield</em>.</p>
+      </a>
+      <a class="deck-card" href="/clase-3/">
+        <div class="badge-row"><span class="badge badge-theory">Clase 3</span></div>
+        <h2>Worktrees Paralelos, TDD y Verificación</h2>
+        <p>Aislamiento con <code>git worktrees</code>, carriles <code>spec-kitty</code>, <code>/tdd</code>, <code>/diagnosing-bugs</code>, subagentes, <code>/handoff</code> y límites de <em>AFK Ralph</em>.</p>
+      </a>
+      <a class="deck-card" href="/clase-4/">
+        <div class="badge-row"><span class="badge badge-theory">Clase 4</span></div>
+        <h2>Code Review en 2 Ejes, Seguridad y Mejora Continua</h2>
+        <p><code>/code-review</code> (<em>Standards</em> + <em>Spec</em>), <code>/pr</code> (<em>one-way vs. two-way doors</em>), hooks/seguridad, <code>/improve-codebase-architecture</code> y <code>/retro</code>.</p>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 3: Worktrees Paralelos, TDD y Verificación</title>
+  <link rel="stylesheet" href="/shared/curso.css">
+</head>
+<body class="impress-not-supported">
+  <div class="fallback-message">Tu navegador no soporta las transformaciones 3D requeridas por impress.js.</div>
+  <div id="impress" data-transition-duration="650">
+    <div id="portada" class="step" data-x="0" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-meta">Clase 3 de 4</span><span class="badge badge-theory">45m Teoría</span><span class="badge badge-lab">30m Práctica</span><span class="badge badge-qa">15–30m Dudas</span></div>
+      <h1>Ejecución Paralela en <em>Worktrees</em>, TDD y Bucles de Verificación</h1>
+      <p>Cómo ejecutar múltiples paquetes con seguridad usando <strong><code>git worktrees</code></strong>, <strong><code>/tdd</code></strong>, <strong><code>/diagnosing-bugs</code></strong>, <strong><code>/handoff</code></strong> y subagentes.</p>
+      <div class="grid-3">
+        <div class="card card-accent"><h3>45 min · Teoría</h3><p>Worktrees paralelos, Verification-Driven Coding, TDD, subagentes y AFK Ralph.</p></div>
+        <div class="card card-ok"><h3>30 min · Práctica</h3><p>2 worktrees simultáneos: bug hunt en <code>reopenWorkPackage</code> + feature WIP con TDD.</p></div>
+        <div class="card card-warn"><h3>15–30 min · Q&amp;A</h3><p>Conflictos de merge, costos, latencia y contexto entre sesiones.</p></div>
+      </div>
+    
+</div>
+<div id="worktrees" class="step" data-x="1450" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-theory">Teoría · Paralelismo Seguro</span></div>
+      <h2><em>Git Worktrees</em> y Carriles en <code>spec-kitty</code></h2>
+      <p>Flujo operativo: <code>planned → in_progress → for_review → approved → done</code></p>
+      <div class="grid-2">
+        <div class="card card-ok">
+          <h3>Por qué usar worktrees</h3>
+          <ul>
+            <li>Cada agente opera en su propio directorio y rama (<code>.worktrees/wp01</code>, <code>.worktrees/wp02</code>) compartiendo el historial Git.</li>
+            <li>Cero colisiones de archivos sin commitear o pruebas cruzadas mientras corren en paralelo.</li>
+          </ul>
+        </div>
+        <div class="card card-warn">
+          <h3>Zonas de riesgo en paralelo</h3>
+          <ul>
+            <li><strong>Migraciones de DB y lockfiles:</strong> numerar/ordenar secuencialmente o centralizar en un solo paquete integrador.</li>
+            <li><strong>Archivos compartidos (<code>types.ts</code>, índices):</strong> definir contratos primero en <code>WP01</code> antes de paralelizar dependientes.</li>
+          </ul>
+        </div>
+      </div>
+    
+</div>
+<div id="verification-tdd" class="step" data-x="2900" data-y="0" data-z="0" data-rotate-y="8" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-theory">Teoría · Verification-Driven Coding</span></div>
+      <h2>Bucle <code>/tdd</code> (<em>Red → Green → Refactor</em>) como Ancla del Agente</h2>
+      <div class="quote">"La velocidad de tu feedback determinista es el límite real de velocidad con agentes."</div>
+      <ul>
+        <li><strong>Sin tests:</strong> el agente "cree" que funciona y te traslada el debugging a ti.</li>
+        <li><strong>Con <code>/tdd</code>:</strong> 1) escribir test que falle por la razón correcta (<em>Red</em>), 2) implementación mínima para pasarlo (<em>Green</em>), 3) limpiar duplicación manteniendo todo en verde (<em>Refactor</em>).</li>
+        <li><strong>Regla de oro:</strong> nunca relajar ni borrar aserciones existentes para "hacer pasar" el test; toda verificación debe correr después de la última edición.</li>
+      </ul>
+    
+</div>
+<div id="diagnosing-bugs" class="step" data-x="4350" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-theory">Teoría · Debugging Disciplinado</span></div>
+      <h2>Protocolo <code>/diagnosing-bugs</code> (Cero Adivinanzas)</h2>
+      <ol>
+        <li><strong>Reproducir en rojo:</strong> crear un caso mínimo determinista que falle exactamente por el bug reportado.</li>
+        <li><strong>Minimizar y aislar:</strong> acotar módulo, entrada exacta y estado previo.</li>
+        <li><strong>Formular hipótesis</strong> basada en evidencia leída, no en memoria.</li>
+        <li><strong>Instrumentar si hace falta</strong> y confirmar la causa raíz.</li>
+        <li><strong>Corregir y dejar test de regresión</strong> permanente antes de pasar a <em>For Review</em>.</li>
+      </ol>
+    
+</div>
+<div id="subagents-handoff" class="step" data-x="0" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-theory">Teoría · Orquestación y Contexto</span></div>
+      <h2>Subagentes, <code>/handoff</code> y Bucles Autónomos (<em>AFK Ralph</em>)</h2>
+      <div class="grid-2">
+        <div class="card card-accent">
+          <h3>Subagentes y <code>/handoff</code></h3>
+          <ul>
+            <li><strong>Subagentes:</strong> delegar exploración amplia o revisión independiente sin contaminar la ventana principal.</li>
+            <li><strong><code>/handoff</code>:</strong> cuando una sesión se acerca al límite útil, resumir estado, decisiones y siguiente paso exacto para una sesión limpia.</li>
+          </ul>
+        </div>
+        <div class="card card-warn">
+          <h3><em>AFK Ralph</em>: cuándo sí y cuándo no</h3>
+          <ul>
+            <li><strong>Sí funciona:</strong> backlog atómico bien especificado + suite de tests/tipos fuerte + contexto fresco en cada iteración.</li>
+            <li><strong>No funciona:</strong> specs ambiguas, UI subjetiva sin verificador o bases sin tests (acelera <em>AI slop</em> sin supervisión).</li>
+          </ul>
+        </div>
+      </div>
+    
+</div>
+<div id="lab-3" class="step" data-x="1450" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-lab">30 min · Práctica Hands-on</span></div>
+      <h2>Laboratorio 3: Dos Worktrees Paralelos + Bug Hunt + TDD</h2>
+      <pre>git worktree add .worktrees/wp01-wip-guard -b feat/wp01-wip-guard
+git worktree add .worktrees/wp02-fix-reopen -b fix/wp02-reopen-bug</pre>
+      <ol>
+        <li><strong>Worktree A (<code>wp02-fix-reopen</code>):</strong> aplica <code>/diagnosing-bugs</code> sobre <code>reopenWorkPackage()</code> en <code>src/task-service.mjs</code> (reproduce en rojo el reinicio de <code>reviewNotes</code> / falta de validación de carril / <code>reopenCount</code>, corrige y verifica).</li>
+        <li><strong>Worktree B (<code>wp01-wip-guard</code>):</strong> implementa con <code>/tdd</code> el límite WIP especificado en la Clase 2.</li>
+        <li><strong>Cierre:</strong> genera un <code>HANDOFF.md</code> breve e inspecciona <code>git diff</code> antes de pasar ambos a <em>For Review</em>.</li>
+      </ol>
+    
+</div>
+<div id="qa-3" class="step" data-x="2900" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-qa">15–30 min · Dudas y Preguntas</span></div>
+      <h2>Preguntas guía para cerrar la Clase 3</h2>
+      <ul>
+        <li>¿En qué casos del día a día de Mindsoft conviene lanzar 2–3 worktrees en paralelo y cuándo es mejor ir secuencial?</li>
+        <li>¿Qué herramientas de verificación les faltan hoy en sus proyectos (p. ej. seeds de DB local, tests de integración, smoke tests)?</li>
+        <li>¿Cómo controlan el costo y latencia cuando usan subagentes o iteraciones repetidas?</li>
+      </ul>
+    
+</div>
+<div id="overview" class="step overview-step" data-x="2150" data-y="1050" data-scale="4.6"></div>
+  </div>
+  <div class="hud">
+    <a href="/">← Índice</a>
+    <span><strong>Clase 3</strong></span>
+    <span id="hud-counter">Slide 1 / 7</span>
+    <button id="hud-prev" type="button">← Ant</button>
+    <button id="hud-next" type="button">Sig →</button>
+    <button id="hud-overview" type="button">Mapa (O)</button>
+  </div>
+  <script src="/shared/impress.js"></script>
+  <script src="/shared/deck.js"></script>
+</body>
+</html>

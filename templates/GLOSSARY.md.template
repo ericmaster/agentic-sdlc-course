@@ -1,0 +1,11 @@
+# GLOSSARY.md — Lenguaje Ubicuo del Proyecto
+
+> Inspirado en Domain-Driven Design y `mattpocock/skills` (`/grill-with-docs` / `domain-modeling`).
+> Reduce la verbosidad del agente y evita sinónimos inconsistentes en código y specs.
+
+| Término canónico | Definición exacta | Qué NO usar (sinónimos prohibidos) |
+|---|---|---|
+| **WorkPackage** | Unidad atómica de trabajo dentro de una misión SDD con criterios de aceptación propios. | `ticketcito`, `subtask`, `item` |
+| **Lane** | Estado del ciclo de vida de un `WorkPackage` (`planned`, `in_progress`, `for_review`, `done`). | `column`, `bucket`, `step` |
+| **WipLimit** | Máximo permitido de `WorkPackage` simultáneos en un `Lane` activo. | `cap`, `quota`, `maxItems` |
+| **ReviewGate** | Conjunto de verificaciones obligatorias (tests + revisión 2 ejes) antes de pasar a `done`. | `approvalCheck`, `qaPass` |

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/configuration/",
+  "name": "agentic-sdlc-course-slides",
+  "compatibility_date": "2026-05-16",
+  "assets": {
+    "directory": "."
+  },
+  "routes": [
+    {
+      "pattern": "curso-agentic.nimblersoft.com",
+      "custom_domain": true
+    }
+  ]
+}

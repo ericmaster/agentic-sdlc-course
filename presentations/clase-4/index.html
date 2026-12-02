@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 4: Code Review en 2 Ejes, Seguridad y Mejora Continua</title>
+  <link rel="stylesheet" href="/shared/curso.css">
+</head>
+<body class="impress-not-supported">
+  <div class="fallback-message">Tu navegador no soporta las transformaciones 3D requeridas por impress.js.</div>
+  <div id="impress" data-transition-duration="650">
+    <div id="portada" class="step" data-x="0" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-meta">Clase 4 de 4</span><span class="badge badge-theory">45m Teoría</span><span class="badge badge-lab">30m Práctica</span><span class="badge badge-qa">15–30m Dudas</span></div>
+      <h1><em>Code Review</em> en Dos Ejes, Seguridad, CI/CD y Mejora Continua</h1>
+      <p>Cómo evitar la fatiga del revisor en el carril <strong>For Review</strong>, blindar seguridad con controles deterministas y cerrar el ciclo con <strong><code>/retro</code></strong>.</p>
+      <div class="grid-3">
+        <div class="card card-accent"><h3>45 min · Teoría</h3><p><code>/code-review</code> en 2 ejes, formato <code>/pr</code>, seguridad/hooks y arquitectura continua.</p></div>
+        <div class="card card-ok"><h3>30 min · Práctica</h3><p>Auditoría completa en <em>For Review</em> de los diffs de Clase 3 antes del merge.</p></div>
+        <div class="card card-warn"><h3>15–30 min · Q&amp;A</h3><p>Acuerdos de equipo y hoja de ruta de adopción en Mindsoft.</p></div>
+      </div>
+    
+</div>
+<div id="code-review-2axis" class="step" data-x="1450" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-theory">Teoría · For Review</span></div>
+      <h2><code>/code-review</code> en Dos Ejes Ortogonales (Matt Pocock)</h2>
+      <p>Separar ambos ejes (idealmente en subagentes paralelos) evita que un código "bonito" pase sin cumplir la spec.</p>
+      <div class="grid-2">
+        <div class="card card-accent">
+          <h3>Eje 1 · Spec Compliance</h3>
+          <ul>
+            <li>¿Cumple cada criterio de aceptación de <code>spec.md</code>?</li>
+            <li>¿Se cubrieron casos borde y códigos de error exactos?</li>
+            <li>¿Hay <em>scope creep</em> o tests relajados/engañados?</li>
+          </ul>
+        </div>
+        <div class="card card-ok">
+          <h3>Eje 2 · Standards &amp; Architecture</h3>
+          <ul>
+            <li>¿Hay lógica duplicada o módulos superficiales?</li>
+            <li>¿Respeta <code>AGENTS.md</code>, <code>GLOSSARY.md</code> y manejo de errores?</li>
+            <li>¿Presenta riesgos de seguridad o acoplamiento innecesario?</li>
+          </ul>
+        </div>
+      </div>
+    
+</div>
+<div id="pr-format" class="step" data-x="2900" data-y="0" data-z="0" data-rotate-y="8" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-theory">Teoría · Pull Requests</span></div>
+      <h2>Diseño de PRs de Alto Valor (<code>/pr</code>)</h2>
+      <ul>
+        <li><strong>Resumen visual mínimo:</strong> diagrama o tabla antes/después que explique la intención en 20 segundos.</li>
+        <li><strong>Evidencia verificable:</strong> salida exacta de pruebas, linters o capturas tras el último commit.</li>
+        <li><strong>Evaluación de peligro del merge:</strong>
+          <ul>
+            <li><strong>Two-way door:</strong> reversible fácilmente en minutos (feature flag, refactor interno).</li>
+            <li><strong>One-way door:</strong> migraciones destructivas, cambios de contrato público o borrados → requiere revisión humana estricta y plan de rollback.</li>
+          </ul>
+        </li>
+      </ul>
+    
+</div>
+<div id="security" class="step" data-x="4350" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-theory">Teoría · Seguridad Determinista</span></div>
+      <h2>Reglas sin Excepciones: Sistema/Hooks vs. Texto en Prompts</h2>
+      <div class="grid-2">
+        <div class="card card-warn">
+          <h3>Lo que NO basta en texto</h3>
+          <ul>
+            <li><em>"Nunca borres producción"</em> o <em>"No leas .env"</em> solo en <code>AGENTS.md</code> puede fallar bajo contexto largo o <em>prompt injection</em>.</li>
+            <li>Páginas externas, issues o PRs de terceros son <strong>datos no confiables</strong>, nunca instrucciones.</li>
+          </ul>
+        </div>
+        <div class="card card-ok">
+          <h3>Controles deterministas</h3>
+          <ul>
+            <li>Permisos y <em>deny rules</em> en el harness / sandbox, hooks de pre-commit y secretos fuera del workspace del agente.</li>
+            <li>Escaneo de secretos, validación de entradas y revisión de riesgos OWASP en CI antes del merge.</li>
+          </ul>
+        </div>
+      </div>
+    
+</div>
+<div id="retro-arch" class="step" data-x="0" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-theory">Teoría · Mejora Continua</span></div>
+      <h2>Sostener la Calidad: <code>/improve-codebase-architecture</code> y <code>/retro</code></h2>
+      <ul>
+        <li><strong><code>/improve-codebase-architecture</code>:</strong> auditoría periódica (cada pocos días) para detectar módulos que se están volviendo superficiales o difíciles de testear antes de que se vuelvan legado.</li>
+        <li><strong><code>/retro</code> y <code>spec-kitty retrospect</code>:</strong> al cerrar una misión, convertir cada fricción en una mejora permanente de:
+          <ol><li>Tests o checks automáticos (prioridad máxima),</li><li>Límites de herramientas / CI gates,</li><li><code>AGENTS.md</code> o <em>Constitution</em> (solo si hace falta).</li></ol>
+        </li>
+        <li><strong>Métricas que importan:</strong> tasa de rechazo en <em>For Review</em>, tiempo hasta merge limpio y retrabajo en producción — no líneas de código generadas.</li>
+      </ul>
+    
+</div>
+<div id="lab-4" class="step" data-x="1450" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-lab">30 min · Práctica Hands-on</span></div>
+      <h2>Laboratorio 4: Auditoría <em>For Review</em> en Dos Ejes + Retro</h2>
+      <ol>
+        <li>Toma los diffs de los dos <em>worktrees</em> de la Clase 3 (o una rama de PR con defectos).</li>
+        <li>Aplica <code>templates/skills/code-review-2axis/SKILL.md</code> y <code>templates/checklists/for-review-checklist.md</code> en dos pasadas separadas (<em>Spec</em> y <em>Standards</em>).</li>
+        <li>Redacta la descripción del PR clasificando el <em>blast radius</em> y si es <em>one-way</em> o <em>two-way door</em>.</li>
+        <li>Ejecuta una mini retrospectiva (<code>/retro</code>): documenta 1 mejora concreta para <code>AGENTS.md</code> o la suite de tests.</li>
+      </ol>
+    
+</div>
+<div id="qa-4" class="step" data-x="2900" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-qa">15–30 min · Dudas y Cierre</span></div>
+      <h2>Hoja de Ruta para Mindsoft (Preguntas de Cierre)</h2>
+      <ul>
+        <li>¿Qué 3 reglas mínimas adoptará el equipo desde mañana antes de pasar cualquier <code>WorkPackage</code> a <em>For Review</em>?</li>
+        <li>¿Qué proyecto piloto de Mindsoft servirá para consolidar <code>Constitution</code> + <code>AGENTS.md</code> + <code>GLOSSARY.md</code> + 2 skills base?</li>
+        <li>Preguntas abiertas y siguientes pasos.</li>
+      </ul>
+    
+</div>
+<div id="overview" class="step overview-step" data-x="2150" data-y="1050" data-scale="4.6"></div>
+  </div>
+  <div class="hud">
+    <a href="/">← Índice</a>
+    <span><strong>Clase 4</strong></span>
+    <span id="hud-counter">Slide 1 / 7</span>
+    <button id="hud-prev" type="button">← Ant</button>
+    <button id="hud-next" type="button">Sig →</button>
+    <button id="hud-overview" type="button">Mapa (O)</button>
+  </div>
+  <script src="/shared/impress.js"></script>
+  <script src="/shared/deck.js"></script>
+</body>
+</html>

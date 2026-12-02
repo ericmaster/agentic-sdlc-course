@@ -1,0 +1,10 @@
+{
+  "name": "mindsoft-taskboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Repositorio sandbox para las prácticas de Agentic Coding y SDD (Clases 1 a 4)",
+  "scripts": {
+    "test": "node --test"
+  }
+}
