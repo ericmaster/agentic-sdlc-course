@@ -13,72 +13,85 @@
 
       <div class="badge-row"><span class="badge badge-meta">Clase 4 de 4</span><span class="badge badge-theory">Teoría</span><span class="badge badge-lab">Práctica</span><span class="badge badge-qa">Dudas</span></div>
       <h1><em>Code Review</em> en Dos Ejes, Seguridad, CI/CD y Mejora Continua</h1>
-      <p>Cómo evitar la fatiga del revisor en el carril <strong>For Review</strong>, blindar seguridad con controles deterministas y cerrar el ciclo con <strong><code>/retro</code></strong>.</p>
+      <p>Cómo escalar la revisión humana en <strong><code>for_review</code></strong>, blindar seguridad con controles deterministas y cerrar el ciclo con <strong><code>/retro</code></strong>.</p>
       <div class="grid-3">
-        <div class="card card-accent"><h3>Teoría</h3><p><code>/code-review</code> en 2 ejes, formato <code>/pr</code>, seguridad/hooks y arquitectura continua.</p></div>
-        <div class="card card-ok"><h3>Práctica</h3><p>Auditoría completa en <em>For Review</em> de los diffs de Clase 3 antes del merge.</p></div>
-        <div class="card card-warn"><h3>Dudas y Preguntas</h3><p>Acuerdos de equipo y hoja de ruta de adopción en Mindsoft.</p></div>
+        <div class="card card-accent"><h3>Teoría</h3><p><code>/code-review</code> en 2 ejes, <code>/pr</code> con Doors, seguridad 4 capas y <code>/retro</code>.</p></div>
+        <div class="card card-ok"><h3>Práctica</h3><p>Auditoría completa en <em>for_review</em> de los diffs de Clase 3 antes del merge.</p></div>
+        <div class="card card-warn"><h3>Dudas y Cierre</h3><p>Acuerdos de equipo y hoja de ruta de adopción en Mindsoft.</p></div>
       </div>
     
 </div>
-<div id="code-review-2axis" class="step" data-x="1450" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="code-review-2axis" class="step" data-x="1460" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
 
-      <div class="badge-row"><span class="badge badge-theory">Teoría · For Review</span></div>
-      <h2><code>/code-review</code> en Dos Ejes Ortogonales (Matt Pocock)</h2>
-      <p>Separar ambos ejes (idealmente en subagentes paralelos) evita que un código "bonito" pase sin cumplir la spec.</p>
-      <div class="grid-2">
+      <div class="badge-row"><span class="badge badge-theory">Teoría · /code-review (Matt Pocock)</span></div>
+      <h2>Revisión en Dos Ejes Ortogonales (Subagentes Paralelos)</h2>
+      <div class="diagram-box">
+        <svg viewBox="0 0 940 165" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="52" width="190" height="60" rx="10" fill="#1e293b" stroke="#64748b"/>
+          <text x="115" y="78" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">PR / Diff en</text>
+          <text x="115" y="100" text-anchor="middle" fill="#7dd3fc" font-size="14">for_review</text>
+
+          <line x1="210" y1="70" x2="290" y2="48" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="210" y1="95" x2="290" y2="118" stroke="#10b981" stroke-width="2"/>
+
+          <rect x="290" y="14" width="380" height="62" rx="10" fill="#0c4a6e" stroke="#38bdf8"/>
+          <text x="480" y="39" text-anchor="middle" fill="#e0f2fe" font-size="15" font-weight="700">Eje 1 · Spec Compliance (Subagente A)</text>
+          <text x="480" y="61" text-anchor="middle" fill="#cbd5e1" font-size="13">¿Cumple spec.md? · ¿Casos borde? · ¿Scope creep?</text>
+
+          <rect x="290" y="90" width="380" height="62" rx="10" fill="#064e3b" stroke="#10b981"/>
+          <text x="480" y="115" text-anchor="middle" fill="#d1fae5" font-size="15" font-weight="700">Eje 2 · Standards &amp; Smells (Subagente B)</text>
+          <text x="480" y="137" text-anchor="middle" fill="#cbd5e1" font-size="13">CODING_STANDARDS.md · 12 Fowler Smells · Seguridad</text>
+
+          <line x1="670" y1="45" x2="735" y2="74" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="670" y1="121" x2="735" y2="92" stroke="#10b981" stroke-width="2"/>
+
+          <rect x="735" y="50" width="185" height="66" rx="10" fill="#0f172a" stroke="#f59e0b"/>
+          <text x="827" y="78" text-anchor="middle" fill="#fcd34d" font-size="14" font-weight="700">Veredicto + Fix</text>
+          <text x="827" y="100" text-anchor="middle" fill="#cbd5e1" font-size="12">Sin contaminación mutua</text>
+        </svg>
+      </div>
+      <p><em>Tip de Matt Pocock:</em> mantén <code>CODING_STANDARDS.md</code> fuera del contexto del implementador y úsalo en el revisor para no saturar la ventana al construir.</p>
+    
+</div>
+<div id="pr-format" class="step" data-x="2920" data-y="0" data-z="0" data-rotate-y="6" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-theory">Teoría · /pr (Triaje por Riesgo)</span></div>
+      <h2>Formato de PR en 3 Partes (Leído de Abajo hacia Arriba)</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Summary (Arriba)</h3>
+          <p>Visual mínimo: árbol de archivos, pseudocódigo o diagrama de flujo (estilo <code>show-me</code>) para entender la intención en 20s.</p>
+        </div>
         <div class="card card-accent">
-          <h3>Eje 1 · Spec Compliance</h3>
-          <ul>
-            <li>¿Cumple cada criterio de aceptación de <code>spec.md</code>?</li>
-            <li>¿Se cubrieron casos borde y códigos de error exactos?</li>
-            <li>¿Hay <em>scope creep</em> o tests relajados/engañados?</li>
-          </ul>
+          <h3>2. Evidence (Medio)</h3>
+          <p><strong>UI (S-tier):</strong> capturas antes/después.<br><strong>Backend (A-tier):</strong> log real del test fallando → pasando o respuesta HTTP 500→200.</p>
         </div>
-        <div class="card card-ok">
-          <h3>Eje 2 · Standards &amp; Architecture</h3>
-          <ul>
-            <li>¿Hay lógica duplicada o módulos superficiales?</li>
-            <li>¿Respeta <code>AGENTS.md</code>, <code>GLOSSARY.md</code> y manejo de errores?</li>
-            <li>¿Presenta riesgos de seguridad o acoplamiento innecesario?</li>
-          </ul>
+        <div class="card card-warn">
+          <h3>3. Merge Danger (Leer primero)</h3>
+          <p><strong>Two-Way Door:</strong> reversible con <code>git revert</code>.<br><strong>One-Way Door:</strong> <em>DROP TABLE</em>, auth, pagos, contratos públicos + <em>Blast Radius</em>.</p>
         </div>
       </div>
     
 </div>
-<div id="pr-format" class="step" data-x="2900" data-y="0" data-z="0" data-rotate-y="8" data-scale="1">
-
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Pull Requests</span></div>
-      <h2>Diseño de PRs de Alto Valor (<code>/pr</code>)</h2>
-      <ul>
-        <li><strong>Resumen visual mínimo:</strong> diagrama o tabla antes/después que explique la intención en 20 segundos.</li>
-        <li><strong>Evidencia verificable:</strong> salida exacta de pruebas, linters o capturas tras el último commit.</li>
-        <li><strong>Evaluación de peligro del merge:</strong>
-          <ul>
-            <li><strong>Two-way door:</strong> reversible fácilmente en minutos (feature flag, refactor interno).</li>
-            <li><strong>One-way door:</strong> migraciones destructivas, cambios de contrato público o borrados → requiere revisión humana estricta y plan de rollback.</li>
-          </ul>
-        </li>
-      </ul>
-    
-</div>
-<div id="security" class="step" data-x="4350" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="security" class="step" data-x="4380" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
 
       <div class="badge-row"><span class="badge badge-theory">Teoría · Seguridad Determinista</span></div>
-      <h2>Reglas sin Excepciones: Sistema/Hooks vs. Texto en Prompts</h2>
+      <h2>Por qué las Reglas en Prosa Fallan (Hooks, Sandboxing y OWASP)</h2>
       <div class="grid-2">
-        <div class="card card-warn">
-          <h3>Lo que NO basta en texto</h3>
+        <div class="card card-danger">
+          <h3>Riesgos reales con Agentes</h3>
           <ul>
-            <li><em>"Nunca borres producción"</em> o <em>"No leas .env"</em> solo en <code>AGENTS.md</code> puede fallar bajo contexto largo o <em>prompt injection</em>.</li>
-            <li>Páginas externas, issues o PRs de terceros son <strong>datos no confiables</strong>, nunca instrucciones.</li>
+            <li><strong>Indirect Prompt Injection:</strong> instrucciones ocultas en HTML/issues externos convierten al agente en <em>confused deputy</em>.</li>
+            <li><strong>Atajos de Auth:</strong> el agente simplifica firma JWT, omite verificación CSRF o expone secretos en logs.</li>
+            <li>Prohibiciones en texto (<em>"Nunca hagas push --force"</em>) se olvidan bajo contexto saturado.</li>
           </ul>
         </div>
         <div class="card card-ok">
-          <h3>Controles deterministas</h3>
+          <h3>Defensa en 4 Capas + Hooks</h3>
           <ul>
-            <li>Permisos y <em>deny rules</em> en el harness / sandbox, hooks de pre-commit y secretos fuera del workspace del agente.</li>
-            <li>Escaneo de secretos, validación de entradas y revisión de riesgos OWASP en CI antes del merge.</li>
+            <li><strong>Hooks deterministas:</strong> bloquear físicamente <code>git push main</code>, <code>reset --hard</code>, <code>clean -fd</code> con exit code ≠ 0.</li>
+            <li><strong>Sandboxing:</strong> contenedores aislados sin acceso a credenciales cloud o red de producción.</li>
+            <li><strong>One-Way Door Lock:</strong> bloqueo obligatorio de firma humana en auth, pagos o migraciones.</li>
           </ul>
         </div>
       </div>
@@ -87,40 +100,40 @@
 <div id="retro-arch" class="step" data-x="0" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
 
       <div class="badge-row"><span class="badge badge-theory">Teoría · Mejora Continua</span></div>
-      <h2>Sostener la Calidad: <code>/improve-codebase-architecture</code> y <code>/retro</code></h2>
+      <h2><code>/improve-codebase-architecture</code> y <code>/retro</code> (7 Categorías)</h2>
       <ul>
-        <li><strong><code>/improve-codebase-architecture</code>:</strong> auditoría periódica (cada pocos días) para detectar módulos que se están volviendo superficiales o difíciles de testear antes de que se vuelvan legado.</li>
-        <li><strong><code>/retro</code> y <code>spec-kitty retrospect</code>:</strong> al cerrar una misión, convertir cada fricción en una mejora permanente de:
-          <ol><li>Tests o checks automáticos (prioridad máxima),</li><li>Límites de herramientas / CI gates,</li><li><code>AGENTS.md</code> o <em>Constitution</em> (solo si hace falta).</li></ol>
+        <li><strong><code>/improve-codebase-architecture</code>:</strong> encuesta periódica ("un sondeo, no un rescate") sobre <em>locality</em>, <em>leverage</em> y <em>seams</em> para evitar que el repo derive en un <em>Ball of Mud</em>.</li>
+        <li><strong><code>/retro</code> (auditoría de sesión real):</strong> mejora el <strong>entorno del agente</strong>, priorizando en orden:
+          <ol><li>Checks deterministas (tests, lint, hooks, CI gates),</li><li>Navegación y economía de herramientas,</li><li>Eliminar líneas inútiles de <code>AGENTS.md</code> (como <em>"escribe código limpio"</em>).</li></ol>
         </li>
-        <li><strong>Métricas que importan:</strong> tasa de rechazo en <em>For Review</em>, tiempo hasta merge limpio y retrabajo en producción — no líneas de código generadas.</li>
+        <li><strong>Métricas reales:</strong> tasa de rechazo en <code>for_review</code>, retrabajo post-merge y cobertura de invariantes — no líneas generadas.</li>
       </ul>
     
 </div>
-<div id="lab-4" class="step" data-x="1450" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="lab-4" class="step" data-x="1460" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
 
       <div class="badge-row"><span class="badge badge-lab">Práctica Hands-on</span></div>
-      <h2>Laboratorio 4: Auditoría <em>For Review</em> en Dos Ejes + Retro</h2>
+      <h2>Laboratorio 4: Auditoría <code>for_review</code> en Dos Ejes + Retro</h2>
       <ol>
         <li>Toma los diffs de los dos <em>worktrees</em> de la Clase 3 (o una rama de PR con defectos).</li>
         <li>Aplica <code>templates/skills/code-review-2axis/SKILL.md</code> y <code>templates/checklists/for-review-checklist.md</code> en dos pasadas separadas (<em>Spec</em> y <em>Standards</em>).</li>
-        <li>Redacta la descripción del PR clasificando el <em>blast radius</em> y si es <em>one-way</em> o <em>two-way door</em>.</li>
-        <li>Ejecuta una mini retrospectiva (<code>/retro</code>): documenta 1 mejora concreta para <code>AGENTS.md</code> o la suite de tests.</li>
+        <li>Redacta el cuerpo del PR en 3 secciones (<em>Summary</em>, <em>Evidence</em>, <em>Two-Way vs. One-Way Door</em> + <em>Blast Radius</em>).</li>
+        <li>Ejecuta una mini retrospectiva (<code>/retro</code>): propón 1 check determinista nuevo y 1 ajuste al <code>AGENTS.md</code> o <code>Charter</code>.</li>
       </ol>
     
 </div>
-<div id="qa-4" class="step" data-x="2900" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="qa-4" class="step" data-x="2920" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
 
       <div class="badge-row"><span class="badge badge-qa">Dudas y Cierre</span></div>
       <h2>Hoja de Ruta para Mindsoft (Preguntas de Cierre)</h2>
       <ul>
-        <li>¿Qué 3 reglas mínimas adoptará el equipo desde mañana antes de pasar cualquier <code>WorkPackage</code> a <em>For Review</em>?</li>
-        <li>¿Qué proyecto piloto de Mindsoft servirá para consolidar <code>Constitution</code> + <code>AGENTS.md</code> + <code>GLOSSARY.md</code> + 2 skills base?</li>
-        <li>Preguntas abiertas y siguientes pasos.</li>
+        <li>¿Qué 3 compuertas mínimas adoptará el equipo antes de pasar cualquier <code>WorkPackage</code> a <code>for_review</code>?</li>
+        <li>¿Qué reglas actuales en texto deberían convertirse en hooks o checks de CI?</li>
+        <li>¿Qué proyecto piloto de Mindsoft consolidará <code>Charter</code> + <code>AGENTS.md</code> + <code>GLOSSARY.md</code> + 2 skills base?</li>
       </ul>
     
 </div>
-<div id="overview" class="step overview-step" data-x="2150" data-y="1050" data-scale="4.6"></div>
+<div id="overview" class="step overview-step" data-x="2190" data-y="1020" data-scale="4.7"></div>
   </div>
   <div class="hud">
     <a href="/">← Índice</a>

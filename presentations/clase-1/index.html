@@ -13,148 +13,175 @@
 
       <div class="badge-row"><span class="badge badge-meta">Clase 1 de 4</span><span class="badge badge-theory">Teoría</span><span class="badge badge-lab">Práctica</span><span class="badge badge-qa">Dudas</span></div>
       <h1>Del SDLC Tradicional al SDLC Agéntico, Context Engineering y <em>Skills</em></h1>
-      <p>Cómo cambió la ingeniería de software con agentes de código y cómo combinar <strong>Spec-Driven Development (<code>spec-kitty</code>)</strong> con <strong>skills modulares estilo Matt Pocock</strong>.</p>
+      <p>Cómo cambió la ingeniería de software con agentes autónomos y cómo potenciar <strong>SDD / <code>spec-kitty</code></strong> con <strong>skills modulares estilo Matt Pocock</strong>.</p>
       <div class="grid-3">
-        <div class="card card-accent"><h3>Teoría</h3><p>SDLC antes vs. ahora, 3 niveles de SDD, Smart Zone y anatomía de skills.</p></div>
-        <div class="card card-ok"><h3>Práctica</h3><p><code>AGENTS.md</code>, <code>GLOSSARY.md</code> y primera skill sobre <code>mindsoft-taskboard</code>.</p></div>
+        <div class="card card-accent"><h3>Diagnóstico + Teoría</h3><p>SDLC antes vs. ahora, 3 niveles de SDD, Smart Zone y anatomía de skills.</p></div>
+        <div class="card card-ok"><h3>Práctica Hands-on</h3><p><code>AGENTS.md</code>, <code>GLOSSARY.md</code> y primera skill sobre <code>mindsoft-taskboard</code>.</p></div>
         <div class="card card-warn"><h3>Dudas y Preguntas</h3><p>Fricciones reales del equipo de Mindsoft en sus repositorios.</p></div>
       </div>
     
 </div>
-<div id="sdlc-antes" class="step" data-x="1450" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="diagnostico-inicial" class="step" data-x="1460" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
 
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Fundamentos</span></div>
-      <h2>Cómo era el SDLC antes de los agentes</h2>
-      <div class="quote">"La suposición histórica del SDLC era que escribir código es lento, caro y escaso."</div>
+      <div class="badge-row"><span class="badge badge-meta">Diagnóstico Inicial</span></div>
+      <h2>Punto de partida del equipo</h2>
+      <p>Antes de entrar en teoría, alineemos cómo trabaja hoy el equipo de Mindsoft:</p>
       <div class="grid-2">
-        <div class="card">
-          <h3>Flujo lineal o por sprints humanos</h3>
+        <div class="card card-accent">
+          <h3>Uso actual de Agentes y SDD</h3>
           <ul>
-            <li>PM redacta historia → Arquitecto diseña → Dev escribe línea por línea → QA prueba al final → Ops despliega.</li>
-            <li>Los <em>handoffs</em> entre roles y la velocidad de escritura determinaban el ritmo.</li>
+            <li>¿Qué herramientas usan más (Claude Code, Codex, Cursor, Copilot, Gemini CLI)?</li>
+            <li>¿En qué nivel sienten que están usando <code>spec-kitty</code>: <em>Spec-first</em> o <em>Spec-anchored</em>?</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>PRs pequeños y locales</h3>
+        <div class="card card-warn">
+          <h3>Fricciones reales</h3>
           <ul>
-            <li>Cambios acotados a pocos archivos porque cada edición costaba esfuerzo manual.</li>
-            <li>El cuello de botella estaba en <strong>producir la implementación</strong> y el <em>boilerplate</em>.</li>
+            <li>¿Dónde pierden más tiempo hoy: al escribir specs, al corregir código generado o en <em>Code Review</em>?</li>
+            <li>¿Qué errores repite su agente aunque ya se los hayan explicado antes?</li>
           </ul>
         </div>
       </div>
     
 </div>
-<div id="sdlc-ahora" class="step" data-x="2900" data-y="0" data-z="0" data-rotate-y="8" data-scale="1">
+<div id="sdlc-antes-ahora" class="step" data-x="2920" data-y="0" data-z="0" data-rotate-y="6" data-scale="1">
 
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Cambio de Paradigma</span></div>
-      <h2>Cómo se trabaja ahora: SDLC Agéntico</h2>
-      <table>
-        <thead><tr><th>Dimensión</th><th>SDLC Tradicional</th><th>SDLC Agéntico</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Cuello de botella</strong></td><td>Velocidad de escritura y <em>boilerplate</em></td><td><strong>Especificación, verificación y revisión (Review)</strong></td></tr>
-          <tr><td><strong>Rol del ingeniero</strong></td><td>Implementador línea por línea</td><td><strong>Arquitecto, director del bucle y revisor</strong></td></tr>
-          <tr><td><strong>Testing / QA</strong></td><td>Manual o posterior al desarrollo</td><td><strong>Bucle cerrado autónomo</strong> (tests + lint + tipos antes del PR)</td></tr>
-          <tr><td><strong>Riesgo principal</strong></td><td>Entregas lentas</td><td><strong>Multiplicador de deuda técnica</strong> y fatiga del revisor</td></tr>
-        </tbody>
-      </table>
-      <p style="margin-top:16px;"><em>Principio clave:</em> los humanos definen intención, contratos y límites; los agentes ejecutan dentro del bucle.</p>
+      <div class="badge-row"><span class="badge badge-theory">Teoría · Evolución del SDLC</span></div>
+      <h2>SDLC Antes de los Agentes vs. SDLC Agéntico</h2>
+      <div class="diagram-box">
+        <svg viewBox="0 0 980 230" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="15" width="960" height="82" rx="12" fill="#1e293b" stroke="#475569"/>
+          <text x="28" y="42" fill="#94a3b8" font-size="14" font-weight="700">ANTES (SDLC TRADICIONAL — CUELLO DE BOTELLA: ESCRIBIR CÓDIGO)</text>
+          <rect x="28" y="54" width="150" height="30" rx="6" fill="#334155"/><text x="103" y="74" text-anchor="middle" fill="#e2e8f0" font-size="14">Ticket / PM</text>
+          <text x="192" y="74" fill="#64748b" font-size="18">→</text>
+          <rect x="210" y="54" width="180" height="30" rx="6" fill="#334155"/><text x="300" y="74" text-anchor="middle" fill="#e2e8f0" font-size="14">Diseño humano</text>
+          <text x="404" y="74" fill="#64748b" font-size="18">→</text>
+          <rect x="422" y="54" width="220" height="30" rx="6" fill="#7c2d12" stroke="#f97316"/><text x="532" y="74" text-anchor="middle" fill="#fed7aa" font-size="14" font-weight="700">Codear línea a línea (Lento)</text>
+          <text x="656" y="74" fill="#64748b" font-size="18">→</text>
+          <rect x="674" y="54" width="130" height="30" rx="6" fill="#334155"/><text x="739" y="74" text-anchor="middle" fill="#e2e8f0" font-size="14">PR pequeño</text>
+          <text x="818" y="74" fill="#64748b" font-size="18">→</text>
+          <rect x="836" y="54" width="115" height="30" rx="6" fill="#334155"/><text x="893" y="74" text-anchor="middle" fill="#e2e8f0" font-size="14">QA / Ops</text>
+
+          <rect x="10" y="122" width="960" height="92" rx="12" fill="#0f172a" stroke="#38bdf8"/>
+          <text x="28" y="148" fill="#7dd3fc" font-size="14" font-weight="700">AHORA (SDLC AGÉNTICO — CUELLO DE BOTELLA: SPEC, VERIFICACIÓN Y REVIEW)</text>
+          <rect x="28" y="162" width="215" height="36" rx="6" fill="#0c4a6e" stroke="#38bdf8"/><text x="135" y="185" text-anchor="middle" fill="#e0f2fe" font-size="14" font-weight="700">Spec + Contexto (Humano)</text>
+          <text x="255" y="185" fill="#38bdf8" font-size="18">→</text>
+          <rect x="272" y="162" width="245" height="36" rx="6" fill="#1e293b" stroke="#64748b"/><text x="394" y="185" text-anchor="middle" fill="#cbd5e1" font-size="14">Agente en Worktree + TDD</text>
+          <text x="529" y="185" fill="#38bdf8" font-size="18">→</text>
+          <rect x="546" y="162" width="215" height="36" rx="6" fill="#78350f" stroke="#f59e0b"/><text x="653" y="185" text-anchor="middle" fill="#fef3c7" font-size="14" font-weight="700">Review 2 Ejes + Gates</text>
+          <text x="773" y="185" fill="#38bdf8" font-size="18">→</text>
+          <rect x="790" y="162" width="160" height="36" rx="6" fill="#064e3b" stroke="#10b981"/><text x="870" y="185" text-anchor="middle" fill="#d1fae5" font-size="14" font-weight="700">Merge + Retro</text>
+        </svg>
+      </div>
+      <ul>
+        <li><strong>Inversión estructural:</strong> generar código pasó a ser rápido y barato; el valor humano se mueve a <strong>especificar intención</strong>, diseñar fronteras y gobernar el bucle.</li>
+        <li><strong>Riesgo real:</strong> PRs gigantes de miles de líneas que saturan la revisión humana y multiplican deuda técnica si no hay tests deterministas.</li>
+      </ul>
     
 </div>
-<div id="sdd-niveles" class="step" data-x="4350" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="sdd-niveles" class="step" data-x="4380" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
 
-      <div class="badge-row"><span class="badge badge-theory">Teoría · SDD</span></div>
-      <h2>Por qué SDD y los 3 niveles (Martin Fowler / Böckeler)</h2>
-      <p>Sin especificación previa, el <em>vibe coding</em> genera <em>AI drift</em>: el agente llena el código de supuestos implícitos.</p>
+      <div class="badge-row"><span class="badge badge-theory">Teoría · SDD (Martin Fowler / Böckeler)</span></div>
+      <h2>Los 3 Niveles de Spec-Driven Development y <code>spec-kitty</code></h2>
       <div class="grid-3">
-        <div class="card"><h3>1. Spec-first</h3><p>Se escribe la spec antes de codear para guiar la tarea puntual, pero luego puede quedar olvidada.</p></div>
-        <div class="card card-accent"><h3>2. Spec-anchored</h3><p>La spec vive en el repo (ej. <code>kitty-specs/</code>) y evoluciona junto con la funcionalidad y su mantenimiento.</p></div>
-        <div class="card"><h3>3. Spec-as-source</h3><p>El humano solo edita la spec; el código se regenera como artefacto derivado.</p></div>
+        <div class="card"><h3>1. Spec-first</h3><p>Spec escrita antes de codear para una tarea puntual, pero luego se archiva o queda desactualizada.</p></div>
+        <div class="card card-accent"><h3>2. Spec-anchored</h3><p>La spec vive en Git (<code>kitty-specs/</code>) y se actualiza en cada cambio posterior como fuente de verdad.</p></div>
+        <div class="card"><h3>3. Spec-as-source</h3><p>Solo se edita la spec; el código se regenera por completo como artefacto derivado (aún experimental).</p></div>
       </div>
-      <p style="margin-top:16px;"><strong>Dónde encaja <code>spec-kitty</code>:</strong> en <em>Spec-anchored</em> con gobernanza en Git: <code>charter → specify → clarify → plan → tasks → next → review → merge</code>.</p>
+      <div class="card card-ok" style="margin-top:14px;">
+        <h3><code>spec-kitty</code>: "Bright Software Factory, Not a Black Box"</h3>
+        <p>Flujo en repositorio: <code>charter → specify → clarify → plan → tasks → next → review → accept → merge</code> + retrospectiva automática. <em>Specs dicen qué construir; Charter gobierna cómo construirlo.</em></p>
+      </div>
     
 </div>
 <div id="smart-zone" class="step" data-x="0" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
 
       <div class="badge-row"><span class="badge badge-theory">Teoría · Context Engineering</span></div>
-      <h2>La <em>Smart Zone</em> vs. <em>Dumb Zone</em> del Contexto</h2>
-      <div class="grid-2">
-        <div class="card card-ok">
-          <h3>Smart Zone (&lt; ~100k tokens útiles)</h3>
-          <ul>
-            <li>Razonamiento nítido y alta obediencia a restricciones.</li>
-            <li>Contexto curado: archivos relevantes, contratos exactos y checks claros.</li>
-            <li>Reiniciar sesión (<code>/clear</code>) o hacer <code>/handoff</code> entre tareas no relacionadas.</li>
-          </ul>
+      <h2>La <em>Smart Zone</em> vs. <em>Dumb Zone</em> (Dex Horthy / Matt Pocock)</h2>
+      <div class="diagram-box">
+        <svg viewBox="0 0 940 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="25" width="440" height="90" rx="12" fill="#064e3b" stroke="#10b981"/>
+          <text x="240" y="58" text-anchor="middle" fill="#6ee7b7" font-size="18" font-weight="700">SMART ZONE (&lt; ~125k tokens útiles)</text>
+          <text x="240" y="88" text-anchor="middle" fill="#d1fae5" font-size="15">Alta precisión · Obedece reglas · Contexto curado</text>
+          <rect x="480" y="25" width="440" height="90" rx="12" fill="#7f1d1d" stroke="#ef4444"/>
+          <text x="700" y="58" text-anchor="middle" fill="#fca5a5" font-size="18" font-weight="700">DUMB ZONE (Contexto saturado / ruidoso)</text>
+          <text x="700" y="88" text-anchor="middle" fill="#fecaca" font-size="15">Olvida reglas · Alucina APIs · Repite parches rotos</text>
+          <text x="470" y="146" text-anchor="middle" fill="#94a3b8" font-size="15">Un agente sin estado solo conoce lo que está en la conversación actual → usar /clear o /handoff entre tareas.</text>
+        </svg>
+      </div>
+      <p><strong>Ejemplo típico de caída a Dumb Zone:</strong> pegar 600 líneas de logs + 3 archivos de reglas contradictorias → el agente ignora la regla de usar el logger del proyecto e inventa un `console.log` o endpoint inexistente.</p>
+    
+</div>
+<div id="tres-capas-contexto" class="step" data-x="1460" data-y="980" data-z="0" data-rotate-y="-6" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-theory">Teoría · Memoria del Repositorio</span></div>
+      <h2><code>AGENTS.md</code>, <em>Charter</em> y <code>GLOSSARY.md</code></h2>
+      <div class="grid-3">
+        <div class="card card-accent">
+          <h3><code>AGENTS.md</code> (&lt; 150 líneas)</h3>
+          <p>Solo lo que el agente <strong>no puede inferir</strong> del código: comandos exactos (<code>npm test</code>), fronteras de módulos y rutas intocables.</p>
         </div>
-        <div class="card card-warn">
-          <h3>Dumb Zone (contexto saturado)</h3>
-          <ul>
-            <li>Logs gigantes, archivos de instrucciones de 800 líneas e historial mezclado.</li>
-            <li>El agente olvida reglas del inicio, repite errores y entra en bucles destructivos.</li>
-          </ul>
+        <div class="card">
+          <h3><code>Charter</code> (<code>spec-kitty</code>)</h3>
+          <p>Gobernanza transversal del proyecto: estándares arquitectónicos, políticas de pruebas y criterios de calidad en <code>.kittify/</code>.</p>
+        </div>
+        <div class="card card-ok">
+          <h3><code>GLOSSARY.md</code> (Matt Pocock)</h3>
+          <p>Renombrado desde <code>CONTEXT.md</code> (v1.3) para cargar con precisión. Unifica el lenguaje ubicuo DDD y ahorra tokens.</p>
         </div>
       </div>
+      <pre># Ejemplo real de GLOSSARY.md:
+- ❌ "Cuando un WorkPackage vuelve de revisión porque falló algo..." (20 palabras)
+- ✅ "Al disparar ReopenTransition con ReopenReason..." (término canónico único)</pre>
     
 </div>
-<div id="agents-constitution-glossary" class="step" data-x="1450" data-y="980" data-z="0" data-rotate-y="-8" data-scale="1">
-
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Memoria del Repo</span></div>
-      <h2>Tres capas de contexto: <code>AGENTS.md</code>, <em>Constitution</em> y <code>GLOSSARY.md</code></h2>
-      <ul>
-        <li><strong><code>AGENTS.md</code> / <code>CLAUDE.md</code> (&lt; 150–200 líneas):</strong> lo que el agente <em>no puede deducir</em> leyendo código (comandos exactos, límites arquitectónicos, rutas prohibidas).</li>
-        <li><strong><em>Constitution / Charter</em> (<code>spec-kitty</code>):</strong> reglas de gobernanza y estándares transversales del proyecto que aplican a toda misión.</li>
-        <li><strong><code>GLOSSARY.md</code> (Matt Pocock / DDD):</strong> lenguaje ubicuo compartido. Reduce verbosidad del agente, unifica nombres de variables/archivos y ahorra tokens de pensamiento.</li>
-      </ul>
-    
-</div>
-<div id="matt-pocock-skills" class="step" data-x="2900" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="matt-pocock-skills" class="step" data-x="2920" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
 
       <div class="badge-row"><span class="badge badge-theory">Teoría · Matt Pocock</span></div>
       <h2>Skills Modulares (<code>mattpocock/skills</code>) + <code>spec-kitty</code> + MCP</h2>
-      <p><strong>Filosofía de Matt Pocock:</strong> skills pequeñas, editables y componibles para ingenieros reales — en lugar de ceder el control a cajas negras monolíticas.</p>
       <div class="grid-2">
         <div class="card card-accent">
           <h3>User-invoked vs. Model-invoked</h3>
           <ul>
-            <li><strong>User-invoked</strong> (<code>/grill-me</code>, <code>/to-spec</code>, <code>/retro</code>): orquestan flujos completos cuando tú lo decides.</li>
-            <li><strong>Model-invoked</strong> (<code>tdd</code>, <code>code-review</code>, <code>diagnosing-bugs</code>): disciplina reutilizable que el agente aplica cuando corresponde.</li>
+            <li><strong>User-invoked</strong> (<code>/grill-me</code>, <code>/to-spec</code>, <code>/retro</code>): tú decides cuándo orquestan un flujo. Nunca llaman a otra skill <em>user-invoked</em>.</li>
+            <li><strong>Model-invoked</strong> (<code>tdd</code>, <code>code-review</code>, <code>diagnosing-bugs</code>): disciplina reutilizable que el agente carga bajo demanda.</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>¿Cómo conviven con <code>spec-kitty</code> y MCP?</h3>
+        <div class="card card-ok">
+          <h3>Convivencia práctica</h3>
           <ul>
-            <li><code>spec-kitty</code> aporta el pipeline en Git, carriles y <em>worktrees</em>.</li>
-            <li>Las <strong>skills</strong> inyectan rigor de ingeniería en cada fase.</li>
-            <li><strong>MCP</strong> conecta al agente con herramientas externas reales (repos, DB, docs, issues).</li>
+            <li><code>spec-kitty</code> gestiona misiones, carriles y <code>.worktrees/</code> en Git.</li>
+            <li>Las <strong>skills</strong> aportan rigor de ingeniería paso a paso.</li>
+            <li><strong>MCP</strong> conecta herramientas externas (GitHub, DB, docs, navegador) sin copiar/pegar manual.</li>
           </ul>
         </div>
       </div>
     
 </div>
-<div id="lab-1" class="step" data-x="4350" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="lab-1" class="step" data-x="4380" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
 
       <div class="badge-row"><span class="badge badge-lab">Práctica Hands-on</span></div>
       <h2>Laboratorio 1: Context Engineering en <code>mindsoft-taskboard</code></h2>
       <ol>
         <li>Ingresa a <code>ejercicios/mindsoft-taskboard</code> y verifica que <code>npm test</code> pasa.</li>
-        <li>Crea un <code>AGENTS.md</code> conciso (&lt; 80 líneas) usando <code>templates/AGENTS.md.template</code> con comandos de verificación y límites de dominio.</li>
+        <li>Crea un <code>AGENTS.md</code> conciso (&lt; 80 líneas) usando <code>templates/AGENTS.md.template</code> con comandos exactos y límites de dominio.</li>
         <li>Crea <code>GLOSSARY.md</code> con 5 términos canónicos (<code>WorkPackage</code>, <code>Lane</code>, <code>WipLimit</code>, <code>ReviewGate</code>, <code>ReopenReason</code>).</li>
-        <li>Instala o adapta una skill en <code>.agents/skills/</code> y observa la diferencia de precisión en el agente antes vs. después de leer ambos archivos.</li>
+        <li>Adapta una skill en <code>.agents/skills/</code> y compara la precisión del agente con vs. sin ambos archivos.</li>
       </ol>
     
 </div>
 <div id="qa-1" class="step" data-x="0" data-y="1960" data-z="0" data-rotate-y="0" data-scale="1">
 
       <div class="badge-row"><span class="badge badge-qa">Dudas y Preguntas</span></div>
-      <h2>Preguntas guía para cerrar la Clase 1</h2>
+      <h2>Discusión abierta — Clase 1</h2>
       <ul>
-        <li>¿Qué conocimiento implícito ("tribal") en los proyectos de Mindsoft hoy obliga a corregir al agente manualmente?</li>
-        <li>¿Qué tan largos son sus archivos <code>AGENTS.md</code> / <em>Constitution</em> actuales? ¿Están empujando al agente hacia la <em>Dumb Zone</em>?</li>
-        <li>¿Qué términos del negocio de sus clientes generan más sinónimos inconsistentes en el código?</li>
+        <li>¿Qué conocimiento "tribal" en los proyectos de Mindsoft (p. ej. Drupal, APIs o deploys) obliga hoy a corregir al agente manualmente?</li>
+        <li>¿Sus archivos <code>AGENTS.md</code> o <em>Charter</em> actuales sufren de <em>instruction bloat</em>?</li>
+        <li>¿Qué términos de negocio se nombran distinto entre clientes, specs y código?</li>
       </ul>
     
 </div>
-<div id="overview" class="step overview-step" data-x="2150" data-y="1050" data-scale="4.6"></div>
+<div id="overview" class="step overview-step" data-x="2190" data-y="1020" data-scale="4.7"></div>
   </div>
   <div class="hud">
     <a href="/">← Índice</a>
