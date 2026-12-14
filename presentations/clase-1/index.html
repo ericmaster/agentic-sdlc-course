@@ -258,13 +258,13 @@
 <div id="lab-1" class="step" data-x="1460" data-y="1960" data-z="0" data-rotate-y="0" data-scale="1">
 
       <div class="badge-row"><span class="badge badge-lab">Práctica Hands-on</span></div>
-      <h2>Laboratorio 1: Context Engineering + Primera Skill</h2>
+      <h2>Laboratorio 1: Context Engineering + Skill Agéntica vs. Matt Pocock</h2>
       <ol>
         <li><strong>Baseline (SIN contexto):</strong> corre <code>npm test</code> y lanza el prompt <em>"Propón cómo agregar una regla de validación cuando una tarea cambia de estado"</em> antes de crear archivos. Observa cómo adivina e inventa sinónimos.</li>
-        <li><strong>Crea <code>AGENTS.md</code> (&lt; 80 líneas):</strong> reglas globales siempre activas y comando <code>npm test</code>.</li>
-        <li><strong>Crea <code>GLOSSARY.md</code>:</strong> 5 términos canónicos (<code>WorkPackage</code>, <code>Lane</code>, <code>WipLimit</code>, <code>ReviewGate</code>, <code>ReopenReason</code>) + sinónimos prohibidos.</li>
-        <li><strong>Skill bajo demanda (<code>.agents/skills/grill-me-sdd/SKILL.md</code>):</strong> saca el procedimiento de entrevista fuera de <code>AGENTS.md</code> para cuidar la <em>Smart Zone</em> (queda lista para Clase 2).</li>
-        <li><strong>Comparativa en <code>/clear</code>:</strong> repite el mismo prompt en sesión fresca invocando la skill y compara con el Paso 1.</li>
+        <li><strong>Crea <code>AGENTS.md</code> (&lt; 80 líneas) y <code>GLOSSARY.md</code>:</strong> reglas siempre activas (<code>npm test</code>, fronteras de dominio) + 5 términos canónicos (<code>WorkPackage</code>, <code>Lane</code>, <code>WipLimit</code>, <code>ReviewGate</code>, <code>ReopenReason</code>) y sinónimos prohibidos.</li>
+        <li><strong>Crea la skill de forma agéntica (<code>.agents/skills/grill-me-sdd/SKILL.md</code>):</strong> pide a tu agente (<code>agy</code> / <code>claude</code> / <code>codex</code> / <code>opencode</code>) que genere la skill (entrevista SDD <em>user-invoked</em>, usa <code>GLOSSARY.md</code>, prohibido codear antes de cerrar decisiones).</li>
+        <li><strong>Instala y contrasta con <code>mattpocock/skills</code>:</strong> ejecuta <code>npx skills@latest add mattpocock/skills</code> (ej. <code>grill-me</code>) y compara frontmatter, concisión, <em>decision frontier</em> con recomendación y ahorro en la <em>Smart Zone</em>.</li>
+        <li><strong>Comparativa en <code>/clear</code>:</strong> repite el mismo prompt del Paso 1 en sesión fresca invocando la skill y contrasta contra el Baseline.</li>
       </ol>
     
 </div>
