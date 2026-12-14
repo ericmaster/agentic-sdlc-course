@@ -9,13 +9,15 @@
 4. Aplicar principios de **Matt Pocock (`mattpocock/skills`)**: mantener al agente en la *Smart Zone*, definir lenguaje ubicuo (`GLOSSARY.md`) y diseñar skills modulares (*user-invoked* vs. *model-invoked*).
 
 ## Práctica (40 min): Context Engineering y Primera Skill
-Trabaja dentro de `ejercicios/mindsoft-taskboard/`:
+Inicializa primero el ejercicio **fuera** de `agentic-sdlc-course` para que el agente no suba a `templates/`, `clases/` o spoilers de ejercicios futuros y solo vea el contexto que tú le des:
 
-1. **Baseline (repo limpio, SIN `AGENTS.md`, `GLOSSARY.md` ni skill):**
+1. **Bootstrap aislado + Baseline (repo limpio, SIN `AGENTS.md`, `GLOSSARY.md` ni skill):**
    ```bash
-   cd ejercicios/mindsoft-taskboard
+   ./scripts/bootstrap-lab.sh
+   cd ~/mindsoft-taskboard-lab
    npm test
    ```
+   *(Si necesitas reiniciar desde cero usa `./scripts/bootstrap-lab.sh --force`.)*
    Lanza a tu agente un prompt intencionalmente ambiguo (sin crear aún archivos de contexto):
    > *"Propón cómo agregar una regla de validación cuando una tarea cambia de estado."*
    Observa y anota qué hace: ¿adivina requisitos?, ¿inventa sinónimos (`status`, `column`, `ticket`)?, ¿salta directo a proponer código?

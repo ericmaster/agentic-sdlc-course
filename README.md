@@ -13,6 +13,13 @@ Material oficial para estudiantes del mini curso práctico de **4 clases (90 min
 ## Cuaderno compartido de referencia (NotebookLM)
 - **NotebookLM del curso (51 fuentes curadas):** https://notebooklm.google.com/notebook/39b3e9f5-da35-40c0-af04-989e50c60e35
 
+## Laboratorio aislado (sin spoilers ni fugas de contexto)
+Para evitar que el agente descubra `templates/`, `clases/` o el guion de ejercicios futuros dentro de `agentic-sdlc-course`, inicializa el proyecto de práctica en una carpeta separada con su propio `.git`:
+```bash
+./scripts/bootstrap-lab.sh
+cd ~/mindsoft-taskboard-lab
+```
+
 ## Programa del curso
 
 1. **[Clase 1: Del SDLC Tradicional al SDLC Agéntico, Context Engineering y Skills](clases/clase-1/README.md)**
