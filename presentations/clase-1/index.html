@@ -209,7 +209,53 @@
       </div>
     
 </div>
-<div id="lab-1" class="step" data-x="0" data-y="1960" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="mcp-vs-api" class="step" data-x="0" data-y="1960" data-z="0" data-rotate-y="6" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-theory">Teoría · MCP vs. API Tradicional</span></div>
+      <h2>MCP vs. API: No compiten, se complementan (M×N → M+N)</h2>
+      <div class="diagram-box">
+        <svg viewBox="0 0 960 118" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="mcp-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            </marker>
+          </defs>
+          <rect x="15" y="18" width="155" height="58" rx="10" fill="#0c4a6e" stroke="#38bdf8"/>
+          <text x="92" y="43" text-anchor="middle" fill="#e0f2fe" font-size="14" font-weight="700">Agente IA / Host</text>
+          <text x="92" y="63" text-anchor="middle" fill="#bae6fd" font-size="12">Intención en runtime</text>
+          <line x1="170" y1="47" x2="205" y2="47" stroke="#38bdf8" stroke-width="2" marker-end="url(#mcp-arr)"/>
+
+          <rect x="210" y="14" width="275" height="66" rx="10" fill="#064e3b" stroke="#10b981"/>
+          <text x="347" y="38" text-anchor="middle" fill="#d1fae5" font-size="14" font-weight="700">MCP Server (JSON-RPC 2.0)</text>
+          <text x="347" y="57" text-anchor="middle" fill="#a7f3d0" font-size="12">Tools · Resources · Prompts (tools/list)</text>
+          <line x1="485" y1="47" x2="520" y2="47" stroke="#38bdf8" stroke-width="2" marker-end="url(#mcp-arr)"/>
+
+          <rect x="525" y="18" width="195" height="58" rx="10" fill="#1e293b" stroke="#64748b"/>
+          <text x="622" y="43" text-anchor="middle" fill="#f1f5f9" font-size="14" font-weight="700">Lógica de Negocio</text>
+          <text x="622" y="63" text-anchor="middle" fill="#94a3b8" font-size="12">Auth · Retries · Validación</text>
+          <line x1="720" y1="47" x2="755" y2="47" stroke="#38bdf8" stroke-width="2" marker-end="url(#mcp-arr)"/>
+
+          <rect x="760" y="18" width="185" height="58" rx="10" fill="#78350f" stroke="#f59e0b"/>
+          <text x="852" y="43" text-anchor="middle" fill="#fef3c7" font-size="14" font-weight="700">API REST / gRPC / DB</text>
+          <text x="852" y="63" text-anchor="middle" fill="#fde68a" font-size="12">Ejecución determinista</text>
+
+          <text x="480" y="106" text-anchor="middle" fill="#94a3b8" font-size="13">MCP no reemplaza APIs: las envuelve con descubrimiento en runtime (5 clientes × 10 servicios: 50 integraciones → 15).</text>
+        </svg>
+      </div>
+      <table>
+        <thead><tr><th>Dimensión</th><th>API Tradicional (REST / GraphQL / gRPC)</th><th>Model Context Protocol (MCP)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Consumidor y Decisión</strong></td><td>Código determinista (<em>design-time</em>: OpenAPI/docs)</td><td>Agente IA (<em>runtime</em>: <code>tools/list</code> + JSON Schema)</td></tr>
+          <tr><td><strong>Cuándo elegirla</strong></td><td>Webhooks, <em>bulk</em>/paginación, alto volumen, &lt; 5 integraciones</td><td>Selección dinámica de herramientas y portabilidad entre hosts</td></tr>
+        </tbody>
+      </table>
+      <div class="grid-2">
+        <div class="card card-ok"><h3>Buenas prácticas</h3><p>Exponer <em>Tools</em> orientadas a <strong>resultados</strong> (ej. <code>replace_customer_order</code>), no wrappers 1:1 de endpoints. Usar patrón híbrido.</p></div>
+        <div class="card card-danger"><h3>Trampas: Token Bloat y Seguridad</h3><p>Cargar 40+ schemas en <code>tools/list</code> consume <strong>4×–32× más tokens</strong> (empuja a la <em>Dumb Zone</em>). Credenciales siempre fuera del contexto.</p></div>
+      </div>
+    
+</div>
+<div id="lab-1" class="step" data-x="1460" data-y="1960" data-z="0" data-rotate-y="0" data-scale="1">
 
       <div class="badge-row"><span class="badge badge-lab">Práctica Hands-on</span></div>
       <h2>Laboratorio 1: Context Engineering en <code>mindsoft-taskboard</code></h2>
@@ -221,7 +267,7 @@
       </ol>
     
 </div>
-<div id="qa-1" class="step" data-x="1460" data-y="1960" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="qa-1" class="step" data-x="2920" data-y="1960" data-z="0" data-rotate-y="0" data-scale="1">
 
       <div class="badge-row"><span class="badge badge-qa">Dudas y Preguntas</span></div>
       <h2>Discusión abierta — Clase 1</h2>
@@ -237,7 +283,7 @@
   <div class="hud">
     <a href="/">← Índice</a>
     <span><strong>Clase 1</strong></span>
-    <span id="hud-counter">Slide 1 / 10</span>
+    <span id="hud-counter">Slide 1 / 11</span>
     <button id="hud-prev" type="button">← Ant</button>
     <button id="hud-next" type="button">Sig →</button>
     <button id="hud-overview" type="button">Mapa (O)</button>
