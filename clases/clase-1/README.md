@@ -11,12 +11,15 @@
 ## Práctica (40 min): Context Engineering y Primera Skill
 Trabaja dentro de `ejercicios/mindsoft-taskboard/`:
 
-1. **Inspecciona el proyecto:**
+1. **Baseline (repo limpio, SIN `AGENTS.md`, `GLOSSARY.md` ni skill):**
    ```bash
    cd ejercicios/mindsoft-taskboard
    npm test
    ```
-2. **Crea `AGENTS.md` conciso (< 80 líneas)** usando `templates/AGENTS.md.template` como guía. Incluye comandos de verificación (`npm test`), convenciones de arquitectura y reglas no inferibles del código (sin inflar con prose innecesario).
-3. **Crea `GLOSSARY.md`** con 5 términos canónicos (`WorkPackage`, `Lane`, `WipLimit`, `ReviewGate`, `ReopenReason`) para evitar verbosidad del agente.
-4. **Crea o adapta una skill modular** en `.agents/skills/` (por ejemplo `grill-me-sdd/SKILL.md`) y compárala con el *Charter* de `spec-kitty` (`/spec-kitty.charter`).
-5. **Prueba comparativa:** pídele al agente diseñar una extensión sin leer `AGENTS.md`/`GLOSSARY.md` vs. leyéndolos, y compara la precisión de nombres, rutas y comandos.
+   Lanza a tu agente un prompt intencionalmente ambiguo (sin crear aún archivos de contexto):
+   > *"Propón cómo agregar una regla de validación cuando una tarea cambia de estado."*
+   Observa y anota qué hace: ¿adivina requisitos?, ¿inventa sinónimos (`status`, `column`, `ticket`)?, ¿salta directo a proponer código?
+2. **Crea `AGENTS.md` conciso (< 80 líneas)** usando `templates/AGENTS.md.template`. Incluye solo lo siempre activo (comando `npm test`, límites de arquitectura y reglas no inferibles del código) para mantener al agente en la *Smart Zone*.
+3. **Crea `GLOSSARY.md`** con 5 términos canónicos (`WorkPackage`, `Lane`, `WipLimit`, `ReviewGate`, `ReopenReason`) y sinónimos prohibidos para evitar verbosidad.
+4. **Crea una skill bajo demanda** en `.agents/skills/grill-me-sdd/SKILL.md` (copiando/adaptando `templates/skills/grill-me-sdd/SKILL.md`). **Objetivo:** separar el procedimiento de entrevista fuera de `AGENTS.md` para no engordar todas las sesiones, activándolo solo cuando se necesita (además queda lista para la Clase 2).
+5. **Comparativa en sesión fresca (`/clear`):** abre una nueva sesión con las 3 capas cargadas, repite el mismo prompt del Paso 1 invocando la skill y contrasta la precisión del resultado.

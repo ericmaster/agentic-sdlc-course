@@ -258,12 +258,13 @@
 <div id="lab-1" class="step" data-x="1460" data-y="1960" data-z="0" data-rotate-y="0" data-scale="1">
 
       <div class="badge-row"><span class="badge badge-lab">Práctica Hands-on</span></div>
-      <h2>Laboratorio 1: Context Engineering en <code>mindsoft-taskboard</code></h2>
+      <h2>Laboratorio 1: Context Engineering + Primera Skill</h2>
       <ol>
-        <li>Ingresa a <code>ejercicios/mindsoft-taskboard</code> y verifica que <code>npm test</code> pasa.</li>
-        <li>Crea un <code>AGENTS.md</code> conciso (&lt; 80 líneas) usando <code>templates/AGENTS.md.template</code> con comandos exactos y límites de dominio.</li>
-        <li>Crea <code>GLOSSARY.md</code> con 5 términos canónicos (<code>WorkPackage</code>, <code>Lane</code>, <code>WipLimit</code>, <code>ReviewGate</code>, <code>ReopenReason</code>).</li>
-        <li>Adapta una skill en <code>.agents/skills/</code> y compara la precisión del agente con vs. sin ambos archivos.</li>
+        <li><strong>Baseline (SIN contexto):</strong> corre <code>npm test</code> y lanza el prompt <em>"Propón cómo agregar una regla de validación cuando una tarea cambia de estado"</em> antes de crear archivos. Observa cómo adivina e inventa sinónimos.</li>
+        <li><strong>Crea <code>AGENTS.md</code> (&lt; 80 líneas):</strong> reglas globales siempre activas y comando <code>npm test</code>.</li>
+        <li><strong>Crea <code>GLOSSARY.md</code>:</strong> 5 términos canónicos (<code>WorkPackage</code>, <code>Lane</code>, <code>WipLimit</code>, <code>ReviewGate</code>, <code>ReopenReason</code>) + sinónimos prohibidos.</li>
+        <li><strong>Skill bajo demanda (<code>.agents/skills/grill-me-sdd/SKILL.md</code>):</strong> saca el procedimiento de entrevista fuera de <code>AGENTS.md</code> para cuidar la <em>Smart Zone</em> (queda lista para Clase 2).</li>
+        <li><strong>Comparativa en <code>/clear</code>:</strong> repite el mismo prompt en sesión fresca invocando la skill y compara con el Paso 1.</li>
       </ol>
     
 </div>
