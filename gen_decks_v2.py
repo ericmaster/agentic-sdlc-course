@@ -103,8 +103,8 @@ Requerimiento inicial (intencionalmente ambiguo):
 > *"Queremos soportar límites WIP (Work-In-Progress) por carril en mindsoft-taskboard para que no se acumulen tareas en revisión."*
 
 1. **Sesión de Grilling (sin código):** usa tu `.agents/skills/grill-me-sdd/SKILL.md` o `/grill-with-docs` (`mattpocock/skills`). No aceptes código todavía: responde sus preguntas hasta cerrar todas las ramas de decisión (¿qué carriles?, ¿qué código de error?, ¿límite inferior al actual?, ¿comportamiento al reabrir?) y verifica si alguna decisión pasa las **3 compuertas ADR**. **No ejecutes `/clear` antes de pasar a spec.**
-2. **Especificación y Plan:** redacta `kitty-specs/001-wip-limits/spec.md` y `plan.md` (o comprime la sesión con `/to-spec`), definiendo invariantes numéricas explícitas, contrato exacto de funciones/errores (`WIP_LIMIT_EXCEEDED`, `WIP_LIMIT_BELOW_CURRENT`) y criterios de aceptación verificables con `node --test` (cerrando el *testing gap*).
-3. **Slicing en Work Packages:** divide en 2 rebanadas verticales independientes (`WP01`: guarda WIP en `moveLane` y `reopenWorkPackage` + tests; `WP02`: métricas de ocupación por carril + tests, `Blocked by: WP01`), aplicando la prueba de fuego: *"¿Qué puedo demostrar en vivo al terminar este WP?"*.
+2. **Especificación y Plan:** redacta `specs/001-wip-limits/spec.md` (o comprime la sesión con `/to-spec`), definiendo invariantes numéricas explícitas, contrato exacto de funciones/errores (`WIP_LIMIT_EXCEEDED`, `WIP_LIMIT_BELOW_CURRENT`, `INVALID_WIP_LIMIT`), un plan técnico breve (< 100 líneas) y criterios de aceptación verificables con `node --test` (cerrando el *testing gap*).
+3. **Slicing en Work Packages:** divide en 2 rebanadas verticales independientes dentro de `specs/001-wip-limits/tasks/` (`WP01.md`: guarda WIP en `moveLane` y `reopenWorkPackage` + tests; `WP02.md`: métricas de ocupación por carril + tests, `Blocked by: WP01`), aplicando la prueba de fuego: *"¿Qué puedo demostrar en vivo al terminar este WP?"*.
 """)
 
 write("clases/clase-3/README.md", """
@@ -825,9 +825,9 @@ clase2_slides = [
       <h2>Laboratorio 2: Del Requerimiento Vago a <code>spec.md</code> + <code>WP01 / WP02</code></h2>
       <p><strong>Directorio aislado:</strong> <code>cd ~/mindsoft-taskboard-lab</code> · <strong>Requerimiento:</strong> <em>"Soportar límites WIP por carril."</em></p>
       <ol>
-        <li><strong>Paso 1 — Grilling sin código:</strong> usa <code>.agents/skills/grill-me-sdd/SKILL.md</code> o <code>/grill-with-docs</code>. Cierra carriles, errores y reapertura; evalúa si alguna decisión pasa las <strong>3 compuertas ADR</strong>. (No hagas <code>/clear</code> aún).</li>
-        <li><strong>Paso 2 — Specify &amp; Plan:</strong> escribe <code>kitty-specs/001-wip-limits/spec.md</code> y <code>plan.md</code> con invariantes numéricas, <code>WIP_LIMIT_EXCEEDED</code> y pruebas deterministas (cierra el <em>testing gap</em>).</li>
-        <li><strong>Paso 3 — Tasks (Tracer Bullets):</strong> divide en <code>WP01</code> (guarda WIP + tests) y <code>WP02</code> (métricas, <code>Blocked by: WP01</code>), declarando archivos tocados y qué se demuestra en cada uno.</li>
+        <li><strong>Paso 1 — Grilling sin código:</strong> usa <code>.agents/skills/grill-me-sdd/SKILL.md</code> o <code>/grill-with-docs</code>. Cierra carriles, errores y reapertura; evalúa las <strong>3 compuertas ADR</strong>. (No hagas <code>/clear</code> aún).</li>
+        <li><strong>Paso 2 — Specify &amp; Plan (Markdown directo / <code>/to-spec</code>):</strong> crea <code>specs/001-wip-limits/spec.md</code> con invariantes numéricas, <code>WIP_LIMIT_EXCEEDED</code>, plan breve (&lt; 100 líneas) y pruebas deterministas (cierra el <em>testing gap</em>).</li>
+        <li><strong>Paso 3 — Tasks (Tracer Bullets):</strong> divide en <code>specs/001-wip-limits/tasks/WP01.md</code> (guarda WIP + tests) y <code>WP02.md</code> (métricas, <code>Blocked by: WP01</code>), declarando qué se demuestra en vivo en cada uno.</li>
       </ol>
     """},
     {"id": "qa-2", "html": """
