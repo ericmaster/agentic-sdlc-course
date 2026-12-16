@@ -13,81 +13,97 @@
 
       <div class="badge-row"><span class="badge badge-meta">Clase 2 de 4</span><span class="badge badge-theory">Teoría</span><span class="badge badge-lab">Práctica</span><span class="badge badge-qa">Dudas</span></div>
       <h1>Especificación, Alineación (<em>Grilling</em>) y Descomposición en <em>Tasks</em></h1>
-      <p>Cómo eliminar supuestos silenciosos antes de escribir código combinando <code>/grill-me</code>, <code>/grill-with-docs</code>, <code>/to-tickets</code> y <strong><code>spec-kitty</code></strong>.</p>
+      <p>Cómo eliminar supuestos silenciosos antes de codear combinando <strong>SDD</strong> (<em>Spec-Anchored</em>), <code>/grill-me</code>, <code>/grill-with-docs</code>, <code>/to-spec</code>, <code>/to-tickets</code> y <strong><code>spec-kitty</code></strong>.</p>
       <div class="grid-3">
-        <div class="card card-accent"><h3>Teoría</h3><p>4 modos de fallo, frontera de decisión, ADRs, <em>tracer bullets</em> y módulos profundos.</p></div>
-        <div class="card card-ok"><h3>Práctica</h3><p>Grilling + <code>spec.md</code> + <code>plan.md</code> + <code>WP01 / WP02</code> en <code>mindsoft-taskboard</code>.</p></div>
-        <div class="card card-warn"><h3>Dudas y Preguntas</h3><p>Calibrar rigor de specs en proyectos <em>brownfield</em> sin burocracia.</p></div>
+        <div class="card card-accent"><h3>Teoría</h3><p>3 niveles SDD y anti-patrones, 4 modos de fallo, ADRs, <em>tracer bullets</em>, RPI y módulos profundos.</p></div>
+        <div class="card card-ok"><h3>Práctica</h3><p>Grilling + <code>spec.md</code> + <code>plan.md</code> + <code>WP01 / WP02</code> en <code>~/mindsoft-taskboard-lab</code>.</p></div>
+        <div class="card card-warn"><h3>Dudas y Preguntas</h3><p>Calibrar rigor de specs en proyectos <em>brownfield</em> sin caer en burocracia.</p></div>
       </div>
     
 </div>
-<div id="failure-modes" class="step" data-x="1460" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="sdd-levels" class="step" data-x="1460" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-theory">Teoría · Niveles y Anti-patrones SDD</span></div>
+      <h2>Spec-Driven Development: Madurez y Riesgos Reales</h2>
+      <div class="grid-3">
+        <div class="card"><h3>1. Spec-First</h3><p>La spec guía la tarea inicial y luego queda congelada (<em>spec decay</em>). Ej.: AWS Kiro, Spec Kit por rama.</p></div>
+        <div class="card card-ok"><h3>2. Spec-Anchored ⭐</h3><p>La spec vive versionada con el código; todo cambio parte de ella. Ej.: <code>spec-kitty</code> y OpenSpec (deltas).</p></div>
+        <div class="card card-warn"><h3>3. Spec-As-Source</h3><p>Humanos solo editan la spec (Tessl). Riesgo alto de no-determinismo y <em>Context Rot</em>.</p></div>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="card card-danger"><h3>Anti-patrones SDD</h3><p><strong>Waterfall / Bloat:</strong> 4 historias para un bug chico (Kiro). <strong>Spec Drift:</strong> planes de 20 págs que nadie lee (<em>anti-leverage</em>).</p></div>
+        <div class="card card-warn"><h3>The Testing Gap (Bug0)</h3><p>Una spec <em>afirma</em> qué debe pasar, pero no prueba la app real. Regla: cada <em>Given/When/Then</em> se convierte en test ejecutable.</p></div>
+      </div>
+    
+</div>
+<div id="failure-modes" class="step" data-x="2920" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
 
       <div class="badge-row"><span class="badge badge-theory">Teoría · Los 4 Modos de Fallo</span></div>
       <h2>Por qué fallan los proyectos con agentes (Matt Pocock)</h2>
       <div class="grid-2">
-        <div class="card card-warn"><h3>1. El agente no hizo lo que quería</h3><p>Brecha de alineación inicial. Fix: <strong><code>/grill-me</code> / <code>/grill-with-docs</code></strong> antes de codear.</p></div>
-        <div class="card card-warn"><h3>2. El agente es demasiado verboso</h3><p>Falta vocabulario compartido. Fix: <strong><code>GLOSSARY.md</code> + <code>domain-modeling</code></strong>.</p></div>
-        <div class="card card-warn"><h3>3. El código no funciona</h3><p>Falta <em>backpressure</em> determinista. Fix: <strong>tipos estáticos, <code>/tdd</code>, <code>/diagnosing-bugs</code></strong>.</p></div>
+        <div class="card card-warn"><h3>1. El agente no hizo lo que quería</h3><p>Brecha de alineación inicial. Fix: <strong><code>/grill-me</code> → <code>/grill-with-docs</code> → <code>/to-spec</code></strong> antes de codear.</p></div>
+        <div class="card card-warn"><h3>2. El agente es demasiado verboso</h3><p>Inventa sinónimos entre sesiones. Fix: <strong><code>GLOSSARY.md</code></strong> (antes <code>CONTEXT.md</code>) + <code>domain-modeling</code>.</p></div>
+        <div class="card card-warn"><h3>3. El código no funciona</h3><p>Falta <em>backpressure</em> determinista. Fix: <strong>tipos estáticos, <code>/tdd</code>, <code>run_silent</code>, <code>/diagnosing-bugs</code></strong>.</p></div>
         <div class="card card-warn"><h3>4. Construimos un "Ball of Mud"</h3><p>Entropía acelerada por IA. Fix: <strong>módulos profundos (<code>codebase-design</code>)</strong> y refactor continuo.</p></div>
       </div>
     
 </div>
-<div id="grilling" class="step" data-x="2920" data-y="0" data-z="0" data-rotate-y="6" data-scale="1">
+<div id="grilling" class="step" data-x="4380" data-y="0" data-z="0" data-rotate-y="6" data-scale="1">
 
       <div class="badge-row"><span class="badge badge-theory">Teoría · Alineación</span></div>
-      <h2><code>/grill-me</code> vs. <code>/grill-with-docs</code> → <em>Specify &amp; Clarify</em></h2>
+      <h2><code>/grill-me</code> vs. <code>/grill-with-docs</code> → <code>/to-spec</code></h2>
       <div class="grid-2">
         <div class="card card-accent">
           <h3>Árbol de Decisiones (<em>Decision Frontier</em>)</h3>
-          <p>En lugar de adivinar, el agente calcula las preguntas pendientes cuyos prerrequisitos ya están resueltos y propone un default:</p>
+          <p><code>/grill-with-docs</code> inspecciona el repo con subagentes para no preguntar lo obvio, actualiza <code>GLOSSARY.md</code> y propone defaults:</p>
           <pre>Q1 - Persistencia del límite WIP:
 ¿Se configura en memoria por instancia o en JSON?
-→ Recomendado: en memoria (constructor/método) para mantener dominio puro.</pre>
+→ Recomendado: en memoria (mantiene dominio puro).</pre>
+          <p style="font-size:0.85em; margin-top:6px;">⚠️ <strong>Regla operativa:</strong> usa tu mejor modelo para <em>grilling</em> y <strong>no hagas <code>/clear</code></strong> antes de ejecutar <code>/to-spec</code>.</p>
         </div>
         <div class="card card-ok">
           <h3>3 Compuertas para escribir un ADR</h3>
-          <p><code>/grill-with-docs</code> inspecciona el repo, actualiza <code>GLOSSARY.md</code> y crea un ADR en <code>docs/adr/</code> <strong>solo si cumple</strong>:</p>
+          <p>Solo crea un ADR en <code>docs/adr/</code> si pasa <strong>los tres filtros</strong> (evita ruido documental):</p>
           <ol>
             <li><strong>Hard to Reverse</strong> (difícil de revertir)</li>
             <li><strong>Surprising Without Context</strong></li>
-            <li><strong>Real Trade-Off</strong> (alternativa descartada real)</li>
+            <li><strong>Real Trade-Off</strong> (alternativa viable descartada)</li>
           </ol>
         </div>
       </div>
     
 </div>
-<div id="spec-precision" class="step" data-x="4380" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="spec-precision" class="step" data-x="0" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
 
       <div class="badge-row"><span class="badge badge-theory">Teoría · Ejemplo Concreto de Fallo</span></div>
-      <h2>Qué pasa sin invariantes en la Spec (Ejemplo real: Inventario / Auth)</h2>
+      <h2>Qué pasa sin invariantes en la Spec (Inventario / Auth / E2E)</h2>
       <div class="grid-2">
         <div class="card card-danger">
           <h3>Spec ambigua → Alucinación</h3>
           <ul>
-            <li><strong>Inventario:</strong> <em>"Descontar stock al confirmar pedido"</em> → el agente genera esquema sin índices compuestos, con consultas N+1 y sin bloqueo optimista (<em>overselling</em> bajo concurrencia).</li>
-            <li><strong>Auth:</strong> <em>"Proteger endpoint con JWT"</em> → el agente inventa verificación simplificada sin validar expiración/audiencia.</li>
+            <li><strong>Inventario:</strong> <em>"Descontar stock al confirmar pedido"</em> → esquema sin índices compuestos, consultas N+1 y sin bloqueo optimista (<em>overselling</em>).</li>
+            <li><strong>Auth / 2FA:</strong> <em>"Proteger endpoint con JWT"</em> → <code>decode()</code> sin verificar firma/<code>exp</code>/<code>aud</code> ni recuperación 2FA sin móvil.</li>
           </ul>
         </div>
         <div class="card card-ok">
-          <h3>Spec ejecutable</h3>
+          <h3>Spec ejecutable + Cierre del Testing Gap</h3>
           <ul>
             <li><strong>Invariantes explícitas:</strong> <code>stock &gt;= 0</code> atómico (<code>UPDATE ... WHERE stock &gt;= qty</code>), índice <code>(sku, warehouse_id)</code>.</li>
-            <li><strong>Contratos de error exactos:</strong> código <code>WIP_LIMIT_EXCEEDED</code> / <code>409 CONFLICT</code>.</li>
-            <li><strong>Criterios verificables:</strong> test determinista asociado a cada regla.</li>
+            <li><strong>Contratos de error exactos:</strong> <code>WIP_LIMIT_EXCEEDED</code> / <code>409 CONFLICT</code> (sin suavizar números en prosa).</li>
+            <li><strong>Criterios verificables (Bug0):</strong> cada <em>Given/When/Then</em> mapeado a un test determinista.</li>
           </ul>
         </div>
       </div>
     
 </div>
-<div id="slicing" class="step" data-x="0" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="slicing" class="step" data-x="1460" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
 
       <div class="badge-row"><span class="badge badge-theory">Teoría · Vertical Tracer Bullets</span></div>
       <h2><code>/to-tickets</code> y <em>Plan → Tasks</em>: Rebanadas Verticales</h2>
       <div class="diagram-box">
         <svg viewBox="0 0 940 165" xmlns="http://www.w3.org/2000/svg">
           <rect x="20" y="18" width="420" height="128" rx="10" fill="#7f1d1d" fill-opacity="0.35" stroke="#ef4444"/>
-          <text x="230" y="42" text-anchor="middle" fill="#fca5a5" font-size="16" font-weight="700">❌ Slicing Horizontal (Prohibido)</text>
+          <text x="230" y="42" text-anchor="middle" fill="#fca5a5" font-size="16" font-weight="700">❌ Slicing Horizontal (75% retrabajo)</text>
           <rect x="40" y="54" width="380" height="22" rx="4" fill="#334155"/><text x="230" y="70" text-anchor="middle" fill="#cbd5e1" font-size="13">WP01: Todas las tablas de DB</text>
           <rect x="40" y="82" width="380" height="22" rx="4" fill="#334155"/><text x="230" y="98" text-anchor="middle" fill="#cbd5e1" font-size="13">WP02: Todos los endpoints API</text>
           <rect x="40" y="110" width="380" height="22" rx="4" fill="#334155"/><text x="230" y="126" text-anchor="middle" fill="#cbd5e1" font-size="13">WP03: Toda la UI (nada es testeable hasta el final)</text>
@@ -97,7 +113,7 @@
           <rect x="515" y="56" width="175" height="74" rx="8" fill="#0f172a" stroke="#38bdf8"/>
           <text x="602" y="80" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700">WP01: Guarda WIP</text>
           <text x="602" y="102" text-anchor="middle" fill="#cbd5e1" font-size="12">Dominio + Error + Tests</text>
-          <text x="602" y="120" text-anchor="middle" fill="#6ee7b7" font-size="12">100% verificable</text>
+          <text x="602" y="120" text-anchor="middle" fill="#6ee7b7" font-size="12">Demoable al instante</text>
           <text x="705" y="98" fill="#38bdf8" font-size="18">→</text>
           <rect x="725" y="56" width="175" height="74" rx="8" fill="#0f172a" stroke="#38bdf8"/>
           <text x="812" y="80" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700">WP02: Métricas</text>
@@ -105,41 +121,44 @@
           <text x="812" y="120" text-anchor="middle" fill="#6ee7b7" font-size="12">Cabe en Smart Zone</text>
         </svg>
       </div>
-      <p>Cada <code>WorkPackage</code> debe caber en <strong>una sola ventana de contexto fresca</strong> (&lt; 140k tokens) y declarar archivos tocados y aristas <code>Blocked by</code>.</p>
-    
-</div>
-<div id="deep-modules-brownfield" class="step" data-x="1460" data-y="980" data-z="0" data-rotate-y="-6" data-scale="1">
-
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Brownfield &amp; Módulos Profundos</span></div>
-      <h2>El Dilema <em>Brownfield</em> y Módulos Profundos (Ousterhout)</h2>
-      <div class="quote">"Los mejores módulos son profundos: mucha funcionalidad encapsulada detrás de una interfaz simple y testeable."</div>
       <ul>
-        <li><strong>Dilema <em>Brownfield</em>:</strong> en repos existentes (p. ej. Drupal o APIs heredadas), no documentes todo el sistema antes de empezar; especifica solo el <strong>delta</strong> de comportamiento y explora primero el módulo existente.</li>
-        <li><strong>Vocabulario compartido (<code>codebase-design</code>):</strong> <em>Locality</em> (mantener lógica relacionada junta), <em>Leverage</em> (una interfaz simple cubre muchos casos) y <em>Seam</em> (costura limpia donde insertar pruebas).</li>
-        <li>Para refactors grandes: usar patrón <strong>expand–contract</strong> para mantener CI siempre en verde.</li>
+        <li><strong>Prueba de fuego:</strong> <em>"¿Qué puedo demostrar en vivo cuando termine este ticket?"</em> Si no hay respuesta, es horizontal.</li>
+        <li><strong>Enrutamiento por contexto:</strong> &gt;60% libre y 1 módulo → <code>/implement</code> directo; contexto lleno → <code>/to-spec</code> → <code>/clear</code>; 4+ tickets → <code>/to-tickets</code> + worktrees.</li>
       </ul>
     
 </div>
-<div id="lab-2" class="step" data-x="2920" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="deep-modules-brownfield" class="step" data-x="2920" data-y="980" data-z="0" data-rotate-y="-6" data-scale="1">
+
+      <div class="badge-row"><span class="badge badge-theory">Teoría · Brownfield, RPI &amp; Módulos Profundos</span></div>
+      <h2>El Dilema <em>Brownfield</em>, RPI y Módulos Profundos (Ousterhout)</h2>
+      <div class="quote">"Los mejores módulos son profundos: mucha funcionalidad encapsulada detrás de una interfaz simple y testeable."</div>
+      <ul>
+        <li><strong>Brownfield sin burocracia:</strong> especifica solo el <strong>delta</strong> (<code>ADDED / MODIFIED / REMOVED</code> como en OpenSpec) y separa <strong>Research–Plan–Implement (RPI)</strong>: investiga el código con preguntas objetivas antes de contaminar el contexto con la solución.</li>
+        <li><strong>Alineación humana:</strong> es viable revisar <strong>200 líneas de plan</strong> antes de codear; nadie revisa bien 2.000 líneas de código en una PR.</li>
+        <li><strong><code>codebase-design</code> + <code>expand–contract</code>:</strong> cuida <em>Locality</em>, <em>Leverage</em> y <em>Seam</em>; en refactors grandes, expande interfaz → migra → contrae manteniendo CI en verde.</li>
+      </ul>
+    
+</div>
+<div id="lab-2" class="step" data-x="4380" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
 
       <div class="badge-row"><span class="badge badge-lab">Práctica Hands-on</span></div>
       <h2>Laboratorio 2: Del Requerimiento Vago a <code>spec.md</code> + <code>WP01 / WP02</code></h2>
-      <p><strong>Requerimiento:</strong> <em>"Soportar límites WIP por carril en mindsoft-taskboard."</em></p>
+      <p><strong>Directorio aislado:</strong> <code>cd ~/mindsoft-taskboard-lab</code> · <strong>Requerimiento:</strong> <em>"Soportar límites WIP por carril."</em></p>
       <ol>
-        <li><strong>Paso 1 — Grilling:</strong> usa <code>templates/skills/grill-me-sdd/SKILL.md</code> con tu agente. Cierra todas las ramas de decisión sin generar código.</li>
-        <li><strong>Paso 2 — Specify &amp; Plan:</strong> escribe <code>kitty-specs/001-wip-limits/spec.md</code> y <code>plan.md</code> con invariantes, códigos de error y criterios de aceptación verificables.</li>
-        <li><strong>Paso 3 — Tasks:</strong> divide en <code>WP01</code> (guarda WIP) y <code>WP02</code> (métricas de ocupación), declarando fronteras de archivos y dependencias.</li>
+        <li><strong>Paso 1 — Grilling sin código:</strong> usa <code>.agents/skills/grill-me-sdd/SKILL.md</code> o <code>/grill-with-docs</code>. Cierra carriles, errores y reapertura; evalúa si alguna decisión pasa las <strong>3 compuertas ADR</strong>. (No hagas <code>/clear</code> aún).</li>
+        <li><strong>Paso 2 — Specify &amp; Plan:</strong> escribe <code>kitty-specs/001-wip-limits/spec.md</code> y <code>plan.md</code> con invariantes numéricas, <code>WIP_LIMIT_EXCEEDED</code> y pruebas deterministas (cierra el <em>testing gap</em>).</li>
+        <li><strong>Paso 3 — Tasks (Tracer Bullets):</strong> divide en <code>WP01</code> (guarda WIP + tests) y <code>WP02</code> (métricas, <code>Blocked by: WP01</code>), declarando archivos tocados y qué se demuestra en cada uno.</li>
       </ol>
     
 </div>
-<div id="qa-2" class="step" data-x="4380" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="qa-2" class="step" data-x="0" data-y="1960" data-z="0" data-rotate-y="0" data-scale="1">
 
       <div class="badge-row"><span class="badge badge-qa">Dudas y Preguntas</span></div>
       <h2>Discusión abierta — Clase 2</h2>
       <ul>
-        <li>¿Cómo evitar reintroducir rigidez tipo <em>Waterfall</em> cuando el cliente cambia de opinión a mitad de semana?</li>
-        <li>¿Qué tan granulares conviene hacer los <code>WorkPackages</code> en los proyectos reales de Mindsoft?</li>
-        <li>¿Qué módulos de su stack actual son demasiado superficiales o duplican lógica cuando los toca un agente?</li>
+        <li>¿Cuándo usar flujo ligero tipo <strong>OpenSpec</strong> (deltas <em>brownfield</em>) vs. <strong><code>spec-kitty</code></strong> (worktrees paralelos) en Mindsoft?</li>
+        <li>¿Cómo evitar caer en planes de 20 páginas o <em>Waterfall</em> cuando el cliente cambia de opinión a mitad de semana?</li>
+        <li>¿Qué módulos de su stack actual tienen <em>testing gaps</em> E2E o lógica dispersa sin <em>seams</em> claros para pruebas?</li>
       </ul>
     
 </div>
@@ -148,7 +167,7 @@
   <div class="hud">
     <a href="/">← Índice</a>
     <span><strong>Clase 2</strong></span>
-    <span id="hud-counter">Slide 1 / 8</span>
+    <span id="hud-counter">Slide 1 / 9</span>
     <button id="hud-prev" type="button">← Ant</button>
     <button id="hud-next" type="button">Sig →</button>
     <button id="hud-overview" type="button">Mapa (O)</button>
