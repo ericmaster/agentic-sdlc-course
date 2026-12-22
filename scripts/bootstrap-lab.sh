@@ -68,6 +68,8 @@ mkdir -p "$TARGET_DIR"
 cp "$SRC_LAB/package.json" "$TARGET_DIR/package.json"
 cp -R "$SRC_LAB/src" "$TARGET_DIR/src"
 cp -R "$SRC_LAB/test" "$TARGET_DIR/test"
+if [[ -d "$SRC_LAB/scripts" ]]; then cp -R "$SRC_LAB/scripts" "$TARGET_DIR/scripts"; fi
+if [[ -d "$SRC_LAB/public" ]]; then cp -R "$SRC_LAB/public" "$TARGET_DIR/public"; fi
 
 cat > "$TARGET_DIR/README.md" <<'EOF'
 # Mindsoft Taskboard

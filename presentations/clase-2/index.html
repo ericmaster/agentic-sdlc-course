@@ -103,7 +103,7 @@
       <div class="diagram-box">
         <svg viewBox="0 0 940 165" xmlns="http://www.w3.org/2000/svg">
           <rect x="20" y="18" width="420" height="128" rx="10" fill="#7f1d1d" fill-opacity="0.35" stroke="#ef4444"/>
-          <text x="230" y="42" text-anchor="middle" fill="#fca5a5" font-size="16" font-weight="700">❌ Slicing Horizontal (75% retrabajo)</text>
+          <text x="230" y="42" text-anchor="middle" fill="#fca5a5" font-size="16" font-weight="700">❌ Slicing Horizontal (~75% retrabajo*)</text>
           <rect x="40" y="54" width="380" height="22" rx="4" fill="#334155"/><text x="230" y="70" text-anchor="middle" fill="#cbd5e1" font-size="13">WP01: Todas las tablas de DB</text>
           <rect x="40" y="82" width="380" height="22" rx="4" fill="#334155"/><text x="230" y="98" text-anchor="middle" fill="#cbd5e1" font-size="13">WP02: Todos los endpoints API</text>
           <rect x="40" y="110" width="380" height="22" rx="4" fill="#334155"/><text x="230" y="126" text-anchor="middle" fill="#cbd5e1" font-size="13">WP03: Toda la UI (nada es testeable hasta el final)</text>
@@ -124,6 +124,7 @@
       <ul>
         <li><strong>Prueba de fuego:</strong> <em>"¿Qué puedo demostrar en vivo cuando termine este ticket?"</em> Si no hay respuesta, es horizontal.</li>
         <li><strong>Enrutamiento por contexto:</strong> &gt;60% libre y 1 módulo → <code>/implement</code> directo; contexto lleno → <code>/to-spec</code> → <code>/clear</code>; 4+ tickets → <code>/to-tickets</code> + worktrees.</li>
+        <li style="font-size:0.86em; color:#94a3b8;">*Fuente: Matt Pocock, <em>"The /to-tickets Skill"</em> (AI Hero) — equipo con 26 tickets horizontales (~20 ejecuciones/ticket, ~75% retrabajo).</li>
       </ul>
     
 </div>

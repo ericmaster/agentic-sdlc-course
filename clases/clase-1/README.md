@@ -1,6 +1,6 @@
 # Clase 1: Del SDLC Tradicional al SDLC Agéntico, Context Engineering y Skills
 
-- **Duración:** 90 min (Diagnóstico inicial + 40 min teoría · 40 min práctica · 10–30 min dudas y preguntas)
+- **Duración:** 90 min (35 min Diagnóstico + Teoría · 40 min Práctica · 15 min dudas y discusión)
 
 ## Objetivos de aprendizaje
 1. Identificar el punto de partida del equipo mediante un diagnóstico inicial rápido de uso de agentes y SDD.
@@ -27,3 +27,4 @@ Inicializa primero el ejercicio **fuera** de `agentic-sdlc-course` para que el a
 3. **Crea la skill de forma agéntica** en `.agents/skills/grill-me-sdd/SKILL.md`: en lugar de copiar o redactar a mano, pídele a tu agente (`agy`, `claude`, `codex` u `opencode`) que genere la skill especificando su propósito (entrevistar antes de codear para SDD), tipo *user-invoked*, uso obligatorio de `GLOSSARY.md` y prohibición de escribir código hasta cerrar decisiones.
 4. **Instala y contrasta con `mattpocock/skills`:** ejecuta `npx skills@latest add mattpocock/skills` (seleccionando `grill-me`, o `--skill grill-me`) y compara lado a lado la skill generada vs. la de Matt Pocock: frontmatter y disparador, concisión sin relleno, árbol de decisiones (*decision frontier*) con opción recomendada, y separación fuera de `AGENTS.md` para cuidar la *Smart Zone*.
 5. **Comparativa en sesión fresca (`/clear`):** abre una nueva sesión con las 3 capas cargadas, repite el mismo prompt del Paso 1 invocando la skill y contrasta la precisión del resultado frente al Baseline.
+   > **Nota metodológica (experimento justo):** esta práctica cambia 3 variables a la vez (`AGENTS.md`, `GLOSSARY.md` y skill). Para medir realmente qué aportó cada pieza en sus proyectos, aíslen una variable por corrida, repitan desde el mismo commit base y registren resultados en `recursos/evaluacion-experimento-ab.md`.

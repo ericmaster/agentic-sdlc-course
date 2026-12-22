@@ -1,11 +1,12 @@
 # GLOSSARY.md — Lenguaje Ubicuo del Proyecto
 
-> Inspirado en Domain-Driven Design y `mattpocock/skills` (`/grill-with-docs` / `domain-modeling`).
-> Reduce la verbosidad del agente y evita sinónimos inconsistentes en código y specs.
+> Inspirado en Domain-Driven Design y `mattpocock/skills` (`domain-modeling`, renombrado desde `CONTEXT.md` en v1.3).
+> Reduce la verbosidad del agente y evita sinónimos inconsistentes en código, specs y pruebas.
 
 | Término canónico | Definición exacta | Qué NO usar (sinónimos prohibidos) |
 |---|---|---|
-| **WorkPackage** | Unidad atómica de trabajo dentro de una misión SDD con criterios de aceptación propios. | `ticketcito`, `subtask`, `item` |
-| **Lane** | Estado del ciclo de vida de un `WorkPackage` (`planned`, `in_progress`, `for_review`, `done`). | `column`, `bucket`, `step` |
-| **WipLimit** | Máximo permitido de `WorkPackage` simultáneos en un `Lane` activo. | `cap`, `quota`, `maxItems` |
-| **ReviewGate** | Conjunto de verificaciones obligatorias (tests + revisión 2 ejes) antes de pasar a `done`. | `approvalCheck`, `qaPass` |
+| **WorkPackage** | Unidad atómica de trabajo con criterios de aceptación propios y al menos una verificación automatizada. | `ticketcito`, `subtask`, `item`, `card` |
+| **Lane** | Estado del ciclo de vida de un `WorkPackage` (`planned`, `in_progress`, `for_review`, `done`). | `column`, `bucket`, `step`, `status` |
+| **WipLimit** | Máximo permitido de `WorkPackage` simultáneos en un `Lane` activo (`in_progress`, `for_review`). | `cap`, `quota`, `maxItems` |
+| **ReviewGate** | Conjunto de verificaciones por capas (gate local/CI + tests + revisión 2 ejes) antes de pasar a `done`. | `approvalCheck`, `qaPass` |
+| **ReopenReason** | Motivo no vacío obligatorio al devolver un `WorkPackage` desde `for_review` hacia `in_progress`; se conserva en `reviewNotes`. | `comment`, `excuse`, `noteText`, `reasonMsg` |

@@ -46,18 +46,21 @@ export class TaskBoard {
     return { ...item };
   }
 
-  // Bug intencional para el laboratorio de Clase 3 (/diagnosing-bugs + /tdd):
-  // Al reabrir un paquete desde 'for_review' hacia 'in_progress', debería:
-  // 1) solo permitir reabrir si está en 'for_review' (no desde 'planned' o 'done'),
-  // 2) registrar la razón en reviewNotes, e
-  // 3) incrementar reopenCount sin perder las notas anteriores.
   reopenWorkPackage(id, reason) {
     const item = this.items.get(id);
     if (!item) {
       throw new TaskBoardError('NOT_FOUND', `No existe ${id}`);
     }
+    if (item.lane === 'done') {
+      throw new TaskBoardError('ALREADY_DONE', `${id} ya está finalizado`);
+    }
     item.lane = 'in_progress';
-    item.reviewNotes = reason ? [String(reason)] : [];
+    const note = reason ? String(reason).trim() : '';
+    if (item.reopenCount === 0) {
+      item.reviewNotes = note ? [note] : [];
+    } else if (note) {
+      item.reviewNotes.push(note);
+    }
     return { ...item };
   }
 

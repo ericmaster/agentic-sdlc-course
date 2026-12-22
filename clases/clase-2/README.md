@@ -1,6 +1,6 @@
 # Clase 2: Especificación, Alineación (Grilling) y Descomposición en Tasks
 
-- **Duración:** 90 min (40 min teoría · 40 min práctica · 10–30 min dudas y preguntas)
+- **Duración:** 90 min (35 min teoría · 40 min práctica · 15 min dudas y discusión)
 
 ## Objetivos de aprendizaje
 1. Distinguir los **3 niveles de madurez SDD** (*Spec-First*, *Spec-Anchored*, *Spec-As-Source* según Birgitta Böckeler), evitar sus anti-patrones (*Waterfall*, *Instruction Bloat*, *Spec Drift*) y cerrar el **Testing Gap (Bug0)** convirtiendo *Given/When/Then* en pruebas ejecutables.

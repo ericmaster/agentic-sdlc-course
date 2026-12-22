@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Mindsoft Taskboard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 24px; }
+    h1 { margin-top: 0; font-size: 22px; }
+    form { display: flex; gap: 8px; margin-bottom: 18px; }
+    input, button { padding: 8px 12px; border-radius: 6px; border: 1px solid #475569; background: #1e293b; color: #f8fafc; }
+    button { background: #0284c7; border-color: #0284c7; cursor: pointer; }
+    .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .lane { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 12px; min-height: 220px; }
+    .lane h2 { margin: 0 0 10px 0; font-size: 14px; text-transform: uppercase; color: #7dd3fc; }
+    .card { background: #0f172a; border: 1px solid #475569; border-radius: 8px; padding: 10px; margin-bottom: 8px; font-size: 13px; }
+    .error { color: #fca5a5; min-height: 20px; margin-bottom: 10px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>Mindsoft Taskboard</h1>
+  <form id="create-form">
+    <input id="title-input" placeholder="Título del WorkPackage" required />
+    <input id="assignee-input" placeholder="Responsable (opcional)" />
+    <button type="submit">Crear</button>
+  </form>
+  <div class="error" id="error-box" role="alert"></div>
+  <div class="board" id="board"></div>
+  <script>
+    const LANES = ['planned', 'in_progress', 'for_review', 'done'];
+    const boardEl = document.getElementById('board');
+    const errEl = document.getElementById('error-box');
+
+    async function render() {
+      const res = await fetch('/api/board');
+      const data = await res.json();
+      boardEl.innerHTML = '';
+      for (const lane of LANES) {
+        const col = document.createElement('section');
+        col.className = 'lane';
+        col.dataset.lane = lane;
+        const h2 = document.createElement('h2');
+        h2.textContent = lane;
+        col.appendChild(h2);
+        for (const wp of data.lanes[lane] || []) {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.dataset.wpId = wp.id;
+          const title = document.createElement('strong');
+          title.textContent = `${wp.id}: ${wp.title}`;
+          card.appendChild(title);
+          const actions = document.createElement('div');
+          actions.style.marginTop = '6px';
+          if (lane === 'planned') {
+            const btn = document.createElement('button');
+            btn.textContent = 'Iniciar';
+            btn.type = 'button';
+            btn.onclick = () => move(wp.id, 'in_progress');
+            actions.appendChild(btn);
+          } else if (lane === 'in_progress') {
+            const btn = document.createElement('button');
+            btn.textContent = 'A revisión';
+            btn.type = 'button';
+            btn.onclick = () => move(wp.id, 'for_review');
+            actions.appendChild(btn);
+          } else if (lane === 'for_review') {
+            const btn = document.createElement('button');
+            btn.textContent = 'Aprobar';
+            btn.type = 'button';
+            btn.onclick = () => move(wp.id, 'done');
+            actions.appendChild(btn);
+          }
+          card.appendChild(actions);
+          col.appendChild(card);
+        }
+        boardEl.appendChild(col);
+      }
+    }
+
+    async function move(id, targetLane) {
+      errEl.textContent = '';
+      const res = await fetch(`/api/work-packages/${id}/move`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ targetLane }),
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        errEl.textContent = `${err.code}: ${err.message}`;
+      }
+      await render();
+    }
+
+    document.getElementById('create-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errEl.textContent = '';
+      const title = document.getElementById('title-input').value;
+      const assignee = document.getElementById('assignee-input').value;
+      const res = await fetch('/api/work-packages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, assignee }),
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        errEl.textContent = `${err.code}: ${err.message}`;
+      } else {
+        e.target.reset();
+      }
+      await render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

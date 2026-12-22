@@ -1,23 +1,30 @@
-# Clase 3: Ejecución Paralela en Worktrees, TDD y Bucles de Verificación
+# Clase 3: Delegar, Verificar e Integrar
 
-- **Duración:** 90 min (40 min teoría · 40 min práctica · 10–30 min dudas y preguntas)
+- **Duración:** 90 min (**20 min teoría · 55 min práctica · 15 min discusión**)
+- **Lectura previa recomendada:** [Ralph Loop, 6 fases de `/diagnosing-bugs` y retos avanzados](../../recursos/lectura-previa-clases-3-4.md)
+- **Laboratorio único:** trabaja siempre dentro de **`~/mindsoft-taskboard-lab`** (no en `ejercicios/mindsoft-taskboard/`).
 
 ## Objetivos de aprendizaje
-1. Ejecutar trabajo en paralelo de forma segura usando **`.worktrees/`** y los carriles de `spec-kitty` (`planned → in_progress → for_review → approved → done`).
-2. Aplicar **Verification-Driven Agentic Coding** y **`/tdd`** (*red-green-refactor*, evitando tests tautológicos, sensibles a estructura o sobre-mockeados) junto con **`/diagnosing-bugs`** (6 fases).
-3. Gestionar contexto con **`/handoff`**, subagentes especializados y entender los mecanismos y riesgos de los bucles autónomos (**Ralph Loop / AFK Ralph**).
+1. Redactar un **encargo de delegación** claro (rol, alcance, archivos disjuntos, modelo por fase y formato de reporte), fijar **límite de rondas de corrección** y decidir cuándo **no** usar *worktrees* ni subagentes.
+2. Gestionar el **ciclo de vida de una skill** (`Incorporar con versión fija y licencia → Leer y adaptar → Evaluar con vs. sin skill → Actualizar vía PR → Mover a check o retirar`) y usar `disable-model-invocation: true`.
+3. Aplicar **evaluación por capas** (`validez → corrección → fuerza de tests → calidad → riesgo → evidencia`) e integrar ramas paralelas resolviendo conflictos sobre el commit final.
 
-## Práctica (40 min): Worktrees Paralelos + TDD + Diagnóstico
-Dentro de `ejercicios/mindsoft-taskboard/`:
-
-1. **Crea dos worktrees paralelos** desde la rama principal:
+## Práctica (55 min) en `~/mindsoft-taskboard-lab`
+Primero siembra el estado limpio de la Clase 3 **sin borrar** tu trabajo de Clases 1–2 (`AGENTS.md`, `GLOSSARY.md`, `specs/`):
+```bash
+/opt/course/agentic-sdlc-course/scripts/seed-clase3.sh ~/mindsoft-taskboard-lab
+cd ~/mindsoft-taskboard-lab
+```
+1. **10 min — Vendoring de skills:** incorpora `tdd` y `diagnosing-bugs` fijando **commit SHA exacto**, licencia MIT y registro en `VENDORED.md` (plantilla: `templates/VENDORED.md.template`), revisando qué hace cada archivo antes de usarlo.
+2. **25 min — Delegar dos cambios en *worktrees* paralelos** (usando `WP03` y `WP04` — sin reusar `WP01/WP02` de Clase 2):
    ```bash
-   git worktree add .worktrees/wp01-wip-guard -b feat/wp01-wip-guard
-   git worktree add .worktrees/wp02-fix-reopen-bug -b fix/wp02-reopen-bug
+   git worktree add .worktrees/wp03-fix-reopen -b fix/wp03-reopen-bug
+   git worktree add .worktrees/wp04-require-reason -b feat/wp04-require-reason
    ```
-2. **En `.worktrees/wp02-fix-reopen-bug` (Bug Hunt en 6 fases + TDD):**
-   - `src/task-service.mjs` tiene un bug intencional en `reopenWorkPackage()`.
-   - Sigue `/diagnosing-bugs`: **test en rojo que reproduzca el fallo → aislar → hipótesis → corregir → test de regresión en verde** sin relajar aserciones existentes.
-3. **En `.worktrees/wp01-wip-guard` (Feature con TDD):**
-   - Implementa la validación de límite WIP definida en la Clase 2 escribiendo primero las pruebas unitarias (`red → green → refactor`).
-4. **Handoff y limpieza:** genera un `HANDOFF.md` corto simulando cambio de sesión y revisa `git diff` en ambos worktrees antes de pasar a `for_review`.
+   - **`WP03` (`fix/wp03-reopen-bug`):** reproduce el bug sembrado en `reopenWorkPackage()` con tests en rojo antes de corregir (evitando tests tautológicos o sobre-mockeados).
+   - **`WP04` (`feat/wp04-require-reason`):** rechaza una reapertura sin `ReopenReason` válido (`INVALID_REOPEN_REASON`) usando `/tdd`.
+3. **10 min — Fuerza de los tests (mutation manual):** introduce 1–2 errores pequeños a propósito en `src/task-service.mjs`, corre `npm test` para comprobar que la suite **falla**, y revierte el cambio temporal.
+4. **10 min — Integración y gate:** fusiona ambas ramas en `main`, resuelve cualquier conflicto (normalmente en `src/task-service.mjs` y `test/`), limpia los worktrees y ejecuta `npm run gate` sobre el commit integrado.
+
+## Tarea entre clases (para la retro de Clase 4)
+Ejecuta una misma tarea pequeña **con y sin una skill** desde el mismo commit base y registra `tokens`, `tiempo`, `correcciones` y `defectos` en `recursos/evaluacion-experimento-ab.md`.

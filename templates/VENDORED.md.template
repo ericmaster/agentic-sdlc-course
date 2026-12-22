@@ -1,0 +1,9 @@
+# VENDORED.md — Registro de Skills y Dependencias de Terceros
+
+> Una skill es una dependencia de ingeniería: se fija por **commit SHA o tag**, se registra su **licencia**, se revisa antes de adoptarse y se evalúa con datos (con vs. sin skill).
+
+| Skill | Repositorio origen | Versión / Commit fijo | Licencia | Fecha | Adaptaciones locales | Estado eval A/B |
+|---|---|---|---|---|---|---|
+| `tdd` | `https://github.com/mattpocock/skills` | `<commit-sha>` | MIT | `YYYY-MM-DD` | Ninguna / describir diff | Pendiente |
+| `diagnosing-bugs` | `https://github.com/mattpocock/skills` | `<commit-sha>` | MIT | `YYYY-MM-DD` | Ninguna / describir diff | Pendiente |
+| `grill-me-sdd` | Propia (repo Mindsoft) | `v1.0` | Interna | `YYYY-MM-DD` | `disable-model-invocation: true` | Evaluada |

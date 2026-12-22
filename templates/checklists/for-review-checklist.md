@@ -1,22 +1,21 @@
 # Checklist de Carril `For Review` (SDD + Agentic Coding)
 
-Antes de aprobar o fusionar un Work Package generado con agentes:
+Antes de aprobar o fusionar un `WorkPackage`:
 
-## 1. Trazabilidad y Spec
-- [ ] El PR referencia explícitamente el `WorkPackage` y su `spec.md`.
-- [ ] Todos los criterios de aceptación tienen al menos una verificación automatizada asociada.
-- [ ] No hay cambios fuera de alcance (*scope creep*) en archivos ajenos al paquete.
+## 1. Validez y Evidencia (Mismo Commit)
+- [ ] `npm run gate` terminó en `PASS` sobre el **mismo commit SHA** del PR.
+- [ ] Cada hallazgo o verificación distingue si se **ejecutó** algo o solo se **leyó** el código.
 
-## 2. Verificación Real
-- [ ] Se ejecutó la suite completa de tests después de la última edición (sin tests omitidos ni aserciones debilitadas).
-- [ ] Tipos, linter y build pasan sin advertencias nuevas.
+## 2. Trazabilidad y Spec
+- [ ] El PR referencia explícitamente el `WorkPackage` (`WP01..WP0N`) y `specs/<feature>/spec.md`.
+- [ ] Todos los criterios *Given/When/Then* tienen verificación automatizada asociada (sin `.skip`, `.only` ni aserciones relajadas).
+- [ ] Sin cambios fuera de alcance (*scope creep*).
 
-## 3. Diseño y Mantenibilidad
-- [ ] Sin duplicación innecesaria de lógica.
-- [ ] Interfaces limpias y nombres alineados con `GLOSSARY.md`.
-- [ ] Sin comentarios superfluos que solo repiten lo obvio del código.
+## 3. Diseño y Estándares
+- [ ] Sin duplicación innecesaria; lógica encapsulada en módulos profundos.
+- [ ] Nombres y códigos de error alineados con `GLOSSARY.md`.
 
 ## 4. Seguridad y Riesgo
-- [ ] Sin secretos, tokens o credenciales en el diff.
+- [ ] Sin secretos, tokens ni credenciales en el diff.
 - [ ] Entradas externas validadas y errores manejados explícitamente.
-- [ ] Clasificación explícita en el PR: **Two-way door** (reversible fácilmente) vs. **One-way door** (requiere cuidado especial: migraciones, contratos públicos, borrados).
+- [ ] Clasificación explícita en el PR: **Two-way door** vs. **One-way door** + *Blast Radius* + umbral de severidad (`P0` bloquea merge).

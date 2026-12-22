@@ -85,7 +85,7 @@
       <h2>Los 3 Niveles de Spec-Driven Development y <code>spec-kitty</code></h2>
       <div class="grid-3">
         <div class="card"><h3>1. Spec-first</h3><p>Spec escrita antes de codear para una tarea puntual, pero luego se archiva o queda desactualizada.</p></div>
-        <div class="card card-accent"><h3>2. Spec-anchored</h3><p>La spec vive en Git (<code>kitty-specs/</code>) y se actualiza en cada cambio posterior como fuente de verdad.</p></div>
+        <div class="card card-accent"><h3>2. Spec-anchored</h3><p>La spec vive en Git (<code>specs/</code>; o <code>kitty-specs/</code> si usas <code>spec-kitty</code> CLI) y se actualiza en cada cambio posterior.</p></div>
         <div class="card"><h3>3. Spec-as-source</h3><p>Solo se edita la spec; el código se regenera por completo como artefacto derivado (aún experimental).</p></div>
       </div>
       <div class="card card-ok" style="margin-top:14px;">
@@ -160,7 +160,8 @@
           <text x="470" y="146" text-anchor="middle" fill="#94a3b8" font-size="15">Un agente sin estado solo conoce lo que está en la conversación actual → usar /clear o /handoff entre tareas.</text>
         </svg>
       </div>
-      <p><strong>Ejemplo típico de caída a Dumb Zone:</strong> pegar 600 líneas de logs + 3 archivos de reglas contradictorias → el agente ignora la regla de usar el logger del proyecto e inventa un `console.log` o endpoint inexistente.</p>
+      <p style="font-size:0.88em; color:#94a3b8;"><strong>Fuentes:</strong> Matt Pocock — <em>"Smart zone"</em> (AI Hero, ~125k–150k tokens) · Dex Horthy / HumanLayer (<em>Context-Efficient Backpressure</em>, ~40% / ~75k–100k tokens).</p>
+      <p><strong>Ejemplo típico de caída a Dumb Zone:</strong> pegar 600 líneas de logs + 3 archivos de reglas contradictorias → el agente ignora la regla de usar el logger del proyecto e inventa un <code>console.log</code> o endpoint inexistente.</p>
     
 </div>
 <div id="tres-capas-contexto" class="step" data-x="2920" data-y="980" data-z="0" data-rotate-y="-6" data-scale="1">
@@ -169,7 +170,7 @@
       <h2><code>AGENTS.md</code>, <em>Charter</em> y <code>GLOSSARY.md</code></h2>
       <div class="grid-3">
         <div class="card card-accent">
-          <h3><code>AGENTS.md</code> (&lt; 150 líneas)</h3>
+          <h3><code>AGENTS.md</code> (&lt; 80 líneas)</h3>
           <p>Solo lo que el agente <strong>no puede inferir</strong> del código: comandos exactos (<code>npm test</code>), fronteras de módulos y rutas intocables.</p>
         </div>
         <div class="card">
