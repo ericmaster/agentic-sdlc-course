@@ -878,9 +878,68 @@ clase3_slides = [
         <div class="card card-warn"><h3>Discusión</h3><p>Cuándo NO usar agentes ni worktrees, y cómo medir impacto con datos reales.</p></div>
       </div>
     """},
+    {"id": "delegation-diagram", "html": """
+      <div class="badge-row"><span class="badge badge-theory">Teoría · Patrón de Delegación</span></div>
+      <h2>Flujo de Delegación: Lidera → Implementa → Revisa</h2>
+      <div class="diagram-box">
+        <svg viewBox="0 0 960 225" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="delArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            </marker>
+            <marker id="delArrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+            </marker>
+          </defs>
+
+          <!-- Leader -->
+          <rect x="20" y="55" width="215" height="96" rx="12" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+          <text x="127" y="84" text-anchor="middle" fill="#e0f2fe" font-size="16" font-weight="700">1. Líder (Humano)</text>
+          <text x="127" y="108" text-anchor="middle" fill="#bae6fd" font-size="13">Define alcance y riesgo</text>
+          <text x="127" y="128" text-anchor="middle" fill="#bae6fd" font-size="13">Integra y responde por el PR</text>
+
+          <!-- Brief arrow -->
+          <line x1="235" y1="92" x2="342" y2="92" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#delArr)"/>
+          <text x="288" y="68" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700">Delegation Brief</text>
+          <text x="288" y="83" text-anchor="middle" fill="#94a3b8" font-size="11">alcance · archivos · modelo</text>
+
+          <!-- Implementer -->
+          <rect x="346" y="42" width="245" height="122" rx="12" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+          <text x="468" y="70" text-anchor="middle" fill="#d1fae5" font-size="16" font-weight="700">2. Agente Implementador</text>
+          <text x="468" y="94" text-anchor="middle" fill="#a7f3d0" font-size="13">Worktree aislado (.worktrees/)</text>
+          <text x="468" y="114" text-anchor="middle" fill="#a7f3d0" font-size="13">TDD + npm run gate local</text>
+          <text x="468" y="138" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="700">Tope: máx. 2 rondas de fix</text>
+
+          <!-- Firewall line -->
+          <line x1="650" y1="22" x2="650" y2="178" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,5"/>
+          <text x="650" y="16" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">CONTEXT FIREWALL</text>
+
+          <!-- Diff arrow -->
+          <line x1="591" y1="92" x2="704" y2="92" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#delArr)"/>
+          <text x="650" y="64" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Solo diff + spec</text>
+          <text x="650" y="80" text-anchor="middle" fill="#fca5a5" font-size="10">sin historial de chat</text>
+
+          <!-- Reviewer -->
+          <rect x="708" y="55" width="232" height="96" rx="12" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
+          <text x="824" y="84" text-anchor="middle" fill="#fef3c7" font-size="16" font-weight="700">3. Revisor Fresco</text>
+          <text x="824" y="108" text-anchor="middle" fill="#fde68a" font-size="13">2 ejes: Spec + Standards</text>
+          <text x="824" y="128" text-anchor="middle" fill="#fde68a" font-size="12">P0–P2 · [EJECUTADO] vs [LEÍDO]</text>
+
+          <!-- Return verdict arrow -->
+          <path d="M 824 151 L 824 196 L 127 196 L 127 156" fill="none" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#delArrAmber)"/>
+          <rect x="330" y="183" width="320" height="24" rx="6" fill="#0f172a" stroke="#f59e0b"/>
+          <text x="490" y="199" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="700">Veredicto + Evidencia (mismo commit SHA) → Merge o Stop</text>
+        </svg>
+      </div>
+      <div class="grid-3">
+        <div class="card card-accent"><h3>Aislamiento de contexto</h3><p>El revisor no lee el chat del implementador: evita sesgo de confirmación.</p></div>
+        <div class="card card-ok"><h3>Contrato explícito</h3><p>El <em>Delegation Brief</em> fija qué toca, qué NO toca y cómo reportar.</p></div>
+        <div class="card card-warn"><h3>Freno humano</h3><p>Si falla 2 veces o es <em>One-Way Door</em>, vuelve al líder antes de seguir.</p></div>
+      </div>
+    """},
     {"id": "delegation-roles", "html": """
       <div class="badge-row"><span class="badge badge-theory">Teoría · Delegación y Modelos</span></div>
-      <h2>Cómo Escribir un Encargo (y Cuándo NO Delegar en Paralelo)</h2>
+      <h2>Cómo Escribir un Encargo (<em>Delegation Brief</em>) y Cuándo NO Paralelizar</h2>
       <div class="grid-2">
         <div class="card card-accent">
           <h3>Anatomía de un encargo claro</h3>
