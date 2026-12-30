@@ -31,10 +31,13 @@
           <tr><td><strong>Mecánica</strong> (formato, imports, secretos, <code>.skip</code>)</td><td><code>scripts/gate.mjs</code> / CI / hooks</td><td>Falla el build; no depende de que el modelo la recuerde</td></tr>
           <tr><td><strong>De rol / flujo</strong> (alcance, modelo, reporte)</td><td>Definición de subagente / skill</td><td>Con <code>disable-model-invocation: true</code> para etapas clave</td></tr>
           <tr><td><strong>De criterio</strong> (smells, diseño, estilo)</td><td><code>CODING_STANDARDS.md</code></td><td>Solo la lee el <strong>revisor</strong>; protege la Smart Zone al implementar</td></tr>
-          <tr><td><strong>Operativa global</strong> (comandos, límites)</td><td><code>AGENTS.md</code> (&lt; 80 líneas)</td><td>Solo lo que el agente no puede inferir leyendo el repo</td></tr>
+          <tr><td><strong>Operativa global</strong> (comandos, límites)</td><td><code>AGENTS.md</code> (&lt; 80 líneas)</td><td>Solo lo que no se infiere del repo (guía <em>probabilística</em>)</td></tr>
         </tbody>
       </table>
-      <p><strong>Umbral de severidad:</strong> <code>P0</code> bloquea merge (seguridad, pérdida de datos, spec rota) · <code>P1</code> exige fix o excepción explícita · <code>P2</code> mejora opcional. En <em>One-Way Doors</em> (auth, pagos, migraciones), firma humana obligatoria.</p>
+      <div class="card card-warn" style="margin-top:12px;">
+        <p style="margin:0;"><strong>⚠️ <code>AGENTS.md</code> no es un límite duro:</strong> bajo contexto saturado o compactación, el agente puede omitir sus reglas. Los límites críticos (comandos destructivos, rutas protegidas, secretos) deben reforzarse con <strong>hooks a nivel de <em>harness</em></strong> (<code>PreToolUse</code> / <code>PostToolUse</code>), CI y sandbox.</p>
+      </div>
+      <p style="margin-top:10px;"><strong>Umbral de severidad:</strong> <code>P0</code> bloquea merge (seguridad, pérdida de datos, spec rota) · <code>P1</code> exige fix o excepción explícita · <code>P2</code> mejora opcional. En <em>One-Way Doors</em> (auth, pagos, migraciones), firma humana obligatoria.</p>
     
 </div>
 <div id="code-review-2axis" class="step" data-x="2920" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
