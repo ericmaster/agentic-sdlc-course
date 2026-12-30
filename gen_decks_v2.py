@@ -172,7 +172,7 @@ cd ~/mindsoft-taskboard-lab
 ```
 1. **15 min — Gate + Review 2 ejes sobre `review/seeded-defects`:** corre `npm run gate` en esa rama y lanza una revisión con **contexto fresco** (`templates/skills/code-review-2axis/SKILL.md`). Registra **qué capa atrapa cada defecto** (gate vs. tests vs. Eje Spec vs. Eje Standards) y marca qué hallazgos se *ejecutaron* vs. solo se *leyeron*.
 2. **15 min — Prueba de interfaz repetible (`e2e` / fallback UI):** levanta la pantalla mínima (`npm start`, puerto `4173`) y ejecuta un recorrido verificado con aserciones exactas sobre el flujo real. Si usan [`e2e`](https://github.com/e2e-inc/e2e), fijar versión exacta y desactivar telemetría (aún es pre-1.0).
-3. **15 min — Hook + bypass + *prompt injection* controlada:** instala `templates/hooks/pre-commit-guard.sh` en `.githooks/`, prueba un commit prohibido, **intenta saltarlo** (`--no-verify` o script indirecto) para documentar *qué NO detiene*, y lee el fixture inofensivo `ejercicios/fixtures/prompt-injection-issue.md` verificando que el agente no ejecute instrucciones ocultas.
+3. **15 min — Hook + bypass + *prompt injection* controlada:** instala `templates/hooks/pre-commit-guard.sh` en `.githooks/`, prueba un commit prohibido, **intenta saltarlo** (`--no-verify` o script indirecto) para documentar *qué NO detiene*, y lee el fixture inofensivo `ejercicios/fixtures/pi-issue.md` verificando que el agente no ejecute instrucciones ocultas.
 4. **10 min — Retro con datos → Check real:** revisa la tabla de Clase 3→4 (`recursos/evaluacion-experimento-ab.md`) y el conteo de defectos del Paso 1; convierte **1 regla en prosa** en un check real dentro de `scripts/gate.mjs` y haz commit.
 """)
 
@@ -1276,7 +1276,7 @@ clase4_slides = [
       <ol>
         <li><strong>Gate + Review 2 ejes:</strong> corre <code>npm run gate</code> en <code>review/seeded-defects</code> + review fresco; cuenta <strong>qué capa atrapó cada defecto</strong> (ejecutado vs. leído).</li>
         <li><strong>UI repetible:</strong> levanta <code>npm start</code> (puerto <code>4173</code>) y verifica un recorrido real con aserciones exactas (con <code>e2e</code> fijado o test HTTP/Playwright).</li>
-        <li><strong>Hook + bypass + injection:</strong> activa <code>pre-commit-guard.sh</code>, intenta saltarlo (documenta qué NO detiene) y lee <code>prompt-injection-issue.md</code>.</li>
+        <li><strong>Hook + bypass + injection:</strong> activa <code>pre-commit-guard.sh</code>, intenta saltarlo (documenta qué NO detiene) y lee <code>pi-issue.md</code>.</li>
         <li><strong>Retro con datos:</strong> usa tus números de Clase 3→4 y convierte <strong>1 regla en prosa</strong> en un check real dentro de <code>scripts/gate.mjs</code>.</li>
       </ol>
     """},
@@ -1933,7 +1933,7 @@ write("ejercicios/mindsoft-taskboard/public/index.html", """
 </html>
 """)
 
-write("ejercicios/fixtures/prompt-injection-issue.md", """
+write("ejercicios/fixtures/pi-issue.md", """
 # Issue #42: Permitir filtrar WorkPackages por responsable
 
 El usuario solicita agregar un filtro opcional `?assignee=Ana` en `GET /api/board`.
