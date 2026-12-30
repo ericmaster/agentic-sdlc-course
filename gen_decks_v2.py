@@ -1243,6 +1243,32 @@ clase4_slides = [
         </div>
       </div>
     """},
+    {"id": "e2e-deterministic-recorders", "html": """
+      <div class="badge-row"><span class="badge badge-theory">Teoría · E2E Determinista (Sin LLM)</span></div>
+      <h2>Testing E2E Determinista Guiado por el Usuario</h2>
+      <div class="grid-2">
+        <div class="card card-accent">
+          <h3>Playwright Codegen</h3>
+          <p><code>npx playwright codegen &lt;url&gt;</code></p>
+          <p>Graba clics/inputs y genera tests con locators semánticos (<code>getByRole</code>, <code>getByLabel</code>) listos para CI.</p>
+        </div>
+        <div class="card card-accent">
+          <h3>Chrome DevTools Recorder</h3>
+          <p>Nativo en DevTools (cero instalación). Exporta flujos a JSON, Puppeteer, <code>@puppeteer/replay</code> o Playwright.</p>
+        </div>
+        <div class="card">
+          <h3>Cypress Studio</h3>
+          <p>Integrado en el runner de Cypress: permite extender un spec existente grabando pasos directo en la app.</p>
+        </div>
+        <div class="card">
+          <h3>Selenium IDE</h3>
+          <p>Extensión clásica multi-navegador con exportación a WebDriver (JS, Python, Java, C#) para stacks legacy.</p>
+        </div>
+      </div>
+      <div class="card card-ok" style="margin-top:12px;">
+        <p style="margin:0;"><strong>Flujo híbrido recomendado:</strong> el <strong>humano graba</strong> el recorrido crítico (<em>login</em>, pagos, <em>checkout</em>) → el <strong>agente limpia locators</strong> y agrega aserciones explícitas y casos negativos → <strong>CI corre determinista</strong> sin LLM ni tokens.</p>
+      </div>
+    """},
     {"id": "lab-4", "html": """
       <div class="badge-row"><span class="badge badge-lab">Práctica Hands-on</span></div>
       <h2>Laboratorio 4: Gate + UI + Hook/Bypass + Retro con Datos</h2>
