@@ -4,108 +4,161 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clase 4: Revisar, Proteger y Mejorar</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231543A8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='700' font-size='15' fill='%23fff'%3EC4%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/shared/curso.css">
 </head>
 <body class="impress-not-supported">
   <div class="fallback-message">Tu navegador no soporta las transformaciones 3D requeridas por impress.js.</div>
-  <div id="impress" data-transition-duration="650">
-    <div id="portada" class="step" data-x="0" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+  <div id="hud-live" class="sr-only" aria-live="polite"></div>
+  <div id="impress" data-transition-duration="750" data-perspective="1100">
+    <svg id="world-canvas" class="world-canvas" style="left:-960px; top:-620px; width:6960px; height:2280px;" viewBox="-960 -620 6960 2280" xmlns="http://www.w3.org/2000/svg"><path class="world-edge-base" d="M 0 0 C 588 -440, 1092 -440, 1680 0"/><path class="world-edge-live" data-from="0" data-to="1" pathLength="100" d="M 0 0 C 588 -440, 1092 -440, 1680 0"/><path class="world-edge-base" d="M 1680 0 C 2268 440, 2772 440, 3360 0"/><path class="world-edge-live" data-from="1" data-to="2" pathLength="100" d="M 1680 0 C 2268 440, 2772 440, 3360 0"/><path class="world-edge-base" d="M 3360 0 C 3948 -440, 4452 -440, 5040 0"/><path class="world-edge-live" data-from="2" data-to="3" pathLength="100" d="M 3360 0 C 3948 -440, 4452 -440, 5040 0"/><path class="world-edge-base" d="M 5040 0 C 5820 220, 5820 820, 5040 1040"/><path class="world-edge-live" data-from="3" data-to="4" pathLength="100" d="M 5040 0 C 5820 220, 5820 820, 5040 1040"/><path class="world-edge-base" d="M 5040 1040 C 4452 600, 3948 600, 3360 1040"/><path class="world-edge-live" data-from="4" data-to="5" pathLength="100" d="M 5040 1040 C 4452 600, 3948 600, 3360 1040"/><path class="world-edge-base" d="M 3360 1040 C 2772 1480, 2268 1480, 1680 1040"/><path class="world-edge-live" data-from="5" data-to="6" pathLength="100" d="M 3360 1040 C 2772 1480, 2268 1480, 1680 1040"/><path class="world-edge-base" d="M 1680 1040 C 1092 600, 588 600, 0 1040"/><path class="world-edge-live" data-from="6" data-to="7" pathLength="100" d="M 1680 1040 C 1092 600, 588 600, 0 1040"/></svg>
+<div id="portada" class="step is-hero-surface" data-x="0" data-y="0" data-z="0" data-scale="1.0">
+<span class="step-pin" aria-hidden="true">01</span>
 
-      <div class="badge-row"><span class="badge badge-meta">Clase 4 de 4</span><span class="badge badge-theory">Teoría</span><span class="badge badge-lab">Práctica</span><span class="badge badge-qa">Cierre</span></div>
-      <h1>Revisar, Proteger y Mejorar</h1>
-      <p>Dónde vive cada regla, cómo auditar código con <strong>contexto fresco</strong>, probar los <strong>límites reales de un hook</strong>, verificar UI con <strong><code>e2e</code></strong> y hacer retros basadas en datos.</p>
-      <div class="grid-3">
-        <div class="card card-accent"><h3>Teoría</h3><p>Mapa de reglas, severidad, review en 2 ejes, límites de hooks y UI repetible.</p></div>
-        <div class="card card-ok"><h3>Práctica</h3><p>Gate sobre PR con defectos + prueba UI + hook y bypass + retro → check real.</p></div>
-        <div class="card card-warn"><h3>Discusión y Cierre</h3><p>Acuerdos de equipo y 5 principios transversales para Mindsoft.</p></div>
+      <div class="eyebrow-row">
+        <div class="eyebrow-group"><span class="eyebrow eyebrow-meta">Clase 4 de 4</span><span class="eyebrow eyebrow-theory">Teoría</span><span class="eyebrow eyebrow-lab">Práctica</span><span class="eyebrow eyebrow-qa">Cierre</span></div>
+        <span class="step-index">01 / 08</span>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Revisar, Proteger y Mejorar</h1>
+          <p class="lead">Dónde vive cada regla, cómo auditar código con <strong>contexto fresco</strong>, probar los <strong>límites reales de un hook</strong>, verificar UI con <strong><code>e2e</code></strong> y grabadores deterministas, y hacer retros basadas en datos.</p>
+        </div>
+        <div class="hero-visual">
+          <img class="editorial-img" src="/shared/img/clase4-gates.png" alt="Ilustración conceptual de puente con calibradores automáticos y compuerta humana">
+          <span class="img-caption">Ilustración conceptual · Gates y control humano</span>
+        </div>
+      </div>
+      <div class="roadmap-strip">
+        <div class="roadmap-item"><div class="k">Teoría</div><p>Mapa de reglas, severidad, review en 2 ejes, límites de hooks y UI repetible.</p></div>
+        <div class="roadmap-item is-lab"><div class="k">Práctica</div><p>Gate sobre PR con defectos + prueba UI + hook y bypass + retro → check real.</p></div>
+        <div class="roadmap-item is-qa"><div class="k">Reflexión final</div><p>Cuestionar qué rigor, checks y acuerdos adopta Mindsoft.</p></div>
       </div>
     
 </div>
-<div id="rules-placement" class="step" data-x="1460" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="rules-placement" class="step" data-x="1680" data-y="0" data-z="0" data-scale="1.0">
+<span class="step-pin" aria-hidden="true">02</span>
 
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Dónde Va Cada Regla</span></div>
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Dónde Va Cada Regla</span>
+        <span class="step-index">02 / 08</span>
+      </div>
       <h2>Mapa de Reglas, Severidad y Riesgo de Merge</h2>
-      <table>
+      <table class="arch-table">
         <thead><tr><th>Tipo de regla</th><th>Dónde vive</th><th>Por qué</th></tr></thead>
         <tbody>
-          <tr><td><strong>Mecánica</strong> (formato, imports, secretos, <code>.skip</code>)</td><td><code>scripts/gate.mjs</code> / CI / hooks</td><td>Falla el build; no depende de que el modelo la recuerde</td></tr>
-          <tr><td><strong>De rol / flujo</strong> (alcance, modelo, reporte)</td><td>Definición de subagente / skill</td><td>Con <code>disable-model-invocation: true</code> para etapas clave</td></tr>
+          <tr><td><strong>Mecánica</strong> (formato, imports, secretos, <code>.skip</code>)</td><td class="col-accent"><code>scripts/gate.mjs</code> / CI / hooks</td><td>Falla el build; no depende de que el modelo la recuerde</td></tr>
+          <tr><td><strong>De rol / flujo</strong> (alcance, modelo, reporte)</td><td class="col-accent">Definición de subagente / skill</td><td>Con <code>disable-model-invocation: true</code> para etapas clave</td></tr>
           <tr><td><strong>De criterio</strong> (smells, diseño, estilo)</td><td><code>CODING_STANDARDS.md</code></td><td>Solo la lee el <strong>revisor</strong>; protege la Smart Zone al implementar</td></tr>
           <tr><td><strong>Operativa global</strong> (comandos, límites)</td><td><code>AGENTS.md</code> (&lt; 80 líneas)</td><td>Solo lo que no se infiere del repo (guía <em>probabilística</em>)</td></tr>
         </tbody>
       </table>
-      <div class="card card-warn" style="margin-top:12px;">
-        <p style="margin:0;"><strong>⚠️ <code>AGENTS.md</code> no es un límite duro:</strong> bajo contexto saturado o compactación, el agente puede omitir sus reglas. Los límites críticos (comandos destructivos, rutas protegidas, secretos) deben reforzarse con <strong>hooks a nivel de <em>harness</em></strong> (<code>PreToolUse</code> / <code>PostToolUse</code>), CI y sandbox.</p>
+      <div class="callout-bar is-amber">
+        <strong>⚠️ <code>AGENTS.md</code> no es un límite duro:</strong> bajo contexto saturado o compactación, el agente puede omitir sus reglas. Los límites críticos (comandos destructivos, rutas protegidas, secretos) deben reforzarse con <strong>hooks a nivel de <em>harness</em></strong> (<code>PreToolUse</code> / <code>PostToolUse</code>), CI y sandbox.
       </div>
-      <p style="margin-top:10px;"><strong>Umbral de severidad:</strong> <code>P0</code> bloquea merge (seguridad, pérdida de datos, spec rota) · <code>P1</code> exige fix o excepción explícita · <code>P2</code> mejora opcional. En <em>One-Way Doors</em> (auth, pagos, migraciones), firma humana obligatoria.</p>
+      <div class="cite-line"><strong>Umbral de severidad:</strong> <code>P0</code> bloquea merge (seguridad, pérdida de datos, spec rota) · <code>P1</code> exige fix o excepción explícita · <code>P2</code> mejora opcional. En <em>One-Way Doors</em> (auth, pagos, migraciones), firma humana obligatoria.</div>
     
 </div>
-<div id="code-review-2axis" class="step" data-x="2920" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="code-review-2axis" class="step" data-x="3360" data-y="0" data-z="-220" data-scale="0.88">
+<span class="step-pin" aria-hidden="true">03</span>
 
-      <div class="badge-row"><span class="badge badge-theory">Teoría · /code-review + /pr</span></div>
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · /code-review + /pr</span>
+        <span class="step-index">03 / 08</span>
+      </div>
       <h2>Revisión en Dos Ejes con Contexto Fresco + Evidencia en el Commit</h2>
-      <div class="diagram-box">
-        <svg viewBox="0 0 940 155" xmlns="http://www.w3.org/2000/svg">
-          <rect x="20" y="47" width="185" height="60" rx="10" fill="#1e293b" stroke="#64748b"/>
-          <text x="112" y="74" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">PR + Gate PASS</text>
-          <text x="112" y="95" text-anchor="middle" fill="#7dd3fc" font-size="13">mismo commit SHA</text>
-          <line x1="205" y1="65" x2="290" y2="43" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="205" y1="90" x2="290" y2="112" stroke="#10b981" stroke-width="2"/>
-          <rect x="290" y="12" width="385" height="58" rx="10" fill="#0c4a6e" stroke="#38bdf8"/>
-          <text x="482" y="37" text-anchor="middle" fill="#e0f2fe" font-size="15" font-weight="700">Eje 1 · Spec Compliance (Subagente A)</text>
-          <text x="482" y="57" text-anchor="middle" fill="#cbd5e1" font-size="13">Fidelidad a spec.md · Casos borde · Sin scope creep</text>
-          <rect x="290" y="84" width="385" height="58" rx="10" fill="#064e3b" stroke="#10b981"/>
-          <text x="482" y="109" text-anchor="middle" fill="#d1fae5" font-size="15" font-weight="700">Eje 2 · Standards &amp; Security (Subagente B)</text>
-          <text x="482" y="129" text-anchor="middle" fill="#cbd5e1" font-size="13">CODING_STANDARDS.md · Smells · Validación / secretos</text>
-          <line x1="675" y1="41" x2="740" y2="68" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="675" y1="113" x2="740" y2="87" stroke="#10b981" stroke-width="2"/>
-          <rect x="740" y="45" width="180" height="64" rx="10" fill="#0f172a" stroke="#f59e0b"/>
-          <text x="830" y="72" text-anchor="middle" fill="#fcd34d" font-size="14" font-weight="700">Veredicto + P0–P2</text>
-          <text x="830" y="94" text-anchor="middle" fill="#cbd5e1" font-size="12">¿Ejecutado o leído?</text>
+      <div class="diagram-stage">
+        <svg viewBox="0 0 960 190" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="crB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1543A8"/></marker>
+            <marker id="crG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#065F46"/></marker>
+          </defs>
+          <rect x="20" y="60" width="188" height="70" rx="10" fill="#141A23"/>
+          <text x="114" y="90" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">PR + Gate PASS</text>
+          <text x="114" y="113" text-anchor="middle" fill="#8AB4FF" font-family="JetBrains Mono, monospace" font-size="12">mismo commit SHA</text>
+
+          <line class="svg-draw" pathLength="100" x1="208" y1="80" x2="294" y2="50" stroke="#1543A8" stroke-width="2.4" marker-end="url(#crB)"/>
+          <line class="svg-draw" pathLength="100" x1="208" y1="110" x2="294" y2="140" stroke="#065F46" stroke-width="2.4" marker-end="url(#crG)"/>
+
+          <rect x="298" y="16" width="380" height="68" rx="10" fill="#E8EEF9" stroke="#1543A8" stroke-width="2"/>
+          <text x="488" y="45" text-anchor="middle" fill="#1543A8" font-size="16" font-weight="700">Eje 1 · Spec Compliance (Subagente A)</text>
+          <text x="488" y="68" text-anchor="middle" fill="#3E4756" font-size="13">Fidelidad a spec.md · Casos borde · Sin scope creep</text>
+
+          <rect x="298" y="106" width="380" height="68" rx="10" fill="#E6F4EF" stroke="#065F46" stroke-width="2"/>
+          <text x="488" y="135" text-anchor="middle" fill="#065F46" font-size="16" font-weight="700">Eje 2 · Standards &amp; Security (Subagente B)</text>
+          <text x="488" y="158" text-anchor="middle" fill="#3E4756" font-size="13">CODING_STANDARDS.md · Smells · Validación / secretos</text>
+
+          <line class="svg-draw" pathLength="100" x1="678" y1="50" x2="742" y2="82" stroke="#1543A8" stroke-width="2.4" marker-end="url(#crB)"/>
+          <line class="svg-draw" pathLength="100" x1="678" y1="140" x2="742" y2="108" stroke="#065F46" stroke-width="2.4" marker-end="url(#crG)"/>
+
+          <rect x="746" y="58" width="194" height="74" rx="10" fill="#FEF3DC" stroke="#B45309" stroke-width="2"/>
+          <text x="843" y="90" text-anchor="middle" fill="#78350F" font-size="15" font-weight="700">Veredicto + P0–P2</text>
+          <text x="843" y="114" text-anchor="middle" fill="#3E4756" font-size="12.5">¿Ejecutado o leído?</text>
         </svg>
       </div>
-      <p><strong>Formato <code>/pr</code> (leer de abajo hacia arriba):</strong> <em>Merge Danger</em> (Two-Way vs. One-Way Door + Blast Radius) → <em>Evidence</em> (salida real sobre ese commit) → <em>Summary</em> visual.</p>
+      <div class="callout-bar">
+        <strong>Formato <code>/pr</code> (leer de abajo hacia arriba):</strong> <em>Merge Danger</em> (Two-Way vs. One-Way Door + Blast Radius) → <em>Evidence</em> (salida real sobre ese commit) → <em>Summary</em> visual.
+      </div>
     
 </div>
-<div id="hooks-and-limits" class="step" data-x="4380" data-y="0" data-z="0" data-rotate-y="6" data-scale="1">
+<div id="hooks-and-limits" class="step is-split-surface" data-x="5040" data-y="0" data-z="-120" data-scale="0.94">
+<span class="step-pin" aria-hidden="true">04</span>
 
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Seguridad Práctica</span></div>
-      <h2>Hooks Deterministas, sus Límites Reales y <em>Prompt Injection</em></h2>
-      <div class="grid-2">
-        <div class="card card-danger">
-          <h3>Qué NO detiene un hook local</h3>
+      <div class="split-grid">
+        <div class="split-light">
+          <div class="eyebrow-row">
+            <span class="eyebrow eyebrow-risk">Teoría · Seguridad Práctica</span>
+            <span class="step-index">04 / 08</span>
+          </div>
+          <h2>Hooks Deterministas, Límites Reales y <em>Prompt Injection</em></h2>
+          <div class="diagram-stage" style="padding:10px 12px; margin:8px 0 10px 0;">
+            <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg">
+              <!-- Outer to inner defense in depth -->
+              <rect x="10" y="10" width="620" height="190" rx="12" fill="#ECE8DF" stroke="#92400E" stroke-width="2"/>
+              <text x="28" y="34" fill="#78350F" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">CAPA 1 · HOOK LOCAL (pre-commit-guard.sh) — frenos rápidos</text>
+              <rect x="34" y="48" width="572" height="136" rx="10" fill="#E8EEF9" stroke="#1543A8" stroke-width="2"/>
+              <text x="52" y="72" fill="#1543A8" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">CAPA 2 · BRANCH PROTECTION + CI GATE (inmune a --no-verify)</text>
+              <rect x="58" y="88" width="524" height="80" rx="8" fill="#141A23"/>
+              <text x="320" y="122" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">CAPA 3 · SANDBOX AISLADO (Límite Real)</text>
+              <text x="320" y="146" text-anchor="middle" fill="#CBD5E1" font-size="12.5">Sin credenciales de prod · Sin red interna · Permisos mínimos</text>
+            </svg>
+          </div>
+          <div class="cite-line" style="border-top:none; padding-top:4px;">OWASP LLM Top 10 (2025) completo en <code>recursos/lectura-previa-clases-3-4.md</code>.</div>
+        </div>
+        <div class="split-dark is-risk">
+          <span class="eyebrow">Qué NO detiene un hook local</span>
+          <h3>Vectores de bypass reales</h3>
           <ul>
             <li><code>git commit --no-verify</code> o desactivar <code>core.hooksPath</code>.</li>
             <li>Scripts indirectos, subprocesos o llamadas directas a API/MCP.</li>
             <li><strong>Indirect Prompt Injection:</strong> texto oculto en issues/HTML puede usar al agente como <em>confused deputy</em>.</li>
           </ul>
         </div>
-        <div class="card card-ok">
-          <h3>Defensa real por capas</h3>
-          <ul>
-            <li><strong>Hook local:</strong> evita errores accidentales rápido (<code>pre-commit-guard.sh</code>).</li>
-            <li><strong>Branch protection + CI gate:</strong> no se salta con <code>--no-verify</code>.</li>
-            <li><strong>Sandbox aislado:</strong> contenedor/VM sin credenciales de prod ni acceso a red interna (el límite real).</li>
-          </ul>
-        </div>
       </div>
-      <p style="font-size:0.88em; color:#94a3b8;">OWASP LLM Top 10 (2025) completo disponible en <code>recursos/lectura-previa-clases-3-4.md</code>.</p>
     
 </div>
-<div id="e2e-ui-retro" class="step" data-x="0" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="e2e-ui-retro" class="step" data-x="5040" data-y="1040" data-z="-150" data-scale="0.92">
+<span class="step-pin" aria-hidden="true">05</span>
 
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Pruebas UI + Retro con Datos</span></div>
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Pruebas UI + Retro con Datos</span>
+        <span class="step-index">05 / 08</span>
+      </div>
       <h2>UI Repetible (<code>e2e</code>) y Retrospectivas que Terminan en Checks</h2>
-      <div class="grid-2">
-        <div class="card card-accent">
-          <h3><a href="https://github.com/e2e-inc/e2e" style="color:#7dd3fc;"><code>e2e</code></a> — Pruebas de interfaz repetibles</h3>
+      <div class="bridge-grid">
+        <div class="bridge-col bridge-after" style="border-left-color: var(--accent-blueprint);">
+          <h3 style="color: var(--accent-blueprint);"><a href="https://github.com/e2e-inc/e2e"><code>e2e</code></a> — Pruebas de interfaz repetibles</h3>
           <ul>
             <li>Recorrido agéntico + <strong>aserciones exactas</strong> + diff visual.</li>
             <li><strong>Caché/repetición:</strong> graba pasos verificados y los repite en CI sin llamar al LLM.</li>
             <li><strong>Límites:</strong> aún es <em>pre-1.0</em> (fijar versión exacta) y tiene telemetría anónima (desactivable).</li>
           </ul>
         </div>
-        <div class="card card-ok">
+        <div class="bridge-mid">⇄</div>
+        <div class="bridge-col bridge-after">
           <h3>Retro basada en datos (no en sensaciones)</h3>
           <ul>
             <li>Audita logs reales, retrabajo y qué capa atrapó cada defecto (<code>experimento A/B</code>).</li>
@@ -116,52 +169,54 @@
       </div>
     
 </div>
-<div id="e2e-deterministic-recorders" class="step" data-x="1460" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="e2e-deterministic-recorders" class="step" data-x="3360" data-y="1040" data-z="0" data-scale="1.0">
+<span class="step-pin" aria-hidden="true">06</span>
 
-      <div class="badge-row"><span class="badge badge-theory">Teoría · E2E Determinista (Sin LLM)</span></div>
-      <h2>Testing E2E Determinista Guiado por el Usuario</h2>
-      <div class="grid-2">
-        <div class="card card-accent">
-          <h3>Playwright Codegen</h3>
-          <p><code>npx playwright codegen &lt;url&gt;</code></p>
-          <p>Graba clics/inputs y genera tests con locators semánticos (<code>getByRole</code>, <code>getByLabel</code>) listos para CI.</p>
-        </div>
-        <div class="card card-accent">
-          <h3>Chrome DevTools Recorder</h3>
-          <p>Nativo en DevTools (cero instalación). Exporta flujos a JSON, Puppeteer, <code>@puppeteer/replay</code> o Playwright.</p>
-        </div>
-        <div class="card">
-          <h3>Cypress Studio</h3>
-          <p>Integrado en el runner de Cypress: permite extender un spec existente grabando pasos directo en la app.</p>
-        </div>
-        <div class="card">
-          <h3>Selenium IDE</h3>
-          <p>Extensión clásica multi-navegador con exportación a WebDriver (JS, Python, Java, C#) para stacks legacy.</p>
-        </div>
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · E2E Determinista (Sin LLM)</span>
+        <span class="step-index">06 / 08</span>
       </div>
-      <div class="card card-ok" style="margin-top:12px;">
-        <p style="margin:0;"><strong>Flujo híbrido recomendado:</strong> el <strong>humano graba</strong> el recorrido crítico (<em>login</em>, pagos, <em>checkout</em>) → el <strong>agente limpia locators</strong> y agrega aserciones explícitas y casos negativos → <strong>CI corre determinista</strong> sin LLM ni tokens.</p>
+      <h2>Testing E2E Determinista Guiado por el Usuario</h2>
+      <table class="arch-table">
+        <thead><tr><th>Herramienta</th><th>Cómo funciona</th><th>Fortaleza principal</th></tr></thead>
+        <tbody>
+          <tr><td class="col-accent"><strong>Playwright Codegen</strong></td><td><code>npx playwright codegen &lt;url&gt;</code></td><td>Locators semánticos (<code>getByRole</code>, <code>getByLabel</code>) listos para CI</td></tr>
+          <tr><td class="col-accent"><strong>Chrome DevTools Recorder</strong></td><td>Nativo en DevTools (cero instalación)</td><td>Exporta a JSON, Puppeteer, <code>@puppeteer/replay</code> o Playwright</td></tr>
+          <tr><td><strong>Cypress Studio</strong></td><td>Integrado en el runner de Cypress</td><td>Extiende specs existentes grabando pasos directo en la app</td></tr>
+          <tr><td><strong>Selenium IDE</strong></td><td>Extensión clásica multi-navegador</td><td>Exporta a WebDriver (JS, Python, Java, C#) para stacks legacy</td></tr>
+        </tbody>
+      </table>
+      <div class="callout-bar is-green" style="margin-top:20px;">
+        <strong>Flujo híbrido recomendado:</strong> el <strong>humano graba</strong> el recorrido crítico (<em>login</em>, pagos, <em>checkout</em>) → el <strong>agente limpia locators</strong> y agrega aserciones explícitas y casos negativos → <strong>CI corre determinista</strong> sin LLM ni tokens.
       </div>
     
 </div>
-<div id="lab-4" class="step" data-x="2920" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="lab-4" class="step" data-x="1680" data-y="1040" data-z="-280" data-scale="0.85">
+<span class="step-pin" aria-hidden="true">07</span>
 
-      <div class="badge-row"><span class="badge badge-lab">Práctica Hands-on</span></div>
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-lab">Práctica Hands-on</span>
+        <span class="step-index">07 / 08</span>
+      </div>
       <h2>Laboratorio 4: Gate + UI + Hook/Bypass + Retro con Datos</h2>
       <p><strong>Lab único:</strong> <code>~/mindsoft-taskboard-lab</code> (correr <code>seed-clase4-pr.sh</code> para crear <code>review/seeded-defects</code>).</p>
-      <ol>
-        <li><strong>Gate + Review 2 ejes:</strong> corre <code>npm run gate</code> en <code>review/seeded-defects</code> + review fresco; cuenta <strong>qué capa atrapó cada defecto</strong> (ejecutado vs. leído).</li>
-        <li><strong>UI repetible:</strong> levanta <code>npm start</code> (puerto <code>4173</code>) y verifica un recorrido real con aserciones exactas (con <code>e2e</code> fijado o test HTTP/Playwright).</li>
-        <li><strong>Hook + bypass + injection:</strong> activa <code>pre-commit-guard.sh</code>, intenta saltarlo (documenta qué NO detiene) y lee <code>pi-issue.md</code>.</li>
-        <li><strong>Retro con datos:</strong> usa tus números de Clase 3→4 y convierte <strong>1 regla en prosa</strong> en un check real dentro de <code>scripts/gate.mjs</code>.</li>
+      <ol class="lab-steps">
+        <li><div><strong>Gate + Review 2 ejes:</strong> corre <code>npm run gate</code> en <code>review/seeded-defects</code> + review fresco; cuenta <strong>qué capa atrapó cada defecto</strong> (ejecutado vs. leído).</div></li>
+        <li><div><strong>UI repetible:</strong> levanta <code>npm start</code> (puerto <code>4173</code>) y verifica un recorrido real con aserciones exactas (con <code>e2e</code> fijado o test HTTP/Playwright).</div></li>
+        <li><div><strong>Hook + bypass + injection:</strong> activa <code>pre-commit-guard.sh</code>, intenta saltarlo (documenta qué NO detiene) y lee <code>pi-issue.md</code>.</div></li>
+        <li><div><strong>Retro con datos:</strong> usa tus números de Clase 3→4 y convierte <strong>1 regla en prosa</strong> en un check real dentro de <code>scripts/gate.mjs</code>.</div></li>
       </ol>
     
 </div>
-<div id="qa-4" class="step" data-x="4380" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="qa-4" class="step is-quiet-surface" data-x="0" data-y="1040" data-z="0" data-scale="1.0">
+<span class="step-pin" aria-hidden="true">08</span>
 
-      <div class="badge-row"><span class="badge badge-qa">Cierre del Curso</span></div>
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-qa">Cierre del Curso</span>
+        <span class="step-index">08 / 08</span>
+      </div>
       <h2>Reflexión final para el equipo</h2>
-      <ol>
+      <ol class="quiet-list">
         <li><strong>Rigor proporcional al riesgo:</strong> ¿en qué cambios de Mindsoft vale la pena usar spec, tickets y worktrees — y dónde conviene un flujo ligero o sin agente?</li>
         <li><strong>Evidencia antes que autoridad:</strong> ¿qué cambios pasarían hoy sin comprobar ejecutando lo que afirmó el agente (o quien revisó)?</li>
         <li><strong>Checks deterministas:</strong> ¿cuáles de sus reglas actuales en prosa podrían convertirse en un check automático?</li>
@@ -170,16 +225,20 @@
       </ol>
     
 </div>
-<div id="overview" class="step overview-step" data-x="2190" data-y="1020" data-scale="4.7"></div>
+<div id="overview" class="step overview-step" data-x="2520" data-y="520" data-z="240" data-scale="5.9"></div>
   </div>
-  <div class="hud">
+  <nav class="hud" aria-label="Navegación de presentación">
     <a href="/">← Índice</a>
-    <span><strong>Clase 4</strong></span>
-    <span id="hud-counter">Slide 1 / 8</span>
-    <button id="hud-prev" type="button">← Ant</button>
-    <button id="hud-next" type="button">Sig →</button>
+    <span class="hud-sep"></span>
+    <span><strong>C4</strong></span>
+    <div class="hud-dots"><button type="button" class="hud-dot" data-target="portada" aria-label="Ir a diapositiva 1"></button><button type="button" class="hud-dot" data-target="rules-placement" aria-label="Ir a diapositiva 2"></button><button type="button" class="hud-dot" data-target="code-review-2axis" aria-label="Ir a diapositiva 3"></button><button type="button" class="hud-dot" data-target="hooks-and-limits" aria-label="Ir a diapositiva 4"></button><button type="button" class="hud-dot" data-target="e2e-ui-retro" aria-label="Ir a diapositiva 5"></button><button type="button" class="hud-dot" data-target="e2e-deterministic-recorders" aria-label="Ir a diapositiva 6"></button><button type="button" class="hud-dot" data-target="lab-4" aria-label="Ir a diapositiva 7"></button><button type="button" class="hud-dot" data-target="qa-4" aria-label="Ir a diapositiva 8"></button></div>
+    <span id="hud-counter" class="hud-counter">01 / 08</span>
+    <span class="hud-sep"></span>
+    <button id="hud-prev" type="button" aria-label="Anterior">←</button>
+    <button id="hud-next" type="button" aria-label="Siguiente">→</button>
     <button id="hud-overview" type="button">Mapa (O)</button>
-  </div>
+    <button id="hud-motion" type="button" aria-pressed="false">3D</button>
+  </nav>
   <script src="/shared/impress.js"></script>
   <script src="/shared/deck.js"></script>
 </body>

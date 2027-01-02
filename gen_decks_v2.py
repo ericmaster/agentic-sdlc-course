@@ -216,587 +216,1691 @@ write("recursos/fuentes-y-notebooklm.md", """
   https://www.aihero.dev/tips-for-ai-coding-with-ralph-wiggum
 """)
 
-# Presentations CSS additions for SVG diagrams & visual polish
-(P / "shared/curso.css").write_text("""* { box-sizing: border-box; }
-html, body {
-  margin: 0; padding: 0;
-  background: radial-gradient(circle at 20% 20%, #172554 0%, #0b1120 55%, #060913 100%);
-  color: #e2e8f0;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  min-height: 100%;
+# Presentations CSS additions — Living Blueprint Editorial Atlas (impress.js v2.0.0)
+# Combines:
+#   A) Warm blueprint paper (#F7F5F0) + charcoal ink (#11161D, 16.6:1 AAA) + live world-canvas SVG
+#   B) 6 distinct composition archetypes + 5 editorial illustrations (mix-blend-mode: multiply)
+#   C) Spatial 3D serpentine camera + interactive HUD minimap + reduced-motion + WCAG 2.2 AA
+
+for _sub in ("shared", "shared/img", "clase-1", "clase-2", "clase-3", "clase-4"):
+    (P / _sub).mkdir(parents=True, exist_ok=True)
+
+(P / "shared/curso.css").write_text("""
+:root {
+  --surface-canvas: #F7F5F0;
+  --surface-elevated: #FFFFFF;
+  --surface-muted: #ECE8DF;
+  --surface-ink: #141A23;
+  --surface-ink-soft: #1E2736;
+  --ink-primary: #11161D;
+  --ink-secondary: #3E4756;
+  --ink-muted: #525D6E;
+  --ink-on-dark: #F4F1EA;
+  --ink-on-dark-muted: #CBD5E1;
+  --accent-blueprint: #1543A8;
+  --accent-blueprint-soft: #E8EEF9;
+  --accent-blueprint-on-dark: #8AB4FF;
+  --accent-gate: #065F46;
+  --accent-gate-soft: #E6F4EF;
+  --accent-signal: #9E2A1C;
+  --accent-signal-soft: #FBECE9;
+  --accent-amber: #92400E;
+  --accent-amber-soft: #FEF3DC;
+  --rule-hairline: rgba(17, 22, 29, 0.14);
+  --rule-strong: rgba(17, 22, 29, 0.28);
+  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "IBM Plex Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
 }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--surface-canvas);
+  background-image:
+    linear-gradient(to right, rgba(20, 26, 35, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 26, 35, 0.042) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
 body.impress-enabled { overflow: hidden; }
+
 .fallback-message {
   display: none;
-  padding: 16px;
-  background: #7f1d1d;
-  color: #fecaca;
+  padding: 16px 24px;
+  background: var(--accent-signal-soft);
+  color: var(--accent-signal);
+  border-bottom: 2px solid var(--accent-signal);
   text-align: center;
+  font-weight: 600;
 }
 .impress-not-supported .fallback-message { display: block; }
 
-.step {
-  width: 1140px;
-  min-height: 710px;
-  padding: 40px 50px;
-  border-radius: 22px;
-  background: rgba(15, 23, 42, 0.92);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-  transition: opacity 0.6s ease, border-color 0.4s ease;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
-.impress-enabled .step { opacity: 0.20; }
-.impress-enabled .step.active {
-  opacity: 1;
-  border-color: rgba(56, 189, 248, 0.55);
-}
-.step.overview-step {
-  background: transparent;
-  border: none;
-  box-shadow: none;
+
+/* World-canvas shared SVG inside impress.js 3D space */
+.world-canvas {
+  position: absolute;
   pointer-events: none;
+  z-index: -1;
+  overflow: visible;
+  transform: translateZ(-320px);
+  transform-origin: 0 0;
 }
+.world-edge-base {
+  fill: none;
+  stroke: #C8C2B4;
+  stroke-width: 5;
+  stroke-dasharray: 12 10;
+  stroke-linecap: round;
+}
+.world-edge-live {
+  fill: none;
+  stroke: var(--accent-blueprint);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.world-edge-live.is-reached { stroke-dashoffset: 0; }
 
-.badge-row {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-.badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-.badge-theory { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
-.badge-lab { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
-.badge-qa { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
-.badge-meta { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.28); }
-.badge-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
-
-h1 { font-size: 44px; line-height: 1.12; margin: 0 0 16px 0; color: #f8fafc; }
-h2 { font-size: 32px; line-height: 1.2; margin: 0 0 16px 0; color: #f1f5f9; }
-h3 { font-size: 21px; margin: 0 0 10px 0; color: #38bdf8; }
-p, li { font-size: 20px; line-height: 1.45; color: #cbd5e1; }
-ul, ol { margin: 8px 0; padding-left: 24px; }
-li { margin-bottom: 8px; }
-strong { color: #f8fafc; }
-code {
-  font-family: "JetBrains Mono", "Fira Code", monospace;
-  background: rgba(30, 41, 59, 0.95);
-  color: #7dd3fc;
-  padding: 2px 7px;
-  border-radius: 6px;
-  font-size: 0.86em;
-}
-pre {
-  background: #020617;
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  border-radius: 12px;
-  padding: 14px 18px;
-  font-size: 16px;
-  line-height: 1.42;
-  overflow-x: auto;
-  color: #e2e8f0;
-  margin: 12px 0;
-}
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 12px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; }
-.card {
-  background: rgba(30, 41, 59, 0.65);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 14px;
-  padding: 18px 20px;
-}
-.card p, .card li { font-size: 18px; }
-.card-accent { border-color: rgba(56, 189, 248, 0.45); }
-.card-warn { border-color: rgba(245, 158, 11, 0.45); }
-.card-ok { border-color: rgba(16, 185, 129, 0.45); }
-.card-danger { border-color: rgba(239, 68, 68, 0.45); }
-
-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 17px; }
-th, td { border: 1px solid rgba(148, 163, 184, 0.24); padding: 9px 13px; text-align: left; vertical-align: top; }
-th { background: rgba(30, 41, 59, 0.9); color: #7dd3fc; }
-
-.quote {
-  border-left: 4px solid #38bdf8;
-  padding: 10px 18px;
-  background: rgba(30, 41, 59, 0.5);
-  border-radius: 0 12px 12px 0;
-  font-style: italic;
-  font-size: 20px;
-  color: #e2e8f0;
-  margin: 12px 0;
-}
-
-.diagram-box {
-  background: rgba(2, 6, 23, 0.72);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  border-radius: 14px;
-  padding: 14px;
-  margin: 12px 0;
-  text-align: center;
-}
-.diagram-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-
-.hud {
-  position: fixed;
-  bottom: 16px;
+/* Crisp HTML milestone pin attached directly to each .step plane */
+.step-pin {
+  position: absolute;
+  top: -54px;
   left: 50%;
   transform: translateX(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--surface-canvas);
+  color: #647082;
+  border: 3px solid #B8B1A2;
+  box-shadow: 0 4px 12px rgba(17, 22, 29, 0.08);
+  pointer-events: none;
+  transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.step.past .step-pin,
+body.impress-on-overview .step:not(.overview-step) .step-pin {
+  background: var(--accent-gate);
+  border-color: var(--accent-gate);
+  color: #FFFFFF;
+}
+.step.active .step-pin {
+  background: var(--accent-blueprint);
+  border-color: var(--accent-blueprint);
+  color: #FFFFFF;
+  box-shadow: 0 0 0 8px rgba(21, 67, 168, 0.22);
+}
+
+.world-caption {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  fill: var(--ink-secondary);
+  text-anchor: middle;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+.world-axis-tick {
+  stroke: rgba(20, 26, 35, 0.12);
+  stroke-width: 1.5;
+}
+
+/* Base Step Card (1200x680 projector reference) */
+.step {
+  width: 1200px;
+  min-height: 680px;
+  padding: 40px 50px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-elevated);
+  border: 1px solid var(--rule-hairline);
+  box-shadow: 0 18px 48px rgba(17, 22, 29, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+  transition: opacity 0.55s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+  color: var(--ink-primary);
+}
+.step.is-hero-surface {
+  background: var(--surface-canvas);
+  border: 1px solid rgba(17, 22, 29, 0.16);
+}
+.step.is-quiet-surface {
+  background: var(--surface-canvas);
+  border: 1px solid var(--rule-hairline);
+  justify-content: center;
+}
+.step.is-split-surface {
+  padding: 0;
+}
+.impress-enabled .step {
+  opacity: 0.14;
+  pointer-events: none;
+}
+.impress-enabled .step.past { opacity: 0.28; }
+.impress-enabled .step.active {
+  opacity: 1;
+  pointer-events: auto;
+  border-color: rgba(21, 67, 168, 0.34);
+  box-shadow: 0 26px 68px rgba(17, 22, 29, 0.14);
+}
+body.impress-on-overview .step:not(.overview-step) {
+  opacity: 0.94;
+  pointer-events: auto;
+  cursor: pointer;
+}
+body.impress-on-overview .step:not(.overview-step):hover {
+  border-color: var(--accent-blueprint);
+  box-shadow: 0 20px 50px rgba(21, 67, 168, 0.22);
+}
+
+#impress .step.overview-step,
+#impress .step.overview-step.active,
+.step.overview-step {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  pointer-events: none;
+  padding: 0;
+}
+
+/* Metadata & Eyebrow */
+.eyebrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule-hairline);
+}
+.eyebrow-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+}
+.eyebrow-theory { background: var(--accent-blueprint-soft); color: var(--accent-blueprint); }
+.eyebrow-lab { background: var(--accent-gate-soft); color: var(--accent-gate); }
+.eyebrow-qa { background: var(--accent-amber-soft); color: var(--accent-amber); }
+.eyebrow-meta { background: var(--surface-muted); color: var(--ink-secondary); }
+.eyebrow-risk { background: var(--accent-signal-soft); color: var(--accent-signal); }
+.step-index {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Typography (projection-safe, AAA >= 7:1) */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--ink-primary);
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+h1 { font-size: 46px; line-height: 1.08; margin-bottom: 16px; font-weight: 700; }
+h2 { font-size: 33px; line-height: 1.15; margin-bottom: 14px; font-weight: 700; }
+h3 { font-size: 20px; line-height: 1.25; margin-bottom: 8px; font-weight: 700; }
+p, li {
+  font-size: 19px;
+  line-height: 1.44;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+p + p { margin-top: 10px; }
+ul, ol { margin: 8px 0 0 0; padding-left: 22px; }
+li { margin-bottom: 8px; }
+li:last-child { margin-bottom: 0; }
+strong { color: var(--ink-primary); font-weight: 600; }
+a { color: var(--accent-blueprint); text-decoration: underline; text-underline-offset: 3px; }
+code {
+  font-family: var(--font-mono);
+  background: var(--surface-muted);
+  color: var(--ink-primary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.84em;
+  border: 1px solid rgba(17, 22, 29, 0.08);
+}
+pre {
+  font-family: var(--font-mono);
+  background: var(--surface-ink);
+  color: var(--ink-on-dark);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  font-size: 15px;
+  line-height: 1.48;
+  overflow-x: auto;
+  margin: 12px 0 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.cite-line {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--rule-hairline);
+}
+.cite-line code { font-size: 0.9em; }
+
+/* Archetype 1: Hero Editorial */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 28px;
+  align-items: center;
+  flex: 1;
+}
+.hero-copy p.lead {
+  font-size: 21px;
+  line-height: 1.44;
+  color: var(--ink-secondary);
+  max-width: 58ch;
+}
+.hero-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.editorial-img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  display: block;
+}
+.img-caption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 6px;
+}
+.roadmap-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 20px;
+  border-top: 2px solid var(--ink-primary);
+  padding-top: 14px;
+}
+.roadmap-item {
+  padding: 0 18px 0 0;
+  border-right: 1px solid var(--rule-hairline);
+  margin-right: 18px;
+}
+.roadmap-item:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+.roadmap-item .k {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-blueprint);
+  margin-bottom: 4px;
+}
+.roadmap-item.is-lab .k { color: var(--accent-gate); }
+.roadmap-item.is-qa .k { color: var(--accent-amber); }
+.roadmap-item p { font-size: 16px; line-height: 1.38; color: var(--ink-secondary); }
+
+/* Archetype 2: Tension Split (60% light / 40% dark ink panel <= 40% surface) */
+.split-grid {
+  display: grid;
+  grid-template-columns: 1.48fr 1fr;
+  flex: 1;
+  min-height: 678px;
+  border-radius: calc(var(--radius-lg) - 1px);
+  overflow: hidden;
+}
+.split-light {
+  padding: 38px 42px 36px 48px;
+  background: var(--surface-elevated);
+  display: flex;
+  flex-direction: column;
+}
+.split-dark {
+  padding: 38px 40px 36px 38px;
+  background: var(--surface-ink);
+  color: var(--ink-on-dark);
+  border-left: 3px solid var(--accent-blueprint);
+  display: flex;
+  flex-direction: column;
+}
+.split-dark.is-risk { border-left-color: #D97706; }
+.split-dark h3 { color: var(--accent-blueprint-on-dark); font-size: 20px; margin-bottom: 12px; }
+.split-dark.is-risk h3 { color: #FCD34D; }
+.split-dark p, .split-dark li { color: var(--ink-on-dark-muted); font-size: 17.5px; line-height: 1.46; }
+.split-dark strong { color: #FFFFFF; }
+.split-dark code {
+  background: rgba(255, 255, 255, 0.11);
+  color: #E2E8F0;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.split-dark pre {
+  background: #0B1017;
+  border-color: rgba(255, 255, 255, 0.12);
+  font-size: 14.5px;
+  padding: 13px 15px;
+}
+.split-dark .eyebrow {
+  background: rgba(138, 180, 255, 0.14);
+  color: var(--accent-blueprint-on-dark);
+  align-self: flex-start;
+  margin-bottom: 12px;
+}
+.split-dark.is-risk .eyebrow {
+  background: rgba(252, 211, 77, 0.14);
+  color: #FCD34D;
+}
+
+/* Archetype 3: Before-After Bridge */
+.bridge-grid {
+  display: grid;
+  grid-template-columns: 1fr 48px 1fr;
   gap: 14px;
-  background: rgba(15, 23, 42, 0.88);
+  align-items: stretch;
+  margin-top: 12px;
+  flex: 1;
+}
+.bridge-col {
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+}
+.bridge-before {
+  background: var(--surface-muted);
+  border-left: 4px solid var(--accent-signal);
+}
+.bridge-before h3 { color: var(--accent-signal); }
+.bridge-after {
+  background: var(--surface-canvas);
+  border: 1px solid var(--rule-hairline);
+  border-left: 4px solid var(--accent-gate);
+}
+.bridge-after h3 { color: var(--accent-gate); }
+.bridge-mid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent-blueprint);
+}
+.bridge-col p, .bridge-col li { font-size: 17.5px; line-height: 1.44; }
+.bridge-col pre { font-size: 14px; padding: 12px 14px; }
+
+/* Archetype 4: Full-Stage Diagram */
+.diagram-stage {
+  background: var(--surface-canvas);
+  border: 1px solid var(--rule-hairline);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin: 6px 0 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.diagram-stage svg {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  display: block;
+}
+.diagram-stage.is-tall svg { max-height: 410px; }
+.diagram-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-hairline);
+}
+.diagram-notes.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.note-col h3 { font-size: 17px; color: var(--ink-primary); margin-bottom: 4px; }
+.note-col h3.c-blue { color: var(--accent-blueprint); }
+.note-col h3.c-green { color: var(--accent-gate); }
+.note-col h3.c-amber { color: var(--accent-amber); }
+.note-col h3.c-red { color: var(--accent-signal); }
+.note-col p { font-size: 16px; line-height: 1.38; color: var(--ink-secondary); }
+
+/* Archetype 5: Architectural Table */
+table.arch-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+table.arch-table th {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 2px solid var(--ink-primary);
+}
+table.arch-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--rule-hairline);
+  vertical-align: top;
+  color: var(--ink-secondary);
+  line-height: 1.38;
+}
+table.arch-table td strong { color: var(--ink-primary); }
+table.arch-table td.col-accent { color: var(--accent-blueprint); font-weight: 600; }
+table.arch-table tr:last-child td { border-bottom: none; }
+
+/* Open Editorial Lists (replacing identical boxed grids) */
+.editorial-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px 36px;
+  margin-top: 14px;
+}
+.editorial-matrix.cols-3 { grid-template-columns: repeat(3, 1fr); gap: 20px 28px; }
+.matrix-item {
+  border-top: 2px solid var(--ink-primary);
+  padding-top: 12px;
+}
+.matrix-item.is-blue { border-top-color: var(--accent-blueprint); }
+.matrix-item.is-green { border-top-color: var(--accent-gate); }
+.matrix-item.is-amber { border-top-color: #B45309; }
+.matrix-item.is-red { border-top-color: var(--accent-signal); }
+.matrix-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+.matrix-item h3 { font-size: 20px; margin-bottom: 6px; color: var(--ink-primary); }
+.matrix-item p, .matrix-item li { font-size: 17px; line-height: 1.42; }
+
+.callout-bar {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--accent-blueprint);
+  background: var(--accent-blueprint-soft);
+  color: var(--ink-primary);
+  font-size: 17px;
+  line-height: 1.42;
+}
+.callout-bar.is-amber {
+  border-left-color: #B45309;
+  background: var(--accent-amber-soft);
+}
+.callout-bar.is-green {
+  border-left-color: var(--accent-gate);
+  background: var(--accent-gate-soft);
+}
+.callout-bar strong { color: var(--ink-primary); }
+
+.editorial-quote {
+  border-left: 4px solid var(--accent-blueprint);
+  padding: 12px 20px;
+  background: var(--surface-canvas);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--ink-primary);
+  margin: 4px 0 16px 0;
+}
+
+/* Archetype 6: Lab Blueprint */
+.lab-steps {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0 0;
+  counter-reset: lab-step;
+}
+.lab-steps li {
+  counter-increment: lab-step;
+  display: block;
+  position: relative;
+  padding: 9px 0 9px 52px;
+  border-bottom: 1px solid var(--rule-hairline);
+  margin-bottom: 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.lab-steps li:last-child { border-bottom: none; }
+.lab-steps li::before {
+  content: "0" counter(lab-step);
+  position: absolute;
+  left: 0;
+  top: 9px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-gate);
+  background: var(--accent-gate-soft);
+  border-radius: 6px;
+  width: 38px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Archetype 7: Quiet Reflection / Q&A */
+.quiet-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0 0;
+  counter-reset: q-item;
+}
+.quiet-list li {
+  counter-increment: q-item;
+  display: block;
+  position: relative;
+  padding: 12px 0 12px 54px;
+  border-bottom: 1px solid var(--rule-hairline);
+  font-size: 19px;
+  line-height: 1.40;
+  color: var(--ink-primary);
+  margin: 0;
+}
+.quiet-list li:last-child { border-bottom: none; }
+.quiet-list li::before {
+  content: "0" counter(q-item);
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 42px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent-blueprint);
+}
+
+/* Stat anchor */
+.stat-banner {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+.stat-big {
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 700;
+  color: var(--accent-signal);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.stat-label { font-size: 17px; color: var(--ink-secondary); }
+
+/* Intra-slide progressive drawing & substeps */
+.step .svg-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+.step.active .svg-draw,
+.step.past .svg-draw,
+body.impress-on-overview .step .svg-draw {
+  stroke-dashoffset: 0;
+}
+
+.step .substep {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.step .substep.substep-visible,
+.step.past .substep,
+body.impress-on-overview .step .substep {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Spatial HUD (44px clean bottom bar) */
+.hud {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  border: 1px solid var(--rule-strong);
   border-radius: 999px;
-  padding: 8px 18px;
+  padding: 0 14px;
   z-index: 9999;
-  font-size: 14px;
-  color: #cbd5e1;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink-secondary);
+  box-shadow: 0 8px 24px rgba(17, 22, 29, 0.12);
 }
 .hud a, .hud button {
-  background: rgba(30, 41, 59, 0.9);
-  color: #e2e8f0;
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: transparent;
+  color: var(--ink-primary);
+  border: 1px solid transparent;
   border-radius: 999px;
-  padding: 5px 12px;
+  padding: 4px 10px;
+  font-family: var(--font-body);
   font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
 }
-.hud a:hover, .hud button:hover { border-color: #38bdf8; color: #7dd3fc; }
+.hud a:hover, .hud button:hover {
+  background: var(--surface-muted);
+  border-color: var(--rule-hairline);
+}
+.hud a:focus-visible, .hud button:focus-visible {
+  outline: 3px solid var(--accent-blueprint);
+  outline-offset: 2px;
+}
+.hud-sep { width: 1px; height: 18px; background: var(--rule-hairline); }
+.hud-dots { display: flex; align-items: center; gap: 5px; }
+.hud-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  padding: 0 !important;
+  border: 1.5px solid #94A3B8 !important;
+  background: transparent !important;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.hud-dot.is-past { background: var(--accent-gate) !important; border-color: var(--accent-gate) !important; }
+.hud-dot.is-active {
+  background: var(--accent-blueprint) !important;
+  border-color: var(--accent-blueprint) !important;
+  transform: scale(1.38);
+}
+.hud-counter {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+  min-width: 58px;
+  text-align: center;
+}
+#hud-motion[aria-pressed="true"] {
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber);
+}
+
+/* Reduced motion (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  .world-edge-live, .world-node-ring, .world-node-label, .step, .step .svg-draw, .step .substep {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .step .svg-draw { stroke-dashoffset: 0 !important; }
+  .step .substep { opacity: 1 !important; transform: none !important; }
+}
+body.reduced-motion .world-edge-live,
+body.reduced-motion .world-node-ring,
+body.reduced-motion .step,
+body.reduced-motion .step .svg-draw,
+body.reduced-motion .step .substep {
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+}
+body.reduced-motion .step .svg-draw { stroke-dashoffset: 0 !important; }
+body.reduced-motion .step .substep { opacity: 1 !important; transform: none !important; }
+
+/* Print / Static PDF fallback */
+@media print {
+  @page { size: 1280px 720px landscape; margin: 0; }
+  html, body { background: #FFFFFF !important; overflow: visible !important; }
+  .hud, .world-canvas, .step-pin, .overview-step, .fallback-message { display: none !important; }
+  #impress, #impress > div {
+    position: static !important;
+    transform: none !important;
+    width: auto !important;
+    height: auto !important;
+  }
+  .step:not(.overview-step) {
+    position: relative !important;
+    transform: none !important;
+    opacity: 1 !important;
+    page-break-after: always;
+    break-after: page;
+    width: 1200px !important;
+    height: 680px !important;
+    margin: 20px auto !important;
+    box-shadow: none !important;
+    pointer-events: auto !important;
+  }
+  .step .svg-draw { stroke-dashoffset: 0 !important; }
+  .step .substep { opacity: 1 !important; transform: none !important; }
+}
 """, encoding="utf-8")
 
-(P / "index.html").write_text("""<!doctype html>
+(P / "shared/deck.js").write_text("""window.addEventListener('DOMContentLoaded', function () {
+  var impressEl = document.getElementById('impress');
+  var reduceQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  var storedMotion = null;
+  try { storedMotion = sessionStorage.getItem('deck-reduced-motion'); } catch (e) {}
+  var reducedMotion = storedMotion === '1' || (storedMotion === null && reduceQuery && reduceQuery.matches);
+
+  function applyMotionPreference(isReduced) {
+    reducedMotion = !!isReduced;
+    document.body.classList.toggle('reduced-motion', reducedMotion);
+    if (impressEl) {
+      impressEl.setAttribute('data-transition-duration', reducedMotion ? '0' : '750');
+    }
+    var btn = document.getElementById('hud-motion');
+    if (btn) {
+      btn.setAttribute('aria-pressed', reducedMotion ? 'true' : 'false');
+      btn.textContent = reducedMotion ? 'Plano' : '3D';
+      btn.title = reducedMotion ? 'Activar transiciones 3D' : 'Reducir movimiento (modo plano)';
+    }
+    try { sessionStorage.setItem('deck-reduced-motion', reducedMotion ? '1' : '0'); } catch (e) {}
+  }
+
+  applyMotionPreference(reducedMotion);
+
+  var api = impress();
+  api.init();
+
+  // Move shared world-canvas SVG into impress.js transformed .canvas layer so it pans/zooms 1:1 with steps
+  var worldSvg = document.getElementById('world-canvas');
+  if (worldSvg && impressEl) {
+    var innerCanvas = impressEl.firstElementChild;
+    if (innerCanvas && innerCanvas !== worldSvg && !innerCanvas.classList.contains('step')) {
+      innerCanvas.insertBefore(worldSvg, innerCanvas.firstChild);
+    }
+  }
+
+  var steps = Array.from(document.querySelectorAll('#impress .step:not(.overview-step)'));
+  var dots = Array.from(document.querySelectorAll('.hud-dot'));
+  var edges = Array.from(document.querySelectorAll('.world-edge-live'));
+  var counter = document.getElementById('hud-counter');
+  var liveRegion = document.getElementById('hud-live');
+
+  function updateState(activeEl) {
+    var isOverview = activeEl && activeEl.id === 'overview';
+    var idx = isOverview ? steps.length : steps.indexOf(activeEl);
+
+    if (counter) {
+      if (isOverview) {
+        counter.textContent = 'Mapa';
+      } else if (idx >= 0) {
+        var cur = String(idx + 1).padStart(2, '0');
+        var tot = String(steps.length).padStart(2, '0');
+        counter.textContent = cur + ' / ' + tot;
+      }
+    }
+
+    // WCAG 2.2 AA: mark inactive steps inert so keyboard focus never wanders off-screen
+    steps.forEach(function (el, i) {
+      var inactive = !isOverview && el !== activeEl;
+      if ('inert' in el) el.inert = inactive;
+      if (dots[i]) {
+        dots[i].classList.toggle('is-past', isOverview || (idx >= 0 && i < idx));
+        dots[i].classList.toggle('is-active', !isOverview && i === idx);
+        dots[i].setAttribute('aria-current', (!isOverview && i === idx) ? 'step' : 'false');
+      }
+    });
+
+    // Animate shared world-canvas edges
+    edges.forEach(function (edge) {
+      var toIdx = Number(edge.getAttribute('data-to'));
+      edge.classList.toggle('is-reached', isOverview || (idx >= 0 && toIdx <= idx));
+    });
+
+    // Announce current slide title to screen readers
+    if (liveRegion && activeEl) {
+      var heading = activeEl.querySelector('h1, h2');
+      liveRegion.textContent = isOverview
+        ? 'Vista mapa general'
+        : (heading ? ('Diapositiva ' + (idx + 1) + ': ' + heading.textContent.trim()) : ('Diapositiva ' + (idx + 1)));
+    }
+  }
+
+  document.addEventListener('impress:stepenter', function (e) {
+    updateState(e.target);
+  });
+
+  // Allow clicking any slide directly from the overview map
+  steps.forEach(function (el) {
+    el.addEventListener('click', function () {
+      if (document.body.classList.contains('impress-on-overview')) {
+        api.goto(el.id);
+      }
+    });
+  });
+
+  dots.forEach(function (dot) {
+    dot.addEventListener('click', function () {
+      var targetId = dot.getAttribute('data-target');
+      if (targetId) api.goto(targetId);
+    });
+  });
+
+  var prevBtn = document.getElementById('hud-prev');
+  var nextBtn = document.getElementById('hud-next');
+  var overBtn = document.getElementById('hud-overview');
+  var motionBtn = document.getElementById('hud-motion');
+
+  if (prevBtn) prevBtn.addEventListener('click', function () { api.prev(); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { api.next(); });
+  if (overBtn) overBtn.addEventListener('click', function () { api.goto('overview'); });
+  if (motionBtn) motionBtn.addEventListener('click', function () { applyMotionPreference(!reducedMotion); });
+
+  document.addEventListener('keydown', function (e) {
+    var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    if (e.key === 'o' || e.key === 'O') {
+      api.goto('overview');
+    }
+  });
+
+  var initial = document.querySelector('#impress .step.active') || steps[0];
+  if (initial) updateState(initial);
+});
+""", encoding="utf-8")
+
+FONT_LINKS = (
+    '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+    '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+    '  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">'
+)
+
+(P / "index.html").write_text(f"""<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agentic Coding para el SDLC — Presentaciones (impress.js)</title>
+  <title>Agentic Coding para el SDLC — Presentaciones</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231543A8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='700' font-size='15' fill='%23fff'%3EAG%3C/text%3E%3C/svg%3E">
+  {FONT_LINKS}
   <link rel="stylesheet" href="/shared/curso.css">
   <style>
-    body { padding: 44px 24px; }
-    .container { max-width: 1080px; margin: 0 auto; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 26px; }
-    .deck-card {
-      display: block; text-decoration: none;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 18px;
-      padding: 24px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .deck-card:hover { transform: translateY(-3px); border-color: #38bdf8; }
-    .deck-card h2 { font-size: 24px; margin-bottom: 10px; }
-    .deck-card p { font-size: 17px; margin: 0; }
+    body {{ padding: 24px 28px 24px 28px; }}
+    .index-wrap {{ max-width: 1180px; margin: 0 auto; }}
+    .index-hero {{
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--ink-primary);
+    }}
+    .index-hero h1 {{ font-size: 42px; margin: 8px 0 8px 0; }}
+    .index-hero p {{ font-size: 17px; color: var(--ink-secondary); max-width: 52ch; margin: 0; }}
+    .index-hero img {{ width: 100%; max-height: 215px; object-fit: contain; }}
+    .deck-list {{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 24px;
+      margin-top: 20px;
+    }}
+    .deck-row {{
+      display: block;
+      text-decoration: none;
+      background: var(--surface-elevated);
+      border: 1px solid var(--rule-hairline);
+      border-top: 4px solid var(--accent-blueprint);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }}
+    .deck-row.is-lab {{ border-top-color: var(--accent-gate); }}
+    .deck-row.is-amber {{ border-top-color: #B45309; }}
+    .deck-row:hover {{
+      transform: translateY(-3px);
+      border-color: var(--accent-blueprint);
+      box-shadow: 0 16px 38px rgba(17, 22, 29, 0.1);
+    }}
+    .deck-row h2 {{ font-size: 21px; margin: 6px 0 6px 0; color: var(--ink-primary); }}
+    .deck-row p {{ font-size: 15px; color: var(--ink-secondary); line-height: 1.4; margin: 0; }}
+    .deck-meta {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-blueprint);
+    }}
+    .deck-row.is-lab .deck-meta {{ color: var(--accent-gate); }}
+    .deck-row.is-amber .deck-meta {{ color: var(--accent-amber); }}
+    .deck-footer {{
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule-hairline);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }}
+    @media (max-width: 860px) {{
+      .index-hero, .deck-list {{ grid-template-columns: 1fr; }}
+    }}
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="badge-row">
-      <span class="badge badge-meta">Mindsoft × Nimblersoft</span>
-      <span class="badge badge-theory">4 Clases</span>
-      <span class="badge badge-lab">impress.js</span>
-    </div>
-    <h1>Mejores Prácticas de Agentic Coding para el SDLC</h1>
-    <p>Presentaciones interactivas por clase. Cada sesión combina teoría con ejemplos concretos, práctica <em>hands-on</em> y espacio abierto para dudas y preguntas. Usa flechas <code>←</code> / <code>→</code> o <code>O</code> para vista general.</p>
+  <div class="index-wrap">
+    <section class="index-hero">
+      <div>
+        <div class="eyebrow-group">
+          <span class="eyebrow eyebrow-meta">Mindsoft × Nimblersoft</span>
+          <span class="eyebrow eyebrow-theory">4 Clases · Canvas 3D</span>
+        </div>
+        <h1>Mejores Prácticas de Agentic Coding para el SDLC</h1>
+        <p>Presentaciones interactivas con navegación espacial, diagramas progresivos y modo de movimiento reducido. Usa flechas <code>←</code> / <code>→</code> o <code>O</code> para abrir el mapa general.</p>
+      </div>
+      <div>
+        <img src="/shared/img/hero-course.png" alt="Ilustración editorial de planos modulares convergiendo en un sistema ordenado">
+      </div>
+    </section>
 
-    <div class="cards">
-      <a class="deck-card" href="/clase-1/">
-        <div class="badge-row"><span class="badge badge-theory">Clase 1</span></div>
+    <div class="deck-list">
+      <a class="deck-row" href="/clase-1/">
+        <div class="deck-meta"><span>Clase 01</span><span>Fundamentos →</span></div>
         <h2>SDLC Antes vs. Ahora, Context Engineering y Skills</h2>
-        <p>Diagnóstico inicial, evolución del SDLC tradicional al agéntico, 3 niveles de SDD, <code>spec-kitty</code>, Smart Zone, <code>AGENTS.md</code>, <code>GLOSSARY.md</code> y skills de Matt Pocock.</p>
+        <p>Diagnóstico inicial, evolución del SDLC, 3 niveles de SDD, DAG/ADG, Smart Zone, <code>AGENTS.md</code>, <code>GLOSSARY.md</code>, MCP vs. API y skills de Matt Pocock.</p>
       </a>
-      <a class="deck-card" href="/clase-2/">
-        <div class="badge-row"><span class="badge badge-theory">Clase 2</span></div>
+      <a class="deck-row is-lab" href="/clase-2/">
+        <div class="deck-meta"><span>Clase 02</span><span>Especificación →</span></div>
         <h2>Especificación, Grilling y Descomposición en Tasks</h2>
-        <p>4 modos de fallo, <code>/grill-me</code> y <code>/grill-with-docs</code> hacia <em>Specify &amp; Clarify</em>, ADRs, <em>vertical tracer bullets</em> y módulos profundos en <em>brownfield</em>.</p>
+        <p>Niveles SDD y <em>Testing Gap</em> (Bug0), 4 modos de fallo, <code>/grill-with-docs</code> → <code>/to-spec</code>, invariantes, <em>tracer bullets</em> y módulos profundos en <em>brownfield</em>.</p>
       </a>
-      <a class="deck-card" href="/clase-3/">
-        <div class="badge-row"><span class="badge badge-theory">Clase 3</span></div>
+      <a class="deck-row is-amber" href="/clase-3/">
+        <div class="deck-meta"><span>Clase 03</span><span>Ejecución →</span></div>
         <h2>Delegar, Verificar e Integrar</h2>
-        <p>Encargo de delegación, modelos por rol, capas de evaluación, ciclo de vida de skills (<code>VENDORED.md</code>), <code>WP03 / WP04</code> en <code>.worktrees/</code>, mutation manual e integración.</p>
+        <p>Flujo de delegación con supervisor bajo esquema, <em>loop engineering topologies</em>, capas de evaluación, <code>VENDORED.md</code>, <code>WP03 / WP04</code> en <code>.worktrees/</code> y mutation manual.</p>
       </a>
-      <a class="deck-card" href="/clase-4/">
-        <div class="badge-row"><span class="badge badge-theory">Clase 4</span></div>
+      <a class="deck-row" href="/clase-4/">
+        <div class="deck-meta"><span>Clase 04</span><span>Gobernanza →</span></div>
         <h2>Revisar, Proteger y Mejorar</h2>
-        <p>Dónde va cada regla, severidad, revisión en 2 ejes con contexto fresco, hooks y sus límites reales, <code>e2e</code> UI repetible y retrospectivas basadas en datos.</p>
+        <p>Mapa de reglas y hooks a nivel de <em>harness</em>, revisión en 2 ejes con contexto fresco, límites de hooks, <em>prompt injection</em>, <code>e2e</code>, grabadores deterministas y reflexión final.</p>
       </a>
+    </div>
+
+    <div class="deck-footer">
+      <span>Teclado: ← / → navegar · O mapa general · Botón 3D/Plano accesible</span>
+      <span>impress.js v2.0.0 · Contraste proyector AAA</span>
     </div>
   </div>
 </body>
 </html>
 """, encoding="utf-8")
 
-def render_deck(clase_num, title, slides):
-    parts = []
+
+# Deterministic 3D spatial layout engine (serpentine arc + depth immersion by archetype, zero rotate-x/y)
+DEPTH_BY_ARCHETYPE = {
+    "hero": (0, 1.0),
+    "table": (0, 1.0),
+    "quiet": (0, 1.0),
+    "split": (-120, 0.94),
+    "bridge": (-150, 0.92),
+    "diagram": (-220, 0.88),
+    "lab": (-280, 0.85),
+}
+
+def compute_spatial_layout(slides):
+    """Places slides along a smooth serpentine 3D path with guaranteed anti-collision clearance."""
+    cols = 4
+    dx = 1680
+    dy = 1040
+    placed = []
     for i, s in enumerate(slides):
-        x = (i % 4) * 1460
-        y = (i // 4) * 980
-        rot = s.get("rot", 0)
-        scale = s.get("scale", 1)
-        sid = s.get("id", f"slide-{i+1}")
-        parts.append(
-            f'<div id="{sid}" class="step" data-x="{x}" data-y="{y}" data-z="{s.get("z", 0)}" data-rotate-y="{rot}" data-scale="{scale}">\n{s["html"]}\n</div>'
+        row = i // cols
+        col_raw = i % cols
+        col = col_raw if row % 2 == 0 else (cols - 1 - col_raw)
+        x = col * dx
+        y = row * dy
+        arch = s.get("archetype", "diagram")
+        default_z, default_scale = DEPTH_BY_ARCHETYPE.get(arch, (0, 1.0))
+        z = s.get("z", default_z)
+        scale = s.get("scale", default_scale)
+        placed.append({**s, "x": x, "y": y, "z": z, "scale": scale})
+
+    # Verify anti-collision clearance between every pair of non-overview steps
+    for i in range(len(placed)):
+        for j in range(i + 1, len(placed)):
+            if abs(placed[i]["x"] - placed[j]["x"]) < 1260 and abs(placed[i]["y"] - placed[j]["y"]) < 740:
+                raise AssertionError(
+                    f"Spatial collision between {placed[i]['id']} and {placed[j]['id']}"
+                )
+
+    min_x = min(p["x"] for p in placed) - 960
+    max_x = max(p["x"] for p in placed) + 960
+    min_y = min(p["y"] for p in placed) - 620
+    max_y = max(p["y"] for p in placed) + 620
+    vw = max_x - min_x
+    vh = max_y - min_y
+    cx = (min_x + max_x) / 2
+    cy = (min_y + max_y) / 2
+    ov_scale = round(max(vw / 1180, vh / 640), 2)
+
+    # Build smooth world-canvas SVG path connecting sequential step centers
+    edge_paths = []
+    for i in range(len(placed) - 1):
+        a, b = placed[i], placed[i + 1]
+        ax, ay = a["x"], a["y"]
+        bx, by = b["x"], b["y"]
+        if ay == by:
+            mid_y = ay - 440 if (i % 2 == 0) else ay + 440
+            d = f"M {ax} {ay} C {ax + (bx - ax)*0.35:.0f} {mid_y}, {ax + (bx - ax)*0.65:.0f} {mid_y}, {bx} {by}"
+        else:
+            cx_curve = ax + (780 if (i // cols) % 2 == 0 else -780)
+            d = f"M {ax} {ay} C {cx_curve} {ay + 220}, {cx_curve} {by - 220}, {bx} {by}"
+        edge_paths.append(
+            f'<path class="world-edge-base" d="{d}"/>'
+            f'<path class="world-edge-live" data-from="{i}" data-to="{i+1}" pathLength="100" d="{d}"/>'
         )
-    parts.append(
-        '<div id="overview" class="step overview-step" data-x="2190" data-y="1020" data-scale="4.7"></div>'
+
+    world_svg = (
+        f'<svg id="world-canvas" class="world-canvas" '
+        f'style="left:{min_x}px; top:{min_y}px; width:{vw}px; height:{vh}px;" '
+        f'viewBox="{min_x} {min_y} {vw} {vh}" xmlns="http://www.w3.org/2000/svg">'
+        + "".join(edge_paths)
+        + "</svg>"
     )
+    return placed, world_svg, (round(cx), round(cy), ov_scale)
+
+
+def render_deck(clase_num, title, slides):
+    placed, world_svg, (ov_x, ov_y, ov_scale) = compute_spatial_layout(slides)
+    total = len(placed)
+    parts = [world_svg]
+    dots = []
+
+    for i, s in enumerate(placed):
+        sid = s["id"]
+        arch = s.get("archetype", "diagram")
+        surface_cls = ""
+        if arch == "hero":
+            surface_cls = " is-hero-surface"
+        elif arch == "quiet":
+            surface_cls = " is-quiet-surface"
+        elif arch == "split":
+            surface_cls = " is-split-surface"
+
+        html = s["html"].replace("__IDX__", f"{i+1:02d} / {total:02d}")
+        parts.append(
+            f'<div id="{sid}" class="step{surface_cls}" '
+            f'data-x="{s["x"]}" data-y="{s["y"]}" data-z="{s["z"]}" data-scale="{s["scale"]}">\n'
+            f'<span class="step-pin" aria-hidden="true">{i+1:02d}</span>\n'
+            f'{html}\n</div>'
+        )
+        dots.append(
+            f'<button type="button" class="hud-dot" data-target="{sid}" aria-label="Ir a diapositiva {i+1}"></button>'
+        )
+
+    parts.append(
+        f'<div id="overview" class="step overview-step" data-x="{ov_x}" data-y="{ov_y}" data-z="240" data-scale="{ov_scale}"></div>'
+    )
+
     return f"""<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clase {clase_num}: {title}</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231543A8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='700' font-size='15' fill='%23fff'%3EC{clase_num}%3C/text%3E%3C/svg%3E">
+  {FONT_LINKS}
   <link rel="stylesheet" href="/shared/curso.css">
 </head>
 <body class="impress-not-supported">
   <div class="fallback-message">Tu navegador no soporta las transformaciones 3D requeridas por impress.js.</div>
-  <div id="impress" data-transition-duration="650">
+  <div id="hud-live" class="sr-only" aria-live="polite"></div>
+  <div id="impress" data-transition-duration="750" data-perspective="1100">
     {chr(10).join(parts)}
   </div>
-  <div class="hud">
+  <nav class="hud" aria-label="Navegación de presentación">
     <a href="/">← Índice</a>
-    <span><strong>Clase {clase_num}</strong></span>
-    <span id="hud-counter">Slide 1 / {len(slides)}</span>
-    <button id="hud-prev" type="button">← Ant</button>
-    <button id="hud-next" type="button">Sig →</button>
+    <span class="hud-sep"></span>
+    <span><strong>C{clase_num}</strong></span>
+    <div class="hud-dots">{"".join(dots)}</div>
+    <span id="hud-counter" class="hud-counter">01 / {total:02d}</span>
+    <span class="hud-sep"></span>
+    <button id="hud-prev" type="button" aria-label="Anterior">←</button>
+    <button id="hud-next" type="button" aria-label="Siguiente">→</button>
     <button id="hud-overview" type="button">Mapa (O)</button>
-  </div>
+    <button id="hud-motion" type="button" aria-pressed="false">3D</button>
+  </nav>
   <script src="/shared/impress.js"></script>
   <script src="/shared/deck.js"></script>
 </body>
 </html>
 """
 
+
+# ==============================================================================
+# CLASE 1 (11 slides — alternating archetypes, AAA light/ink, editorial img)
+# ==============================================================================
 clase1_slides = [
-    {"id": "portada", "html": """
-      <div class="badge-row"><span class="badge badge-meta">Clase 1 de 4</span><span class="badge badge-theory">Teoría</span><span class="badge badge-lab">Práctica</span><span class="badge badge-qa">Dudas</span></div>
-      <h1>Del SDLC Tradicional al SDLC Agéntico, Context Engineering y <em>Skills</em></h1>
-      <p>Cómo cambió la ingeniería de software con agentes autónomos y cómo potenciar <strong>SDD / <code>spec-kitty</code></strong> con <strong>skills modulares estilo Matt Pocock</strong>.</p>
-      <div class="grid-3">
-        <div class="card card-accent"><h3>Diagnóstico + Teoría</h3><p>SDLC antes vs. ahora, 3 niveles de SDD, Smart Zone y anatomía de skills.</p></div>
-        <div class="card card-ok"><h3>Práctica Hands-on</h3><p><code>AGENTS.md</code>, <code>GLOSSARY.md</code> y primera skill sobre <code>mindsoft-taskboard</code>.</p></div>
-        <div class="card card-warn"><h3>Dudas y Preguntas</h3><p>Fricciones reales del equipo de Mindsoft en sus repositorios.</p></div>
+    {"id": "portada", "archetype": "hero", "html": """
+      <div class="eyebrow-row">
+        <div class="eyebrow-group"><span class="eyebrow eyebrow-meta">Clase 1 de 4</span><span class="eyebrow eyebrow-theory">Teoría</span><span class="eyebrow eyebrow-lab">Práctica</span><span class="eyebrow eyebrow-qa">Dudas</span></div>
+        <span class="step-index">__IDX__</span>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Del SDLC Tradicional al SDLC Agéntico, Context Engineering y <em>Skills</em></h1>
+          <p class="lead">Cómo cambió la ingeniería de software con agentes autónomos y cómo potenciar <strong>SDD / <code>spec-kitty</code></strong> con <strong>skills modulares estilo Matt Pocock</strong>.</p>
+        </div>
+        <div class="hero-visual">
+          <img class="editorial-img" src="/shared/img/clase1-sdlc.png" alt="Ilustración conceptual del paso de línea manual a flujo modular en paralelo">
+          <span class="img-caption">Ilustración conceptual · Evolución SDLC</span>
+        </div>
+      </div>
+      <div class="roadmap-strip">
+        <div class="roadmap-item"><div class="k">Diagnóstico + Teoría</div><p>SDLC antes vs. ahora, 3 niveles de SDD, Smart Zone y anatomía de skills.</p></div>
+        <div class="roadmap-item is-lab"><div class="k">Práctica Hands-on</div><p><code>AGENTS.md</code>, <code>GLOSSARY.md</code> y primera skill sobre <code>mindsoft-taskboard</code>.</p></div>
+        <div class="roadmap-item is-qa"><div class="k">Dudas y Preguntas</div><p>Fricciones reales del equipo de Mindsoft en sus repositorios.</p></div>
       </div>
     """},
-    {"id": "diagnostico-inicial", "html": """
-      <div class="badge-row"><span class="badge badge-meta">Diagnóstico Inicial</span></div>
-      <h2>Punto de partida del equipo</h2>
-      <p>Antes de entrar en teoría, alineemos cómo trabaja hoy el equipo de Mindsoft:</p>
-      <div class="grid-2">
-        <div class="card card-accent">
-          <h3>Uso actual de Agentes y SDD</h3>
-          <ul>
-            <li>¿Qué herramientas usan más (Claude Code, Codex, Cursor, Copilot, Gemini CLI)?</li>
-            <li>¿En qué nivel sienten que están usando <code>spec-kitty</code>: <em>Spec-first</em> o <em>Spec-anchored</em>?</li>
-          </ul>
+    {"id": "diagnostico-inicial", "archetype": "split", "html": """
+      <div class="split-grid">
+        <div class="split-light">
+          <div class="eyebrow-row">
+            <span class="eyebrow eyebrow-meta">Diagnóstico Inicial</span>
+            <span class="step-index">__IDX__</span>
+          </div>
+          <h2>Punto de partida del equipo</h2>
+          <p style="margin-bottom:14px;">Antes de entrar en teoría, alineemos cómo trabaja hoy el equipo de Mindsoft:</p>
+          <div class="matrix-item is-blue" style="margin-top:8px;">
+            <h3>Uso actual de Agentes y SDD</h3>
+            <ul>
+              <li>¿Qué herramientas usan más (<code>agy</code>, Claude Code, Codex, Cursor, Copilot)?</li>
+              <li>¿En qué nivel sienten que están usando <code>spec-kitty</code>: <em>Spec-first</em> o <em>Spec-anchored</em>?</li>
+            </ul>
+          </div>
         </div>
-        <div class="card card-warn">
-          <h3>Fricciones reales</h3>
+        <div class="split-dark is-risk">
+          <span class="eyebrow">Fricciones reales</span>
+          <h3>Dónde duele hoy</h3>
           <ul>
-            <li>¿Dónde pierden más tiempo hoy: al escribir specs, al corregir código generado o en <em>Code Review</em>?</li>
+            <li>¿Dónde pierden más tiempo: al escribir specs, al corregir código generado o en <em>Code Review</em>?</li>
             <li>¿Qué errores repite su agente aunque ya se los hayan explicado antes?</li>
           </ul>
+          <div style="margin-top:auto; padding-top:16px; border-top:1px solid rgba(255,255,255,0.14);">
+            <p style="font-size:15px;">Anotemos los 2 bloqueos principales para contrastarlos en el laboratorio de hoy.</p>
+          </div>
         </div>
       </div>
     """},
-    {"id": "sdlc-antes-ahora", "rot": 6, "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Evolución del SDLC</span></div>
+    {"id": "sdlc-antes-ahora", "archetype": "diagram", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Evolución del SDLC</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>SDLC Antes de los Agentes vs. SDLC Agéntico</h2>
-      <div class="diagram-box">
-        <svg viewBox="0 0 980 230" xmlns="http://www.w3.org/2000/svg">
-          <rect x="10" y="15" width="960" height="82" rx="12" fill="#1e293b" stroke="#475569"/>
-          <text x="28" y="42" fill="#94a3b8" font-size="14" font-weight="700">ANTES (SDLC TRADICIONAL — CUELLO DE BOTELLA: ESCRIBIR CÓDIGO)</text>
-          <rect x="28" y="54" width="150" height="30" rx="6" fill="#334155"/><text x="103" y="74" text-anchor="middle" fill="#e2e8f0" font-size="14">Ticket / PM</text>
-          <text x="192" y="74" fill="#64748b" font-size="18">→</text>
-          <rect x="210" y="54" width="180" height="30" rx="6" fill="#334155"/><text x="300" y="74" text-anchor="middle" fill="#e2e8f0" font-size="14">Diseño humano</text>
-          <text x="404" y="74" fill="#64748b" font-size="18">→</text>
-          <rect x="422" y="54" width="220" height="30" rx="6" fill="#7c2d12" stroke="#f97316"/><text x="532" y="74" text-anchor="middle" fill="#fed7aa" font-size="14" font-weight="700">Codear línea a línea (Lento)</text>
-          <text x="656" y="74" fill="#64748b" font-size="18">→</text>
-          <rect x="674" y="54" width="130" height="30" rx="6" fill="#334155"/><text x="739" y="74" text-anchor="middle" fill="#e2e8f0" font-size="14">PR pequeño</text>
-          <text x="818" y="74" fill="#64748b" font-size="18">→</text>
-          <rect x="836" y="54" width="115" height="30" rx="6" fill="#334155"/><text x="893" y="74" text-anchor="middle" fill="#e2e8f0" font-size="14">QA / Ops</text>
-
-          <rect x="10" y="122" width="960" height="92" rx="12" fill="#0f172a" stroke="#38bdf8"/>
-          <text x="28" y="148" fill="#7dd3fc" font-size="14" font-weight="700">AHORA (SDLC AGÉNTICO — CUELLO DE BOTELLA: SPEC, VERIFICACIÓN Y REVIEW)</text>
-          <rect x="28" y="162" width="215" height="36" rx="6" fill="#0c4a6e" stroke="#38bdf8"/><text x="135" y="185" text-anchor="middle" fill="#e0f2fe" font-size="14" font-weight="700">Spec + Contexto (Humano)</text>
-          <text x="255" y="185" fill="#38bdf8" font-size="18">→</text>
-          <rect x="272" y="162" width="245" height="36" rx="6" fill="#1e293b" stroke="#64748b"/><text x="394" y="185" text-anchor="middle" fill="#cbd5e1" font-size="14">Agente en Worktree + TDD</text>
-          <text x="529" y="185" fill="#38bdf8" font-size="18">→</text>
-          <rect x="546" y="162" width="215" height="36" rx="6" fill="#78350f" stroke="#f59e0b"/><text x="653" y="185" text-anchor="middle" fill="#fef3c7" font-size="14" font-weight="700">Review 2 Ejes + Gates</text>
-          <text x="773" y="185" fill="#38bdf8" font-size="18">→</text>
-          <rect x="790" y="162" width="160" height="36" rx="6" fill="#064e3b" stroke="#10b981"/><text x="870" y="185" text-anchor="middle" fill="#d1fae5" font-size="14" font-weight="700">Merge + Retro</text>
-        </svg>
-      </div>
-      <ul>
-        <li><strong>Inversión estructural:</strong> generar código pasó a ser rápido y barato; el valor humano se mueve a <strong>especificar intención</strong>, diseñar fronteras y gobernar el bucle.</li>
-        <li><strong>Riesgo real:</strong> PRs gigantes de miles de líneas que saturan la revisión humana y multiplican deuda técnica si no hay tests deterministas.</li>
-      </ul>
-    """},
-    {"id": "sdd-niveles", "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · SDD (Martin Fowler / Böckeler)</span></div>
-      <h2>Los 3 Niveles de Spec-Driven Development y <code>spec-kitty</code></h2>
-      <div class="grid-3">
-        <div class="card"><h3>1. Spec-first</h3><p>Spec escrita antes de codear para una tarea puntual, pero luego se archiva o queda desactualizada.</p></div>
-        <div class="card card-accent"><h3>2. Spec-anchored</h3><p>La spec vive en Git (<code>specs/</code>; o <code>kitty-specs/</code> si usas <code>spec-kitty</code> CLI) y se actualiza en cada cambio posterior.</p></div>
-        <div class="card"><h3>3. Spec-as-source</h3><p>Solo se edita la spec; el código se regenera por completo como artefacto derivado (aún experimental).</p></div>
-      </div>
-      <div class="card card-ok" style="margin-top:14px;">
-        <h3><code>spec-kitty</code>: "Bright Software Factory, Not a Black Box"</h3>
-        <p>Flujo en repositorio: <code>charter → specify → clarify → plan → tasks → next → review → accept → merge</code> + retrospectiva automática. <em>Specs dicen qué construir; Charter gobierna cómo construirlo.</em></p>
-      </div>
-    """},
-    {"id": "dag-paralelizacion", "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Flujo y Paralelización (DAG / ADG)</span></div>
-      <h2>Grafo Acíclico Dirigido (DAG / ADG): Dependencias y Paralelización</h2>
-      <div class="diagram-box">
-        <svg viewBox="0 0 960 225" xmlns="http://www.w3.org/2000/svg">
+      <div class="diagram-stage">
+        <svg viewBox="0 0 1020 250" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            <marker id="c1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+            </marker>
+            <marker id="c1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1543A8"/>
             </marker>
           </defs>
-          <text x="20" y="22" fill="#94a3b8" font-size="13" font-weight="700">FASE 1 · RAÍZ (BLOQUEANTE)</text>
-          <text x="315" y="22" fill="#6ee7b7" font-size="13" font-weight="700">FASE 2 · READY FRONTIER (EN PARALELO · .worktrees/)</text>
-          <text x="745" y="22" fill="#fcd34d" font-size="13" font-weight="700">FASE 3 · CONVERGENCIA</text>
+          <!-- BEFORE -->
+          <rect x="14" y="16" width="992" height="92" rx="10" fill="#ECE8DF" stroke="#CFC8BA" stroke-width="1.5"/>
+          <text x="34" y="42" fill="#3E4756" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">ANTES · CUELLO DE BOTELLA: ESCRIBIR CÓDIGO</text>
+          <rect x="34" y="54" width="146" height="38" rx="6" fill="#FFFFFF" stroke="#94A3B8"/><text x="107" y="78" text-anchor="middle" fill="#11161D" font-size="14" font-weight="600">Ticket / PM</text>
+          <line class="svg-draw" pathLength="100" x1="180" y1="73" x2="206" y2="73" stroke="#64748B" stroke-width="2" marker-end="url(#c1a)"/>
+          <rect x="210" y="54" width="174" height="38" rx="6" fill="#FFFFFF" stroke="#94A3B8"/><text x="297" y="78" text-anchor="middle" fill="#11161D" font-size="14" font-weight="600">Diseño humano</text>
+          <line class="svg-draw" pathLength="100" x1="384" y1="73" x2="410" y2="73" stroke="#64748B" stroke-width="2" marker-end="url(#c1a)"/>
+          <rect x="414" y="54" width="246" height="38" rx="6" fill="#FBECE9" stroke="#9E2A1C" stroke-width="2"/><text x="537" y="78" text-anchor="middle" fill="#9E2A1C" font-size="14" font-weight="700">Codear línea a línea (Lento)</text>
+          <line class="svg-draw" pathLength="100" x1="660" y1="73" x2="686" y2="73" stroke="#64748B" stroke-width="2" marker-end="url(#c1a)"/>
+          <rect x="690" y="54" width="136" height="38" rx="6" fill="#FFFFFF" stroke="#94A3B8"/><text x="758" y="78" text-anchor="middle" fill="#11161D" font-size="14" font-weight="600">PR pequeño</text>
+          <line class="svg-draw" pathLength="100" x1="826" y1="73" x2="852" y2="73" stroke="#64748B" stroke-width="2" marker-end="url(#c1a)"/>
+          <rect x="856" y="54" width="128" height="38" rx="6" fill="#FFFFFF" stroke="#94A3B8"/><text x="920" y="78" text-anchor="middle" fill="#11161D" font-size="14" font-weight="600">QA / Ops</text>
 
-          <rect x="20" y="82" width="210" height="72" rx="10" fill="#0c4a6e" stroke="#38bdf8"/>
-          <text x="125" y="109" text-anchor="middle" fill="#e0f2fe" font-size="15" font-weight="700">WP01 · Contrato / DB</text>
-          <text x="125" y="132" text-anchor="middle" fill="#bae6fd" font-size="13">Schema + API + Tipos</text>
-
-          <line x1="230" y1="104" x2="310" y2="62" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
-          <line x1="230" y1="118" x2="310" y2="118" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
-          <line x1="230" y1="132" x2="310" y2="174" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
-
-          <rect x="315" y="38" width="275" height="48" rx="8" fill="#064e3b" stroke="#10b981"/>
-          <text x="452" y="60" text-anchor="middle" fill="#d1fae5" font-size="14" font-weight="700">WP02 · Lógica de Dominio</text>
-          <text x="452" y="77" text-anchor="middle" fill="#a7f3d0" font-size="12">Agente A · Blocked by: WP01</text>
-
-          <rect x="315" y="94" width="275" height="48" rx="8" fill="#064e3b" stroke="#10b981"/>
-          <text x="452" y="116" text-anchor="middle" fill="#d1fae5" font-size="14" font-weight="700">WP03 · UI / Adaptador</text>
-          <text x="452" y="133" text-anchor="middle" fill="#a7f3d0" font-size="12">Agente B · Blocked by: WP01</text>
-
-          <rect x="315" y="150" width="275" height="48" rx="8" fill="#064e3b" stroke="#10b981"/>
-          <text x="452" y="172" text-anchor="middle" fill="#d1fae5" font-size="14" font-weight="700">WP04 · Suite E2E / Fixtures</text>
-          <text x="452" y="189" text-anchor="middle" fill="#a7f3d0" font-size="12">Agente C · Blocked by: WP01</text>
-
-          <line x1="590" y1="62" x2="735" y2="104" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
-          <line x1="590" y1="118" x2="735" y2="118" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
-          <line x1="590" y1="174" x2="735" y2="132" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
-
-          <rect x="740" y="82" width="205" height="72" rx="10" fill="#78350f" stroke="#f59e0b"/>
-          <text x="842" y="109" text-anchor="middle" fill="#fef3c7" font-size="15" font-weight="700">WP05 · Integración</text>
-          <text x="842" y="132" text-anchor="middle" fill="#fde68a" font-size="13">Review 2 Ejes + Merge</text>
+          <!-- AFTER -->
+          <rect x="14" y="130" width="992" height="104" rx="10" fill="#FFFFFF" stroke="#1543A8" stroke-width="2"/>
+          <text x="34" y="158" fill="#1543A8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">AHORA · CUELLO DE BOTELLA: SPEC, VERIFICACIÓN Y REVIEW</text>
+          <rect x="34" y="172" width="224" height="44" rx="6" fill="#E8EEF9" stroke="#1543A8" stroke-width="2"/><text x="146" y="199" text-anchor="middle" fill="#11161D" font-size="14" font-weight="700">Spec + Contexto (Humano)</text>
+          <line class="svg-draw" pathLength="100" x1="258" y1="194" x2="286" y2="194" stroke="#1543A8" stroke-width="2.5" marker-end="url(#c1b)"/>
+          <rect x="290" y="172" width="234" height="44" rx="6" fill="#141A23"/><text x="407" y="199" text-anchor="middle" fill="#F4F1EA" font-size="14" font-weight="600">Agente en Worktree + TDD</text>
+          <line class="svg-draw" pathLength="100" x1="524" y1="194" x2="552" y2="194" stroke="#1543A8" stroke-width="2.5" marker-end="url(#c1b)"/>
+          <rect x="556" y="172" width="224" height="44" rx="6" fill="#FEF3DC" stroke="#92400E" stroke-width="2"/><text x="668" y="199" text-anchor="middle" fill="#78350F" font-size="14" font-weight="700">Review 2 Ejes + Gates</text>
+          <line class="svg-draw" pathLength="100" x1="780" y1="194" x2="808" y2="194" stroke="#1543A8" stroke-width="2.5" marker-end="url(#c1b)"/>
+          <rect x="812" y="172" width="172" height="44" rx="6" fill="#E6F4EF" stroke="#065F46" stroke-width="2"/><text x="898" y="199" text-anchor="middle" fill="#065F46" font-size="14" font-weight="700">Merge + Retro</text>
         </svg>
       </div>
-      <div class="grid-3">
-        <div class="card card-accent"><h3>Aristas <code>Blocked by</code></h3><p>Definen el orden real: qué contrato o migración debe existir antes de liberar dependientes.</p></div>
-        <div class="card card-ok"><h3><em>Ready Frontier</em></h3><p>Todos los nodos sin bloqueadores pendientes pueden ejecutarse en paralelo en <code>.worktrees/</code>.</p></div>
-        <div class="card card-warn"><h3>Acíclico = Sin Deadlocks</h3><p>Si dos tareas se bloquean entre sí, falta extraer un contrato común en un nodo previo.</p></div>
+      <div class="diagram-notes cols-2">
+        <div class="note-col"><h3 class="c-blue">Inversión estructural</h3><p>Generar código pasó a ser rápido y barato; el valor humano se mueve a <strong>especificar intención</strong>, diseñar fronteras y gobernar el bucle.</p></div>
+        <div class="note-col"><h3 class="c-red">Riesgo real</h3><p>PRs gigantes de miles de líneas saturan la revisión humana y multiplican deuda técnica si faltan tests deterministas.</p></div>
       </div>
     """},
-    {"id": "smart-zone", "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Context Engineering</span></div>
-      <h2>La <em>Smart Zone</em> vs. <em>Dumb Zone</em> (Dex Horthy / Matt Pocock)</h2>
-      <div class="diagram-box">
-        <svg viewBox="0 0 940 160" xmlns="http://www.w3.org/2000/svg">
-          <rect x="20" y="25" width="440" height="90" rx="12" fill="#064e3b" stroke="#10b981"/>
-          <text x="240" y="58" text-anchor="middle" fill="#6ee7b7" font-size="18" font-weight="700">SMART ZONE (&lt; ~125k tokens útiles)</text>
-          <text x="240" y="88" text-anchor="middle" fill="#d1fae5" font-size="15">Alta precisión · Obedece reglas · Contexto curado</text>
-          <rect x="480" y="25" width="440" height="90" rx="12" fill="#7f1d1d" stroke="#ef4444"/>
-          <text x="700" y="58" text-anchor="middle" fill="#fca5a5" font-size="18" font-weight="700">DUMB ZONE (Contexto saturado / ruidoso)</text>
-          <text x="700" y="88" text-anchor="middle" fill="#fecaca" font-size="15">Olvida reglas · Alucina APIs · Repite parches rotos</text>
-          <text x="470" y="146" text-anchor="middle" fill="#94a3b8" font-size="15">Un agente sin estado solo conoce lo que está en la conversación actual → usar /clear o /handoff entre tareas.</text>
+    {"id": "sdd-niveles", "archetype": "table", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · SDD (Martin Fowler / Böckeler)</span>
+        <span class="step-index">__IDX__</span>
+      </div>
+      <h2>Los 3 Niveles de Spec-Driven Development y <code>spec-kitty</code></h2>
+      <table class="arch-table">
+        <thead><tr><th>Nivel</th><th>Rol de la Spec</th><th>Ciclo de vida en Git</th><th>Ejemplos</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Spec-first</strong></td><td>Guía una tarea puntual</td><td>Luego se archiva o queda desactualizada</td><td>AWS Kiro, Spec Kit por rama</td></tr>
+          <tr><td class="col-accent"><strong>2. Spec-anchored ⭐</strong></td><td>Fuente de verdad viva</td><td>Vive en Git (<code>specs/</code>; o <code>kitty-specs/</code> con CLI) y se actualiza en cada cambio</td><td><strong><code>spec-kitty</code></strong>, OpenSpec</td></tr>
+          <tr><td><strong>3. Spec-as-source</strong></td><td>Único artefacto editable</td><td>El código se regenera por completo como salida compilada</td><td>Tessl (experimental)</td></tr>
+        </tbody>
+      </table>
+      <div class="callout-bar is-green" style="margin-top:22px;">
+        <strong><code>spec-kitty</code> — "Bright Software Factory, Not a Black Box":</strong><br>
+        <code>charter → specify → clarify → plan → tasks → next → review → accept → merge</code> + retrospectiva. <em>Specs dicen qué construir; Charter gobierna cómo construirlo.</em>
+      </div>
+    """},
+    {"id": "dag-paralelizacion", "archetype": "diagram", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Flujo y Paralelización (DAG / ADG)</span>
+        <span class="step-index">__IDX__</span>
+      </div>
+      <h2>Grafo Acíclico Dirigido (DAG / ADG): Dependencias y Paralelización</h2>
+      <div class="diagram-stage">
+        <svg viewBox="0 0 1000 236" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="dag-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1543A8"/>
+            </marker>
+          </defs>
+          <text x="20" y="24" fill="#525D6E" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">FASE 1 · RAÍZ (BLOQUEANTE)</text>
+          <text x="328" y="24" fill="#065F46" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">FASE 2 · READY FRONTIER (PARALELO · .worktrees/)</text>
+          <text x="765" y="24" fill="#92400E" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">FASE 3 · CONVERGENCIA</text>
+
+          <rect x="20" y="84" width="220" height="76" rx="10" fill="#E8EEF9" stroke="#1543A8" stroke-width="2"/>
+          <text x="130" y="114" text-anchor="middle" fill="#11161D" font-size="16" font-weight="700">WP01 · Contrato / DB</text>
+          <text x="130" y="138" text-anchor="middle" fill="#3E4756" font-size="13">Schema + API + Tipos</text>
+
+          <path class="svg-draw" pathLength="100" d="M 240 106 L 322 64" stroke="#1543A8" stroke-width="2.2" fill="none" marker-end="url(#dag-arr)"/>
+          <path class="svg-draw" pathLength="100" d="M 240 122 L 322 122" stroke="#1543A8" stroke-width="2.2" fill="none" marker-end="url(#dag-arr)"/>
+          <path class="svg-draw" pathLength="100" d="M 240 138 L 322 180" stroke="#1543A8" stroke-width="2.2" fill="none" marker-end="url(#dag-arr)"/>
+
+          <rect x="328" y="38" width="290" height="50" rx="8" fill="#E6F4EF" stroke="#065F46" stroke-width="2"/>
+          <text x="473" y="61" text-anchor="middle" fill="#065F46" font-size="14" font-weight="700">WP02 · Lógica de Dominio</text>
+          <text x="473" y="79" text-anchor="middle" fill="#3E4756" font-size="12">Agente A · Blocked by: WP01</text>
+
+          <rect x="328" y="97" width="290" height="50" rx="8" fill="#E6F4EF" stroke="#065F46" stroke-width="2"/>
+          <text x="473" y="120" text-anchor="middle" fill="#065F46" font-size="14" font-weight="700">WP03 · UI / Adaptador</text>
+          <text x="473" y="138" text-anchor="middle" fill="#3E4756" font-size="12">Agente B · Blocked by: WP01</text>
+
+          <rect x="328" y="156" width="290" height="50" rx="8" fill="#E6F4EF" stroke="#065F46" stroke-width="2"/>
+          <text x="473" y="179" text-anchor="middle" fill="#065F46" font-size="14" font-weight="700">WP04 · Suite E2E / Fixtures</text>
+          <text x="473" y="197" text-anchor="middle" fill="#3E4756" font-size="12">Agente C · Blocked by: WP01</text>
+
+          <path class="svg-draw" pathLength="100" d="M 618 64 L 758 106" stroke="#1543A8" stroke-width="2.2" fill="none" marker-end="url(#dag-arr)"/>
+          <path class="svg-draw" pathLength="100" d="M 618 122 L 758 122" stroke="#1543A8" stroke-width="2.2" fill="none" marker-end="url(#dag-arr)"/>
+          <path class="svg-draw" pathLength="100" d="M 618 180 L 758 138" stroke="#1543A8" stroke-width="2.2" fill="none" marker-end="url(#dag-arr)"/>
+
+          <rect x="764" y="84" width="216" height="76" rx="10" fill="#FEF3DC" stroke="#92400E" stroke-width="2"/>
+          <text x="872" y="114" text-anchor="middle" fill="#78350F" font-size="16" font-weight="700">WP05 · Integración</text>
+          <text x="872" y="138" text-anchor="middle" fill="#3E4756" font-size="13">Review 2 Ejes + Merge</text>
         </svg>
       </div>
-      <p style="font-size:0.88em; color:#94a3b8;"><strong>Fuentes:</strong> Matt Pocock — <em>"Smart zone"</em> (AI Hero, ~125k–150k tokens) · Dex Horthy / HumanLayer (<em>Context-Efficient Backpressure</em>, ~40% / ~75k–100k tokens).</p>
-      <p><strong>Ejemplo típico de caída a Dumb Zone:</strong> pegar 600 líneas de logs + 3 archivos de reglas contradictorias → el agente ignora la regla de usar el logger del proyecto e inventa un <code>console.log</code> o endpoint inexistente.</p>
+      <div class="diagram-notes">
+        <div class="note-col"><h3 class="c-blue">Aristas <code>Blocked by</code></h3><p>Definen el orden real: qué contrato o migración debe existir antes de liberar dependientes.</p></div>
+        <div class="note-col"><h3 class="c-green"><em>Ready Frontier</em></h3><p>Todos los nodos sin bloqueadores pendientes corren en paralelo en <code>.worktrees/</code>.</p></div>
+        <div class="note-col"><h3 class="c-amber">Acíclico = Sin Deadlocks</h3><p>Si dos tareas se bloquean entre sí, falta extraer un contrato común en un nodo previo.</p></div>
+      </div>
     """},
-    {"id": "tres-capas-contexto", "rot": -6, "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Memoria del Repositorio</span></div>
-      <h2><code>AGENTS.md</code>, <em>Charter</em> y <code>GLOSSARY.md</code></h2>
-      <div class="grid-3">
-        <div class="card card-accent">
-          <h3><code>AGENTS.md</code> (&lt; 80 líneas)</h3>
-          <p>Solo lo que el agente <strong>no puede inferir</strong> del código: comandos exactos (<code>npm test</code>), fronteras de módulos y rutas intocables.</p>
+    {"id": "smart-zone", "archetype": "bridge", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Context Engineering</span>
+        <span class="step-index">__IDX__</span>
+      </div>
+      <h2>La <em>Smart Zone</em> vs. <em>Dumb Zone</em></h2>
+      <div class="diagram-stage" style="padding:10px 14px; margin-bottom:10px;">
+        <svg viewBox="0 0 980 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="18" width="948" height="44" rx="8" fill="#ECE8DF"/>
+          <rect x="16" y="18" width="388" height="44" rx="8" fill="#065F46"/>
+          <rect x="404" y="18" width="220" height="44" fill="#B45309"/>
+          <rect x="624" y="18" width="340" height="44" rx="8" fill="#9E2A1C"/>
+          <text x="210" y="46" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">SMART ZONE (0–40% · &lt; ~125k)</text>
+          <text x="514" y="46" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">DERIVA (40–70%)</text>
+          <text x="794" y="46" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">DUMB ZONE (70%+)</text>
+          <text x="490" y="96" text-anchor="middle" fill="#3E4756" font-size="15">Un agente sin estado solo conoce lo que está en la conversación actual → usar /clear o /handoff entre tareas.</text>
+        </svg>
+      </div>
+      <div class="bridge-grid" style="margin-top:4px;">
+        <div class="bridge-col bridge-after">
+          <h3>En Smart Zone</h3>
+          <p>Alta precisión, obedece restricciones y respeta el glosario porque el contexto está curado y enfocado en una sola tarea.</p>
         </div>
-        <div class="card">
-          <h3><code>Charter</code> (<code>spec-kitty</code>)</h3>
-          <p>Gobernanza transversal del proyecto: estándares arquitectónicos, políticas de pruebas y criterios de calidad en <code>.kittify/</code>.</p>
+        <div class="bridge-mid">⇄</div>
+        <div class="bridge-col bridge-before">
+          <h3>Caída típica a Dumb Zone</h3>
+          <p>Pegar 600 líneas de logs + 3 archivos de reglas contradictorias → el agente ignora el logger del proyecto e inventa un <code>console.log</code> o endpoint inexistente.</p>
         </div>
-        <div class="card card-ok">
-          <h3><code>GLOSSARY.md</code> (Matt Pocock)</h3>
-          <p>Renombrado desde <code>CONTEXT.md</code> (v1.3) para cargar con precisión. Unifica el lenguaje ubicuo DDD y ahorra tokens.</p>
-        </div>
+      </div>
+      <div class="cite-line"><strong>Fuentes:</strong> Matt Pocock — <em>"Smart zone"</em> (AI Hero, ~125k–150k tokens) · Dex Horthy / HumanLayer (<em>Context-Efficient Backpressure</em>, ~40% / ~75k–100k tokens).</div>
+    """},
+    {"id": "tres-capas-contexto", "archetype": "diagram", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Memoria del Repositorio</span>
+        <span class="step-index">__IDX__</span>
+      </div>
+      <h2>3 Capas de Contexto: <code>AGENTS.md</code>, <em>Charter</em> y <code>GLOSSARY.md</code></h2>
+      <div class="diagram-stage">
+        <svg viewBox="0 0 980 218" xmlns="http://www.w3.org/2000/svg">
+          <!-- Concentric / layered memory architecture -->
+          <rect x="20" y="18" width="940" height="182" rx="14" fill="#ECE8DF" stroke="#B45309" stroke-width="2" stroke-dasharray="7 5"/>
+          <text x="44" y="46" fill="#92400E" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">CARGA BAJO DEMANDA · SKILLS (.agents/skills/) &amp; SPECS (specs/)</text>
+          <rect x="44" y="64" width="286" height="114" rx="10" fill="#FFFFFF" stroke="#1543A8" stroke-width="2"/>
+          <text x="64" y="96" fill="#1543A8" font-family="Space Grotesk, sans-serif" font-size="19" font-weight="700">AGENTS.md (&lt; 80 líneas)</text>
+          <text x="64" y="124" fill="#3E4756" font-size="14">Siempre activo. Solo lo que no</text>
+          <text x="64" y="146" fill="#3E4756" font-size="14">se infiere: npm test, fronteras</text>
+          <text x="64" y="166" fill="#3E4756" font-size="14">y rutas intocables.</text>
+
+          <rect x="348" y="64" width="284" height="114" rx="10" fill="#FFFFFF" stroke="#3E4756" stroke-width="2"/>
+          <text x="368" y="96" fill="#11161D" font-family="Space Grotesk, sans-serif" font-size="19" font-weight="700">Charter (spec-kitty)</text>
+          <text x="368" y="124" fill="#3E4756" font-size="14">Gobernanza transversal en</text>
+          <text x="368" y="146" fill="#3E4756" font-size="14">.kittify/: estándares, políticas</text>
+          <text x="368" y="166" fill="#3E4756" font-size="14">de prueba y calidad.</text>
+
+          <rect x="650" y="64" width="286" height="114" rx="10" fill="#E6F4EF" stroke="#065F46" stroke-width="2"/>
+          <text x="670" y="96" fill="#065F46" font-family="Space Grotesk, sans-serif" font-size="19" font-weight="700">GLOSSARY.md (Pocock)</text>
+          <text x="670" y="124" fill="#3E4756" font-size="14">Renombrado desde CONTEXT.md</text>
+          <text x="670" y="146" fill="#3E4756" font-size="14">(v1.3). Unifica lenguaje ubicuo</text>
+          <text x="670" y="166" fill="#3E4756" font-size="14">DDD y ahorra tokens.</text>
+        </svg>
       </div>
       <pre># Ejemplo real de GLOSSARY.md:
 - ❌ "Cuando un WorkPackage vuelve de revisión porque falló algo..." (20 palabras)
 - ✅ "Al disparar ReopenTransition con ReopenReason..." (término canónico único)</pre>
     """},
-    {"id": "matt-pocock-skills", "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Matt Pocock</span></div>
-      <h2>Skills Modulares (<code>mattpocock/skills</code>) + <code>spec-kitty</code> + MCP</h2>
-      <div class="grid-2">
-        <div class="card card-accent">
-          <h3>User-invoked vs. Model-invoked</h3>
-          <ul>
-            <li><strong>User-invoked</strong> (<code>/grill-me</code>, <code>/to-spec</code>, <code>/retro</code>): tú decides cuándo orquestan un flujo. Nunca llaman a otra skill <em>user-invoked</em>.</li>
-            <li><strong>Model-invoked</strong> (<code>tdd</code>, <code>code-review</code>, <code>diagnosing-bugs</code>): disciplina reutilizable que el agente carga bajo demanda.</li>
-          </ul>
+    {"id": "matt-pocock-skills", "archetype": "split", "html": """
+      <div class="split-grid">
+        <div class="split-light">
+          <div class="eyebrow-row">
+            <span class="eyebrow eyebrow-theory">Teoría · Matt Pocock</span>
+            <span class="step-index">__IDX__</span>
+          </div>
+          <h2>Skills Modulares (<code>mattpocock/skills</code>) + <code>spec-kitty</code> + MCP</h2>
+          <div class="matrix-item is-blue" style="margin-top:16px;">
+            <h3>User-invoked</h3>
+            <p><code>/grill-me</code>, <code>/to-spec</code>, <code>/retro</code>: tú decides cuándo orquestan un flujo. Nunca llaman a otra skill <em>user-invoked</em>.</p>
+          </div>
+          <div class="matrix-item is-green" style="margin-top:18px;">
+            <h3>Model-invoked</h3>
+            <p><code>tdd</code>, <code>code-review</code>, <code>diagnosing-bugs</code>: disciplina reutilizable que el agente carga bajo demanda.</p>
+          </div>
         </div>
-        <div class="card card-ok">
-          <h3>Convivencia práctica</h3>
+        <div class="split-dark">
+          <span class="eyebrow">Convivencia práctica</span>
+          <h3>Cómo encajan las 3 piezas</h3>
           <ul>
-            <li><code>spec-kitty</code> gestiona misiones, carriles y <code>.worktrees/</code> en Git.</li>
-            <li>Las <strong>skills</strong> aportan rigor de ingeniería paso a paso.</li>
+            <li><strong><code>spec-kitty</code></strong> gestiona misiones, carriles y <code>.worktrees/</code> en Git.</li>
+            <li>Las <strong>skills</strong> aportan rigor de ingeniería paso a paso sin inflar <code>AGENTS.md</code>.</li>
             <li><strong>MCP</strong> conecta herramientas externas (GitHub, DB, docs, navegador) sin copiar/pegar manual.</li>
           </ul>
         </div>
       </div>
     """},
-    {"id": "mcp-vs-api", "rot": 6, "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · MCP vs. API Tradicional</span></div>
+    {"id": "mcp-vs-api", "archetype": "diagram", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · MCP vs. API Tradicional</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>MCP vs. API: No compiten, se complementan (M×N → M+N)</h2>
-      <div class="diagram-box">
-        <svg viewBox="0 0 960 118" xmlns="http://www.w3.org/2000/svg">
+      <div class="diagram-stage" style="padding:10px 14px;">
+        <svg viewBox="0 0 1000 128" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <marker id="mcp-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            <marker id="mcp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1543A8"/>
             </marker>
           </defs>
-          <rect x="15" y="18" width="155" height="58" rx="10" fill="#0c4a6e" stroke="#38bdf8"/>
-          <text x="92" y="43" text-anchor="middle" fill="#e0f2fe" font-size="14" font-weight="700">Agente IA / Host</text>
-          <text x="92" y="63" text-anchor="middle" fill="#bae6fd" font-size="12">Intención en runtime</text>
-          <line x1="170" y1="47" x2="205" y2="47" stroke="#38bdf8" stroke-width="2" marker-end="url(#mcp-arr)"/>
+          <rect x="16" y="18" width="175" height="66" rx="10" fill="#E8EEF9" stroke="#1543A8" stroke-width="2"/>
+          <text x="103" y="46" text-anchor="middle" fill="#11161D" font-size="14" font-weight="700">Agente IA / Host</text>
+          <text x="103" y="67" text-anchor="middle" fill="#3E4756" font-size="12">Intención en runtime</text>
+          <line class="svg-draw" pathLength="100" x1="191" y1="51" x2="226" y2="51" stroke="#1543A8" stroke-width="2.2" marker-end="url(#mcp-a)"/>
 
-          <rect x="210" y="14" width="275" height="66" rx="10" fill="#064e3b" stroke="#10b981"/>
-          <text x="347" y="38" text-anchor="middle" fill="#d1fae5" font-size="14" font-weight="700">MCP Server (JSON-RPC 2.0)</text>
-          <text x="347" y="57" text-anchor="middle" fill="#a7f3d0" font-size="12">Tools · Resources · Prompts (tools/list)</text>
-          <line x1="485" y1="47" x2="520" y2="47" stroke="#38bdf8" stroke-width="2" marker-end="url(#mcp-arr)"/>
+          <rect x="230" y="14" width="278" height="74" rx="10" fill="#E6F4EF" stroke="#065F46" stroke-width="2"/>
+          <text x="369" y="44" text-anchor="middle" fill="#065F46" font-size="14" font-weight="700">MCP Server (JSON-RPC 2.0)</text>
+          <text x="369" y="66" text-anchor="middle" fill="#3E4756" font-size="12">Tools · Resources · Prompts (tools/list)</text>
+          <line class="svg-draw" pathLength="100" x1="508" y1="51" x2="543" y2="51" stroke="#1543A8" stroke-width="2.2" marker-end="url(#mcp-a)"/>
 
-          <rect x="525" y="18" width="195" height="58" rx="10" fill="#1e293b" stroke="#64748b"/>
-          <text x="622" y="43" text-anchor="middle" fill="#f1f5f9" font-size="14" font-weight="700">Lógica de Negocio</text>
-          <text x="622" y="63" text-anchor="middle" fill="#94a3b8" font-size="12">Auth · Retries · Validación</text>
-          <line x1="720" y1="47" x2="755" y2="47" stroke="#38bdf8" stroke-width="2" marker-end="url(#mcp-arr)"/>
+          <rect x="547" y="18" width="205" height="66" rx="10" fill="#FFFFFF" stroke="#3E4756" stroke-width="1.8"/>
+          <text x="649" y="46" text-anchor="middle" fill="#11161D" font-size="14" font-weight="700">Lógica de Negocio</text>
+          <text x="649" y="67" text-anchor="middle" fill="#3E4756" font-size="12">Auth · Retries · Validación</text>
+          <line class="svg-draw" pathLength="100" x1="752" y1="51" x2="787" y2="51" stroke="#1543A8" stroke-width="2.2" marker-end="url(#mcp-a)"/>
 
-          <rect x="760" y="18" width="185" height="58" rx="10" fill="#78350f" stroke="#f59e0b"/>
-          <text x="852" y="43" text-anchor="middle" fill="#fef3c7" font-size="14" font-weight="700">API REST / gRPC / DB</text>
-          <text x="852" y="63" text-anchor="middle" fill="#fde68a" font-size="12">Ejecución determinista</text>
+          <rect x="791" y="18" width="193" height="66" rx="10" fill="#FEF3DC" stroke="#92400E" stroke-width="2"/>
+          <text x="887" y="46" text-anchor="middle" fill="#78350F" font-size="14" font-weight="700">API REST / gRPC / DB</text>
+          <text x="887" y="67" text-anchor="middle" fill="#3E4756" font-size="12">Ejecución determinista</text>
 
-          <text x="480" y="106" text-anchor="middle" fill="#94a3b8" font-size="13">MCP no reemplaza APIs: las envuelve con descubrimiento en runtime (5 clientes × 10 servicios: 50 integraciones → 15).</text>
+          <text x="500" y="112" text-anchor="middle" fill="#525D6E" font-size="13">MCP no reemplaza APIs: las envuelve con descubrimiento en runtime (5 clientes × 10 servicios: 50 → 15 integraciones).</text>
         </svg>
       </div>
-      <table>
+      <table class="arch-table" style="margin-top:4px;">
         <thead><tr><th>Dimensión</th><th>API Tradicional (REST / GraphQL / gRPC)</th><th>Model Context Protocol (MCP)</th></tr></thead>
         <tbody>
-          <tr><td><strong>Consumidor y Decisión</strong></td><td>Código determinista (<em>design-time</em>: OpenAPI/docs)</td><td>Agente IA (<em>runtime</em>: <code>tools/list</code> + JSON Schema)</td></tr>
-          <tr><td><strong>Cuándo elegirla</strong></td><td>Webhooks, <em>bulk</em>/paginación, alto volumen, &lt; 5 integraciones</td><td>Selección dinámica de herramientas y portabilidad entre hosts</td></tr>
+          <tr><td><strong>Consumidor y Decisión</strong></td><td>Código determinista (<em>design-time</em>: OpenAPI/docs)</td><td class="col-accent">Agente IA (<em>runtime</em>: <code>tools/list</code> + JSON Schema)</td></tr>
+          <tr><td><strong>Cuándo elegirla</strong></td><td>Webhooks, <em>bulk</em>/paginación, alto volumen, &lt; 5 integraciones</td><td class="col-accent">Selección dinámica de herramientas y portabilidad entre hosts</td></tr>
         </tbody>
       </table>
-      <div class="grid-2">
-        <div class="card card-ok"><h3>Buenas prácticas</h3><p>Exponer <em>Tools</em> orientadas a <strong>resultados</strong> (ej. <code>replace_customer_order</code>), no wrappers 1:1 de endpoints. Usar patrón híbrido.</p></div>
-        <div class="card card-danger"><h3>Trampas: Token Bloat y Seguridad</h3><p>Cargar 40+ schemas en <code>tools/list</code> consume <strong>4×–32× más tokens</strong> (empuja a la <em>Dumb Zone</em>). Credenciales siempre fuera del contexto.</p></div>
+      <div class="diagram-notes cols-2">
+        <div class="note-col"><h3 class="c-green">Buenas prácticas</h3><p>Exponer <em>Tools</em> orientadas a <strong>resultados</strong> (ej. <code>replace_customer_order</code>), no wrappers 1:1 de endpoints. Patrón híbrido.</p></div>
+        <div class="note-col"><h3 class="c-red">Trampas: Token Bloat y Seguridad</h3><p>40+ schemas en <code>tools/list</code> consumen <strong>4×–32× más tokens</strong> (empuja a la <em>Dumb Zone</em>). Credenciales siempre fuera del contexto.</p></div>
       </div>
     """},
-    {"id": "lab-1", "html": """
-      <div class="badge-row"><span class="badge badge-lab">Práctica Hands-on</span></div>
+    {"id": "lab-1", "archetype": "lab", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-lab">Práctica Hands-on</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>Laboratorio 1: Context Engineering + Skill Agéntica vs. Matt Pocock</h2>
-      <ol>
-        <li><strong>Bootstrap aislado + Baseline (SIN contexto):</strong> corre <code>./scripts/bootstrap-lab.sh</code> y entra a <code>~/mindsoft-taskboard-lab</code> (repo aparte con su propio <code>.git</code> y sin spoilers). Ejecuta <code>npm test</code> y lanza el prompt <em>"Propón cómo agregar una regla de validación cuando una tarea cambia de estado"</em> antes de crear archivos.</li>
-        <li><strong>Crea <code>AGENTS.md</code> (&lt; 80 líneas) y <code>GLOSSARY.md</code>:</strong> reglas siempre activas (<code>npm test</code>, fronteras de dominio) + 5 términos canónicos (<code>WorkPackage</code>, <code>Lane</code>, <code>WipLimit</code>, <code>ReviewGate</code>, <code>ReopenReason</code>) y sinónimos prohibidos.</li>
-        <li><strong>Crea la skill de forma agéntica (<code>.agents/skills/grill-me-sdd/SKILL.md</code>):</strong> pide a tu agente (<code>agy</code> / <code>claude</code> / <code>codex</code> / <code>opencode</code>) que genere la skill (entrevista SDD <em>user-invoked</em>, usa <code>GLOSSARY.md</code>, prohibido codear antes de cerrar decisiones).</li>
-        <li><strong>Instala y contrasta con <code>mattpocock/skills</code>:</strong> ejecuta <code>npx skills@latest add mattpocock/skills</code> (ej. <code>grill-me</code>) y compara frontmatter, concisión, <em>decision frontier</em> con recomendación y ahorro en la <em>Smart Zone</em>.</li>
-        <li><strong>Comparativa en <code>/clear</code>:</strong> repite el mismo prompt del Paso 1 en sesión fresca invocando la skill y contrasta contra el Baseline.</li>
+      <ol class="lab-steps">
+        <li><div><strong>Bootstrap aislado + Baseline (SIN contexto):</strong> corre <code>./scripts/bootstrap-lab.sh</code> → <code>~/mindsoft-taskboard-lab</code> (repo aparte sin spoilers). Ejecuta <code>npm test</code> y lanza el prompt <em>"Propón cómo agregar una regla de validación cuando una tarea cambia de estado"</em>.</div></li>
+        <li><div><strong>Crea <code>AGENTS.md</code> (&lt; 80 líneas) y <code>GLOSSARY.md</code>:</strong> reglas siempre activas (<code>npm test</code>, fronteras de dominio) + 5 términos canónicos (<code>WorkPackage</code>, <code>Lane</code>, <code>WipLimit</code>, <code>ReviewGate</code>, <code>ReopenReason</code>) y sinónimos prohibidos.</div></li>
+        <li><div><strong>Crea la skill de forma agéntica (<code>.agents/skills/grill-me-sdd/SKILL.md</code>):</strong> pide a tu agente (<code>agy</code> / <code>claude</code> / <code>codex</code> / <code>opencode</code>) que genere la skill (entrevista SDD <em>user-invoked</em>, usa <code>GLOSSARY.md</code>, prohibido codear antes de cerrar decisiones).</div></li>
+        <li><div><strong>Instala y contrasta con <code>mattpocock/skills</code>:</strong> ejecuta <code>npx skills@latest add mattpocock/skills</code> (ej. <code>grill-me</code>) y compara frontmatter, concisión, <em>decision frontier</em> y ahorro en la <em>Smart Zone</em>.</div></li>
+        <li><div><strong>Comparativa en <code>/clear</code>:</strong> repite el prompt del Paso 1 en sesión fresca invocando la skill y contrasta contra el Baseline.</div></li>
       </ol>
     """},
-    {"id": "qa-1", "html": """
-      <div class="badge-row"><span class="badge badge-qa">Dudas y Preguntas</span></div>
+    {"id": "qa-1", "archetype": "quiet", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-qa">Dudas y Preguntas</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>Discusión abierta — Clase 1</h2>
-      <ul>
-        <li>¿Qué conocimiento "tribal" en los proyectos de Mindsoft (p. ej. Drupal, APIs o deploys) obliga hoy a corregir al agente manualmente?</li>
+      <ol class="quiet-list">
+        <li>¿Qué conocimiento "tribal" en los proyectos de Mindsoft (Drupal, APIs o deploys) obliga hoy a corregir al agente manualmente?</li>
         <li>¿Sus archivos <code>AGENTS.md</code> o <em>Charter</em> actuales sufren de <em>instruction bloat</em>?</li>
         <li>¿Qué términos de negocio se nombran distinto entre clientes, specs y código?</li>
-      </ul>
+      </ol>
     """},
 ]
 
+
+# ==============================================================================
+# CLASE 2 (9 slides — alternating archetypes, SDD ladder SVG, editorial img)
+# ==============================================================================
 clase2_slides = [
-    {"id": "portada", "html": """
-      <div class="badge-row"><span class="badge badge-meta">Clase 2 de 4</span><span class="badge badge-theory">Teoría</span><span class="badge badge-lab">Práctica</span><span class="badge badge-qa">Dudas</span></div>
-      <h1>Especificación, Alineación (<em>Grilling</em>) y Descomposición en <em>Tasks</em></h1>
-      <p>Cómo eliminar supuestos silenciosos antes de codear combinando <strong>SDD</strong> (<em>Spec-Anchored</em>), <code>/grill-me</code>, <code>/grill-with-docs</code>, <code>/to-spec</code>, <code>/to-tickets</code> y <strong><code>spec-kitty</code></strong>.</p>
-      <div class="grid-3">
-        <div class="card card-accent"><h3>Teoría</h3><p>3 niveles SDD y anti-patrones, 4 modos de fallo, ADRs, <em>tracer bullets</em>, RPI y módulos profundos.</p></div>
-        <div class="card card-ok"><h3>Práctica</h3><p>Grilling + <code>spec.md</code> + <code>plan.md</code> + <code>WP01 / WP02</code> en <code>~/mindsoft-taskboard-lab</code>.</p></div>
-        <div class="card card-warn"><h3>Dudas y Preguntas</h3><p>Calibrar rigor de specs en proyectos <em>brownfield</em> sin caer en burocracia.</p></div>
+    {"id": "portada", "archetype": "hero", "html": """
+      <div class="eyebrow-row">
+        <div class="eyebrow-group"><span class="eyebrow eyebrow-meta">Clase 2 de 4</span><span class="eyebrow eyebrow-theory">Teoría</span><span class="eyebrow eyebrow-lab">Práctica</span><span class="eyebrow eyebrow-qa">Dudas</span></div>
+        <span class="step-index">__IDX__</span>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Especificación, Alineación (<em>Grilling</em>) y Descomposición en <em>Tasks</em></h1>
+          <p class="lead">Cómo eliminar supuestos silenciosos antes de codear combinando <strong>SDD</strong> (<em>Spec-Anchored</em>), <code>/grill-me</code>, <code>/grill-with-docs</code>, <code>/to-spec</code>, <code>/to-tickets</code> y <strong><code>spec-kitty</code></strong>.</p>
+        </div>
+        <div class="hero-visual">
+          <img class="editorial-img" src="/shared/img/clase2-context.png" alt="Ilustración conceptual de mesa limpia iluminada por lente de precisión">
+          <span class="img-caption">Ilustración conceptual · Higiene de spec y contexto</span>
+        </div>
+      </div>
+      <div class="roadmap-strip">
+        <div class="roadmap-item"><div class="k">Teoría</div><p>3 niveles SDD, anti-patrones, 4 modos de fallo, ADRs, <em>tracer bullets</em> y módulos profundos.</p></div>
+        <div class="roadmap-item is-lab"><div class="k">Práctica</div><p>Grilling + <code>spec.md</code> + <code>WP01 / WP02</code> en <code>~/mindsoft-taskboard-lab</code>.</p></div>
+        <div class="roadmap-item is-qa"><div class="k">Dudas y Preguntas</div><p>Calibrar rigor de specs en proyectos <em>brownfield</em> sin burocracia.</p></div>
       </div>
     """},
-    {"id": "sdd-levels", "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Niveles y Anti-patrones SDD</span></div>
+    {"id": "sdd-levels", "archetype": "diagram", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Niveles y Anti-patrones SDD</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>Spec-Driven Development: Madurez y Riesgos Reales</h2>
-      <div class="grid-3">
-        <div class="card"><h3>1. Spec-First</h3><p>La spec guía la tarea inicial y luego queda congelada (<em>spec decay</em>). Ej.: AWS Kiro, Spec Kit por rama.</p></div>
-        <div class="card card-ok"><h3>2. Spec-Anchored ⭐</h3><p>La spec vive versionada con el código; todo cambio parte de ella. Ej.: <code>spec-kitty</code> y OpenSpec (deltas).</p></div>
-        <div class="card card-warn"><h3>3. Spec-As-Source</h3><p>Humanos solo editan la spec (Tessl). Riesgo alto de no-determinismo y <em>Context Rot</em>.</p></div>
+      <div class="diagram-stage">
+        <svg viewBox="0 0 980 230" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="c2s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1543A8"/>
+            </marker>
+          </defs>
+          <!-- Staircase of SDD maturity -->
+          <rect x="24" y="122" width="280" height="90" rx="10" fill="#ECE8DF" stroke="#94A3B8" stroke-width="1.8"/>
+          <text x="44" y="150" fill="#3E4756" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">NIVEL 1</text>
+          <text x="44" y="176" fill="#11161D" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="700">Spec-First</text>
+          <text x="44" y="198" fill="#3E4756" font-size="13">Queda congelada (spec decay). Kiro / Spec Kit.</text>
+
+          <path class="svg-draw" pathLength="100" d="M 304 166 L 348 118" stroke="#1543A8" stroke-width="2.5" fill="none" marker-end="url(#c2s)"/>
+
+          <rect x="350" y="64" width="280" height="148" rx="10" fill="#E6F4EF" stroke="#065F46" stroke-width="2.5"/>
+          <text x="370" y="92" fill="#065F46" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">NIVEL 2 · OBJETIVO ⭐</text>
+          <text x="370" y="120" fill="#065F46" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">Spec-Anchored</text>
+          <text x="370" y="148" fill="#11161D" font-size="13.5">Vive versionada junto al código;</text>
+          <text x="370" y="168" fill="#11161D" font-size="13.5">todo cambio parte de la spec.</text>
+          <text x="370" y="194" fill="#065F46" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">spec-kitty · OpenSpec (deltas)</text>
+
+          <path class="svg-draw" pathLength="100" d="M 630 112 L 674 68" stroke="#1543A8" stroke-width="2.5" fill="none" stroke-dasharray="6 4" marker-end="url(#c2s)"/>
+
+          <rect x="676" y="18" width="280" height="194" rx="10" fill="#FEF3DC" stroke="#B45309" stroke-width="1.8"/>
+          <text x="696" y="46" fill="#92400E" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">NIVEL 3 · EXPERIMENTAL</text>
+          <text x="696" y="74" fill="#78350F" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="700">Spec-As-Source</text>
+          <text x="696" y="102" fill="#3E4756" font-size="13.5">Humanos solo editan la spec</text>
+          <text x="696" y="122" fill="#3E4756" font-size="13.5">(ej. Tessl). Riesgo alto de</text>
+          <text x="696" y="142" fill="#3E4756" font-size="13.5">no-determinismo y Context Rot.</text>
+        </svg>
       </div>
-      <div class="grid-2" style="margin-top:12px;">
-        <div class="card card-danger"><h3>Anti-patrones SDD</h3><p><strong>Waterfall / Bloat:</strong> 4 historias para un bug chico (Kiro). <strong>Spec Drift:</strong> planes de 20 págs que nadie lee (<em>anti-leverage</em>).</p></div>
-        <div class="card card-warn"><h3>The Testing Gap (Bug0)</h3><p>Una spec <em>afirma</em> qué debe pasar, pero no prueba la app real. Regla: cada <em>Given/When/Then</em> se convierte en test ejecutable.</p></div>
+      <div class="diagram-notes cols-2">
+        <div class="note-col"><h3 class="c-red">Anti-patrones SDD</h3><p><strong>Waterfall / Bloat:</strong> 4 historias para un bug chico (Kiro). <strong>Spec Drift:</strong> planes de 20 págs que nadie lee (<em>anti-leverage</em>).</p></div>
+        <div class="note-col"><h3 class="c-amber">The Testing Gap (Bug0)</h3><p>Una spec <em>afirma</em> qué debe pasar, pero no prueba la app real. Regla: cada <em>Given/When/Then</em> se convierte en test ejecutable.</p></div>
       </div>
     """},
-    {"id": "failure-modes", "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Los 4 Modos de Fallo</span></div>
+    {"id": "failure-modes", "archetype": "table", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Los 4 Modos de Fallo</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>Por qué fallan los proyectos con agentes (Matt Pocock)</h2>
-      <div class="grid-2">
-        <div class="card card-warn"><h3>1. El agente no hizo lo que quería</h3><p>Brecha de alineación inicial. Fix: <strong><code>/grill-me</code> → <code>/grill-with-docs</code> → <code>/to-spec</code></strong> antes de codear.</p></div>
-        <div class="card card-warn"><h3>2. El agente es demasiado verboso</h3><p>Inventa sinónimos entre sesiones. Fix: <strong><code>GLOSSARY.md</code></strong> (antes <code>CONTEXT.md</code>) + <code>domain-modeling</code>.</p></div>
-        <div class="card card-warn"><h3>3. El código no funciona</h3><p>Falta <em>backpressure</em> determinista. Fix: <strong>tipos estáticos, <code>/tdd</code>, <code>run_silent</code>, <code>/diagnosing-bugs</code></strong>.</p></div>
-        <div class="card card-warn"><h3>4. Construimos un "Ball of Mud"</h3><p>Entropía acelerada por IA. Fix: <strong>módulos profundos (<code>codebase-design</code>)</strong> y refactor continuo.</p></div>
-      </div>
+      <table class="arch-table">
+        <thead><tr><th>#</th><th>Modo de fallo</th><th>Síntoma</th><th>Fix recomendado</th></tr></thead>
+        <tbody>
+          <tr><td><strong>01</strong></td><td><strong>No hizo lo que quería</strong></td><td>Brecha de alineación inicial</td><td class="col-accent"><code>/grill-me</code> → <code>/grill-with-docs</code> → <code>/to-spec</code></td></tr>
+          <tr><td><strong>02</strong></td><td><strong>Demasiado verboso</strong></td><td>Inventa sinónimos entre sesiones</td><td class="col-accent"><code>GLOSSARY.md</code> (antes <code>CONTEXT.md</code>) + <code>domain-modeling</code></td></tr>
+          <tr><td><strong>03</strong></td><td><strong>El código no funciona</strong></td><td>Falta <em>backpressure</em> determinista</td><td class="col-accent">Tipos estáticos, <code>/tdd</code>, <code>run_silent</code>, <code>/diagnosing-bugs</code></td></tr>
+          <tr><td><strong>04</strong></td><td><strong>"Ball of Mud"</strong></td><td>Entropía acelerada por IA</td><td class="col-accent">Módulos profundos (<code>codebase-design</code>) y refactor continuo</td></tr>
+        </tbody>
+      </table>
     """},
-    {"id": "grilling", "rot": 6, "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Alineación</span></div>
-      <h2><code>/grill-me</code> vs. <code>/grill-with-docs</code> → <code>/to-spec</code></h2>
-      <div class="grid-2">
-        <div class="card card-accent">
-          <h3>Árbol de Decisiones (<em>Decision Frontier</em>)</h3>
-          <p><code>/grill-with-docs</code> inspecciona el repo con subagentes para no preguntar lo obvio, actualiza <code>GLOSSARY.md</code> y propone defaults:</p>
+    {"id": "grilling", "archetype": "split", "html": """
+      <div class="split-grid">
+        <div class="split-light">
+          <div class="eyebrow-row">
+            <span class="eyebrow eyebrow-theory">Teoría · Alineación</span>
+            <span class="step-index">__IDX__</span>
+          </div>
+          <h2><code>/grill-me</code> vs. <code>/grill-with-docs</code> → <code>/to-spec</code></h2>
+          <p><code>/grill-with-docs</code> inspecciona el repo con subagentes para no preguntar lo obvio, actualiza <code>GLOSSARY.md</code> y recorre la <strong><em>Decision Frontier</em></strong> con defaults recomendados:</p>
           <pre>Q1 - Persistencia del límite WIP:
 ¿Se configura en memoria por instancia o en JSON?
 → Recomendado: en memoria (mantiene dominio puro).</pre>
-          <p style="font-size:0.85em; margin-top:6px;">⚠️ <strong>Regla operativa:</strong> usa tu mejor modelo para <em>grilling</em> y <strong>no hagas <code>/clear</code></strong> antes de ejecutar <code>/to-spec</code>.</p>
+          <div class="callout-bar is-amber" style="margin-top:14px;">
+            <strong>Regla operativa:</strong> usa tu mejor modelo para <em>grilling</em> y <strong>no hagas <code>/clear</code></strong> antes de ejecutar <code>/to-spec</code>.
+          </div>
         </div>
-        <div class="card card-ok">
+        <div class="split-dark">
+          <span class="eyebrow">docs/adr/</span>
           <h3>3 Compuertas para escribir un ADR</h3>
-          <p>Solo crea un ADR en <code>docs/adr/</code> si pasa <strong>los tres filtros</strong> (evita ruido documental):</p>
-          <ol>
-            <li><strong>Hard to Reverse</strong> (difícil de revertir)</li>
-            <li><strong>Surprising Without Context</strong></li>
-            <li><strong>Real Trade-Off</strong> (alternativa viable descartada)</li>
+          <p>Solo crea un ADR si la decisión pasa <strong>los tres filtros</strong> (evita ruido documental):</p>
+          <ol style="margin-top:14px;">
+            <li><strong>Hard to Reverse</strong> — difícil de revertir una vez adoptada.</li>
+            <li><strong>Surprising Without Context</strong> — se aparta del default obvio.</li>
+            <li><strong>Real Trade-Off</strong> — alternativa viable descartada a propósito.</li>
           </ol>
         </div>
       </div>
     """},
-    {"id": "spec-precision", "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Ejemplo Concreto de Fallo</span></div>
+    {"id": "spec-precision", "archetype": "bridge", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Ejemplo Concreto de Fallo</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>Qué pasa sin invariantes en la Spec (Inventario / Auth / E2E)</h2>
-      <div class="grid-2">
-        <div class="card card-danger">
+      <div class="bridge-grid">
+        <div class="bridge-col bridge-before">
           <h3>Spec ambigua → Alucinación</h3>
           <ul>
             <li><strong>Inventario:</strong> <em>"Descontar stock al confirmar pedido"</em> → esquema sin índices compuestos, consultas N+1 y sin bloqueo optimista (<em>overselling</em>).</li>
             <li><strong>Auth / 2FA:</strong> <em>"Proteger endpoint con JWT"</em> → <code>decode()</code> sin verificar firma/<code>exp</code>/<code>aud</code> ni recuperación 2FA sin móvil.</li>
           </ul>
         </div>
-        <div class="card card-ok">
+        <div class="bridge-mid">→</div>
+        <div class="bridge-col bridge-after">
           <h3>Spec ejecutable + Cierre del Testing Gap</h3>
           <ul>
             <li><strong>Invariantes explícitas:</strong> <code>stock &gt;= 0</code> atómico (<code>UPDATE ... WHERE stock &gt;= qty</code>), índice <code>(sku, warehouse_id)</code>.</li>
@@ -806,263 +1910,296 @@ clase2_slides = [
         </div>
       </div>
     """},
-    {"id": "slicing", "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Vertical Tracer Bullets</span></div>
+    {"id": "slicing", "archetype": "diagram", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Vertical Tracer Bullets</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2><code>/to-tickets</code> y <em>Plan → Tasks</em>: Rebanadas Verticales</h2>
-      <div class="diagram-box">
-        <svg viewBox="0 0 940 165" xmlns="http://www.w3.org/2000/svg">
-          <rect x="20" y="18" width="420" height="128" rx="10" fill="#7f1d1d" fill-opacity="0.35" stroke="#ef4444"/>
-          <text x="230" y="42" text-anchor="middle" fill="#fca5a5" font-size="16" font-weight="700">❌ Slicing Horizontal (~75% retrabajo*)</text>
-          <rect x="40" y="54" width="380" height="22" rx="4" fill="#334155"/><text x="230" y="70" text-anchor="middle" fill="#cbd5e1" font-size="13">WP01: Todas las tablas de DB</text>
-          <rect x="40" y="82" width="380" height="22" rx="4" fill="#334155"/><text x="230" y="98" text-anchor="middle" fill="#cbd5e1" font-size="13">WP02: Todos los endpoints API</text>
-          <rect x="40" y="110" width="380" height="22" rx="4" fill="#334155"/><text x="230" y="126" text-anchor="middle" fill="#cbd5e1" font-size="13">WP03: Toda la UI (nada es testeable hasta el final)</text>
+      <div class="stat-banner">
+        <span class="stat-big">~75%</span>
+        <span class="stat-label">retrabajo medido en 26 tickets divididos horizontalmente (~20 ejecuciones/ticket)*</span>
+      </div>
+      <div class="diagram-stage">
+        <svg viewBox="0 0 980 185" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="c2sl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1543A8"/>
+            </marker>
+          </defs>
+          <rect x="18" y="16" width="445" height="150" rx="10" fill="#FBECE9" stroke="#9E2A1C" stroke-width="2"/>
+          <text x="240" y="44" text-anchor="middle" fill="#9E2A1C" font-size="16" font-weight="700">❌ Slicing Horizontal (Por capas)</text>
+          <rect x="42" y="58" width="398" height="28" rx="5" fill="#FFFFFF" stroke="#CFA49D"/><text x="240" y="77" text-anchor="middle" fill="#3E4756" font-size="13">WP01: Todas las tablas de DB</text>
+          <rect x="42" y="92" width="398" height="28" rx="5" fill="#FFFFFF" stroke="#CFA49D"/><text x="240" y="111" text-anchor="middle" fill="#3E4756" font-size="13">WP02: Todos los endpoints API</text>
+          <rect x="42" y="126" width="398" height="28" rx="5" fill="#FFFFFF" stroke="#CFA49D"/><text x="240" y="145" text-anchor="middle" fill="#3E4756" font-size="13">WP03: Toda la UI (nada es testeable hasta el final)</text>
 
-          <rect x="490" y="18" width="430" height="128" rx="10" fill="#064e3b" fill-opacity="0.35" stroke="#10b981"/>
-          <text x="705" y="42" text-anchor="middle" fill="#6ee7b7" font-size="16" font-weight="700">✅ Vertical Tracer Bullets (WP01 / WP02)</text>
-          <rect x="515" y="56" width="175" height="74" rx="8" fill="#0f172a" stroke="#38bdf8"/>
-          <text x="602" y="80" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700">WP01: Guarda WIP</text>
-          <text x="602" y="102" text-anchor="middle" fill="#cbd5e1" font-size="12">Dominio + Error + Tests</text>
-          <text x="602" y="120" text-anchor="middle" fill="#6ee7b7" font-size="12">Demoable al instante</text>
-          <text x="705" y="98" fill="#38bdf8" font-size="18">→</text>
-          <rect x="725" y="56" width="175" height="74" rx="8" fill="#0f172a" stroke="#38bdf8"/>
-          <text x="812" y="80" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700">WP02: Métricas</text>
-          <text x="812" y="102" text-anchor="middle" fill="#cbd5e1" font-size="12">Blocked by: WP01</text>
-          <text x="812" y="120" text-anchor="middle" fill="#6ee7b7" font-size="12">Cabe en Smart Zone</text>
+          <rect x="505" y="16" width="457" height="150" rx="10" fill="#E6F4EF" stroke="#065F46" stroke-width="2"/>
+          <text x="733" y="44" text-anchor="middle" fill="#065F46" font-size="16" font-weight="700">✅ Vertical Tracer Bullets (WP01 / WP02)</text>
+          <rect x="529" y="60" width="184" height="88" rx="8" fill="#FFFFFF" stroke="#1543A8" stroke-width="2"/>
+          <text x="621" y="88" text-anchor="middle" fill="#1543A8" font-size="15" font-weight="700">WP01: Guarda WIP</text>
+          <text x="621" y="112" text-anchor="middle" fill="#3E4756" font-size="12.5">Dominio + Error + Tests</text>
+          <text x="621" y="132" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="700">Demoable al instante</text>
+          <line class="svg-draw" pathLength="100" x1="713" y1="104" x2="751" y2="104" stroke="#1543A8" stroke-width="2.5" marker-end="url(#c2sl)"/>
+          <rect x="755" y="60" width="184" height="88" rx="8" fill="#FFFFFF" stroke="#1543A8" stroke-width="2"/>
+          <text x="847" y="88" text-anchor="middle" fill="#1543A8" font-size="15" font-weight="700">WP02: Métricas</text>
+          <text x="847" y="112" text-anchor="middle" fill="#3E4756" font-size="12.5">Blocked by: WP01</text>
+          <text x="847" y="132" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="700">Cabe en Smart Zone</text>
         </svg>
       </div>
-      <ul>
-        <li><strong>Prueba de fuego:</strong> <em>"¿Qué puedo demostrar en vivo cuando termine este ticket?"</em> Si no hay respuesta, es horizontal.</li>
-        <li><strong>Enrutamiento por contexto:</strong> &gt;60% libre y 1 módulo → <code>/implement</code> directo; contexto lleno → <code>/to-spec</code> → <code>/clear</code>; 4+ tickets → <code>/to-tickets</code> + worktrees.</li>
-        <li style="font-size:0.86em; color:#94a3b8;">*Fuente: Matt Pocock, <em>"The /to-tickets Skill"</em> (AI Hero) — equipo con 26 tickets horizontales (~20 ejecuciones/ticket, ~75% retrabajo).</li>
-      </ul>
+      <div class="diagram-notes cols-2">
+        <div class="note-col"><h3 class="c-blue">Prueba de fuego</h3><p><em>"¿Qué puedo demostrar en vivo cuando termine este ticket?"</em> Si no hay respuesta, es horizontal.</p></div>
+        <div class="note-col"><h3 class="c-green">Enrutamiento por contexto</h3><p>&gt;60% libre y 1 módulo → <code>/implement</code>; lleno → <code>/to-spec</code> → <code>/clear</code>; 4+ tickets → <code>/to-tickets</code> + worktrees.</p></div>
+      </div>
+      <div class="cite-line">*Fuente: Matt Pocock, <em>"The /to-tickets Skill"</em> (AI Hero).</div>
     """},
-    {"id": "deep-modules-brownfield", "rot": -6, "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Brownfield, RPI &amp; Módulos Profundos</span></div>
-      <h2>El Dilema <em>Brownfield</em>, RPI y Módulos Profundos (Ousterhout)</h2>
-      <div class="quote">"Los mejores módulos son profundos: mucha funcionalidad encapsulada detrás de una interfaz simple y testeable."</div>
-      <ul>
-        <li><strong>Brownfield sin burocracia:</strong> especifica solo el <strong>delta</strong> (<code>ADDED / MODIFIED / REMOVED</code> como en OpenSpec) y separa <strong>Research–Plan–Implement (RPI)</strong>: investiga el código con preguntas objetivas antes de contaminar el contexto con la solución.</li>
-        <li><strong>Alineación humana:</strong> es viable revisar <strong>200 líneas de plan</strong> antes de codear; nadie revisa bien 2.000 líneas de código en una PR.</li>
-        <li><strong><code>codebase-design</code> + <code>expand–contract</code>:</strong> cuida <em>Locality</em>, <em>Leverage</em> y <em>Seam</em>; en refactors grandes, expande interfaz → migra → contrae manteniendo CI en verde.</li>
-      </ul>
+    {"id": "deep-modules-brownfield", "archetype": "split", "html": """
+      <div class="split-grid">
+        <div class="split-light">
+          <div class="eyebrow-row">
+            <span class="eyebrow eyebrow-theory">Teoría · Brownfield, RPI &amp; Módulos Profundos</span>
+            <span class="step-index">__IDX__</span>
+          </div>
+          <h2>El Dilema <em>Brownfield</em>, RPI y Módulos Profundos</h2>
+          <div class="editorial-quote">"Los mejores módulos son profundos: mucha funcionalidad encapsulada detrás de una interfaz simple y testeable." — Ousterhout</div>
+          <ul>
+            <li><strong>Brownfield sin burocracia:</strong> especifica solo el <strong>delta</strong> (<code>ADDED / MODIFIED / REMOVED</code> estilo OpenSpec).</li>
+            <li><strong>Separación RPI:</strong> investiga el código con preguntas objetivas antes de contaminar el contexto con la solución.</li>
+            <li><strong><code>expand–contract</code>:</strong> en refactors grandes, expande interfaz → migra → contrae con CI en verde.</li>
+          </ul>
+        </div>
+        <div class="split-dark">
+          <span class="eyebrow">codebase-design</span>
+          <h3>Alineación humana y 3 criterios</h3>
+          <p style="font-size:20px; color:#FFFFFF; font-weight:600; margin-bottom:14px;">Es viable revisar 200 líneas de plan; nadie revisa bien 2.000 líneas de PR.</p>
+          <ul>
+            <li><strong>Locality:</strong> lo que cambia junto vive junto.</li>
+            <li><strong>Leverage:</strong> una interfaz simple cubre muchos casos.</li>
+            <li><strong>Seam:</strong> costura limpia para insertar pruebas.</li>
+          </ul>
+        </div>
+      </div>
     """},
-    {"id": "lab-2", "html": """
-      <div class="badge-row"><span class="badge badge-lab">Práctica Hands-on</span></div>
+    {"id": "lab-2", "archetype": "lab", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-lab">Práctica Hands-on</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>Laboratorio 2: Del Requerimiento Vago a <code>spec.md</code> + <code>WP01 / WP02</code></h2>
       <p><strong>Directorio aislado:</strong> <code>cd ~/mindsoft-taskboard-lab</code> · <strong>Requerimiento:</strong> <em>"Soportar límites WIP por carril."</em></p>
-      <ol>
-        <li><strong>Paso 1 — Grilling sin código:</strong> usa <code>.agents/skills/grill-me-sdd/SKILL.md</code> o <code>/grill-with-docs</code>. Cierra carriles, errores y reapertura; evalúa las <strong>3 compuertas ADR</strong>. (No hagas <code>/clear</code> aún).</li>
-        <li><strong>Paso 2 — Specify &amp; Plan (Markdown directo / <code>/to-spec</code>):</strong> crea <code>specs/001-wip-limits/spec.md</code> con invariantes numéricas, <code>WIP_LIMIT_EXCEEDED</code>, plan breve (&lt; 100 líneas) y pruebas deterministas (cierra el <em>testing gap</em>).</li>
-        <li><strong>Paso 3 — Tasks (Tracer Bullets):</strong> divide en <code>specs/001-wip-limits/tasks/WP01.md</code> (guarda WIP + tests) y <code>WP02.md</code> (métricas, <code>Blocked by: WP01</code>), declarando qué se demuestra en vivo en cada uno.</li>
+      <ol class="lab-steps">
+        <li><div><strong>Grilling sin código:</strong> usa <code>.agents/skills/grill-me-sdd/SKILL.md</code> o <code>/grill-with-docs</code>. Cierra carriles, errores y reapertura; evalúa las <strong>3 compuertas ADR</strong>. (No hagas <code>/clear</code> aún).</div></li>
+        <li><div><strong>Specify &amp; Plan (Markdown directo / <code>/to-spec</code>):</strong> crea <code>specs/001-wip-limits/spec.md</code> con invariantes numéricas, <code>WIP_LIMIT_EXCEEDED</code>, plan breve (&lt; 100 líneas) y pruebas deterministas (cierra el <em>testing gap</em>).</div></li>
+        <li><div><strong>Tasks (Tracer Bullets):</strong> divide en <code>specs/001-wip-limits/tasks/WP01.md</code> (guarda WIP + tests) y <code>WP02.md</code> (métricas, <code>Blocked by: WP01</code>), declarando qué se demuestra en vivo en cada uno.</div></li>
       </ol>
     """},
-    {"id": "qa-2", "html": """
-      <div class="badge-row"><span class="badge badge-qa">Dudas y Preguntas</span></div>
+    {"id": "qa-2", "archetype": "quiet", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-qa">Dudas y Preguntas</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>Discusión abierta — Clase 2</h2>
-      <ul>
+      <ol class="quiet-list">
         <li>¿Cuándo usar flujo ligero tipo <strong>OpenSpec</strong> (deltas <em>brownfield</em>) vs. <strong><code>spec-kitty</code></strong> (worktrees paralelos) en Mindsoft?</li>
         <li>¿Cómo evitar caer en planes de 20 páginas o <em>Waterfall</em> cuando el cliente cambia de opinión a mitad de semana?</li>
         <li>¿Qué módulos de su stack actual tienen <em>testing gaps</em> E2E o lógica dispersa sin <em>seams</em> claros para pruebas?</li>
-      </ul>
+      </ol>
     """},
 ]
 
+
+# ==============================================================================
+# CLASE 3 (9 slides — delegation flow, 6-topology SVG, funnel & lifecycle SVGs)
+# ==============================================================================
 clase3_slides = [
-    {"id": "portada", "html": """
-      <div class="badge-row"><span class="badge badge-meta">Clase 3 de 4</span><span class="badge badge-theory">Teoría</span><span class="badge badge-lab">Práctica</span><span class="badge badge-qa">Discusión</span></div>
-      <h1>Delegar, Verificar e Integrar</h1>
-      <p>Cómo encargar trabajo a agentes con roles claros, evaluar cada cambio por capas, mantener skills como dependencias y fusionar <strong><code>.worktrees/</code></strong> sin colisiones.</p>
-      <div class="grid-3">
-        <div class="card card-accent"><h3>Teoría</h3><p>Encargo de delegación, modelos por rol, capas de evaluación y ciclo de vida de skills.</p></div>
-        <div class="card card-ok"><h3>Práctica</h3><p><code>VENDORED.md</code> + <code>WP03 / WP04</code> en worktrees + mutation manual + integración con <code>npm run gate</code>.</p></div>
-        <div class="card card-warn"><h3>Discusión</h3><p>Cuándo NO usar agentes ni worktrees, y cómo medir impacto con datos reales.</p></div>
+    {"id": "portada", "archetype": "hero", "html": """
+      <div class="eyebrow-row">
+        <div class="eyebrow-group"><span class="eyebrow eyebrow-meta">Clase 3 de 4</span><span class="eyebrow eyebrow-theory">Teoría</span><span class="eyebrow eyebrow-lab">Práctica</span><span class="eyebrow eyebrow-qa">Discusión</span></div>
+        <span class="step-index">__IDX__</span>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Delegar, Verificar e Integrar</h1>
+          <p class="lead">Cómo encargar trabajo a agentes con roles claros, evaluar cada cambio por capas, mantener skills como dependencias y fusionar <strong><code>.worktrees/</code></strong> sin colisiones.</p>
+        </div>
+        <div class="hero-visual">
+          <img class="editorial-img" src="/shared/img/clase3-worktrees.png" alt="Ilustración conceptual de pistas paralelas convergiendo a través de verificación">
+          <span class="img-caption">Ilustración conceptual · Worktrees y convergencia</span>
+        </div>
+      </div>
+      <div class="roadmap-strip">
+        <div class="roadmap-item"><div class="k">Teoría</div><p>Delegación bajo esquema, topologías de loops, capas de evaluación y ciclo de vida de skills.</p></div>
+        <div class="roadmap-item is-lab"><div class="k">Práctica</div><p><code>VENDORED.md</code> + <code>WP03 / WP04</code> + mutation manual + integración con <code>npm run gate</code>.</p></div>
+        <div class="roadmap-item is-qa"><div class="k">Discusión</div><p>Cuándo NO usar agentes ni worktrees, y cómo medir impacto con datos reales.</p></div>
       </div>
     """},
-    {"id": "delegation-diagram", "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Patrón de Delegación</span></div>
+    {"id": "delegation-diagram", "archetype": "diagram", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Patrón de Delegación</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>Flujo de Delegación: Lidera → Implementa → Revisa</h2>
-      <div class="diagram-box">
-        <svg viewBox="0 0 960 225" xmlns="http://www.w3.org/2000/svg">
+      <div class="diagram-stage">
+        <svg viewBox="0 0 980 232" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <marker id="delArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            <marker id="delA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1543A8"/>
             </marker>
-            <marker id="delArrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+            <marker id="delAm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
             </marker>
           </defs>
+          <!-- Leader / Supervisor -->
+          <rect x="20" y="54" width="224" height="100" rx="10" fill="#E8EEF9" stroke="#1543A8" stroke-width="2"/>
+          <text x="132" y="81" text-anchor="middle" fill="#11161D" font-size="15.5" font-weight="700">1. Líder / Supervisor</text>
+          <text x="132" y="102" text-anchor="middle" fill="#1543A8" font-size="12" font-weight="700">(Humano o Agente Orquestador)</text>
+          <text x="132" y="122" text-anchor="middle" fill="#3E4756" font-size="12">Lee el plan pre-establecido</text>
+          <text x="132" y="139" text-anchor="middle" fill="#3E4756" font-size="12">Emite el brief según esquema</text>
 
-          <!-- Leader -->
-          <rect x="20" y="55" width="215" height="96" rx="12" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
-          <text x="127" y="81" text-anchor="middle" fill="#e0f2fe" font-size="15" font-weight="700">1. Líder / Supervisor</text>
-          <text x="127" y="102" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700">(Humano o Agente Orquestador)</text>
-          <text x="127" y="121" text-anchor="middle" fill="#bae6fd" font-size="12">Lee el plan pre-establecido</text>
-          <text x="127" y="138" text-anchor="middle" fill="#bae6fd" font-size="12">Emite el brief según esquema</text>
-
-          <!-- Brief arrow -->
-          <line x1="235" y1="92" x2="342" y2="92" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#delArr)"/>
-          <text x="288" y="68" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700">Brief (esquema)</text>
-          <text x="288" y="83" text-anchor="middle" fill="#94a3b8" font-size="11">alcance · archivos · modelo</text>
+          <line class="svg-draw" pathLength="100" x1="244" y1="96" x2="348" y2="96" stroke="#1543A8" stroke-width="2.5" marker-end="url(#delA)"/>
+          <text x="296" y="72" text-anchor="middle" fill="#1543A8" font-size="12" font-weight="700">Brief (esquema)</text>
+          <text x="296" y="87" text-anchor="middle" fill="#525D6E" font-size="11">alcance · archivos · modelo</text>
 
           <!-- Implementer -->
-          <rect x="346" y="42" width="245" height="122" rx="12" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
-          <text x="468" y="70" text-anchor="middle" fill="#d1fae5" font-size="16" font-weight="700">2. Agente Implementador</text>
-          <text x="468" y="94" text-anchor="middle" fill="#a7f3d0" font-size="13">Worktree aislado (.worktrees/)</text>
-          <text x="468" y="114" text-anchor="middle" fill="#a7f3d0" font-size="13">TDD + npm run gate local</text>
-          <text x="468" y="138" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="700">Tope: máx. 2 rondas de fix</text>
+          <rect x="352" y="42" width="250" height="124" rx="10" fill="#E6F4EF" stroke="#065F46" stroke-width="2"/>
+          <text x="477" y="70" text-anchor="middle" fill="#065F46" font-size="16" font-weight="700">2. Agente Implementador</text>
+          <text x="477" y="95" text-anchor="middle" fill="#11161D" font-size="13">Worktree aislado (.worktrees/)</text>
+          <text x="477" y="116" text-anchor="middle" fill="#11161D" font-size="13">TDD + npm run gate local</text>
+          <text x="477" y="142" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="700">Tope: máx. 2 rondas de fix</text>
 
-          <!-- Firewall line -->
-          <line x1="650" y1="22" x2="650" y2="178" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,5"/>
-          <text x="650" y="16" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">CONTEXT FIREWALL</text>
+          <!-- Context Firewall -->
+          <line x1="664" y1="22" x2="664" y2="178" stroke="#9E2A1C" stroke-width="2.5" stroke-dasharray="6,5"/>
+          <text x="664" y="16" text-anchor="middle" fill="#9E2A1C" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">CONTEXT FIREWALL</text>
 
-          <!-- Diff arrow -->
-          <line x1="591" y1="92" x2="704" y2="92" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#delArr)"/>
-          <text x="650" y="64" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Solo diff + spec</text>
-          <text x="650" y="80" text-anchor="middle" fill="#fca5a5" font-size="10">sin historial de chat</text>
+          <line class="svg-draw" pathLength="100" x1="602" y1="96" x2="718" y2="96" stroke="#1543A8" stroke-width="2.5" marker-end="url(#delA)"/>
+          <text x="664" y="68" text-anchor="middle" fill="#11161D" font-size="11" font-weight="700">Solo diff + spec</text>
+          <text x="664" y="83" text-anchor="middle" fill="#9E2A1C" font-size="10.5">sin historial de chat</text>
 
           <!-- Reviewer -->
-          <rect x="708" y="55" width="232" height="96" rx="12" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
-          <text x="824" y="84" text-anchor="middle" fill="#fef3c7" font-size="16" font-weight="700">3. Revisor Fresco</text>
-          <text x="824" y="108" text-anchor="middle" fill="#fde68a" font-size="13">2 ejes: Spec + Standards</text>
-          <text x="824" y="128" text-anchor="middle" fill="#fde68a" font-size="12">P0–P2 · [EJECUTADO] vs [LEÍDO]</text>
+          <rect x="722" y="54" width="238" height="100" rx="10" fill="#FEF3DC" stroke="#B45309" stroke-width="2"/>
+          <text x="841" y="85" text-anchor="middle" fill="#78350F" font-size="16" font-weight="700">3. Revisor Fresco</text>
+          <text x="841" y="110" text-anchor="middle" fill="#3E4756" font-size="13">2 ejes: Spec + Standards</text>
+          <text x="841" y="131" text-anchor="middle" fill="#78350F" font-size="12" font-weight="700">P0–P2 · [EJECUTADO] vs [LEÍDO]</text>
 
-          <!-- Return verdict arrow -->
-          <path d="M 824 151 L 824 196 L 127 196 L 127 156" fill="none" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#delArrAmber)"/>
-          <rect x="295" y="183" width="390" height="24" rx="6" fill="#0f172a" stroke="#f59e0b"/>
-          <text x="490" y="199" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="700">Veredicto + Evidencia (commit SHA) → Merge o Escalar a Humano</text>
+          <!-- Return arrow -->
+          <path class="svg-draw" pathLength="100" d="M 841 154 L 841 204 L 132 204 L 132 158" fill="none" stroke="#B45309" stroke-width="2.4" marker-end="url(#delAm)"/>
+          <rect x="290" y="190" width="400" height="26" rx="6" fill="#141A23"/>
+          <text x="490" y="207" text-anchor="middle" fill="#FCD34D" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">Veredicto + Evidencia (commit SHA) → Merge o Escalar</text>
         </svg>
       </div>
-      <div class="grid-3">
-        <div class="card card-accent"><h3>Aislamiento de contexto</h3><p>El revisor no lee el chat del implementador: evita sesgo de confirmación.</p></div>
-        <div class="card card-ok"><h3>Brief estructurado</h3><p>Un agente supervisor genera el <em>Delegation Brief</em> usando un esquema fijo.</p></div>
-        <div class="card card-warn"><h3>Escalación humana</h3><p>Si falla 2 veces o es <em>One-Way Door</em>, escala al humano antes de integrar.</p></div>
+      <div class="diagram-notes">
+        <div class="note-col"><h3 class="c-blue">Aislamiento de contexto</h3><p>El revisor no lee el chat del implementador: evita sesgo de confirmación.</p></div>
+        <div class="note-col"><h3 class="c-green">Brief estructurado</h3><p>Un agente supervisor genera el <em>Delegation Brief</em> usando un esquema fijo.</p></div>
+        <div class="note-col"><h3 class="c-amber">Escalación humana</h3><p>Si falla 2 veces o es <em>One-Way Door</em>, escala al humano antes de integrar.</p></div>
       </div>
     """},
-    {"id": "loop-topologies", "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Loop Engineering Topologies</span></div>
+    {"id": "loop-topologies", "archetype": "diagram", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Loop Engineering Topologies</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>Topologías de Loops y Delegación Multi-Agente</h2>
-      <div class="diagram-box">
-        <svg viewBox="0 0 960 292" xmlns="http://www.w3.org/2000/svg">
+      <div class="diagram-stage is-tall" style="padding:10px 12px;">
+        <svg viewBox="0 0 960 296" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <marker id="ltArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
-            </marker>
-            <marker id="ltArrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
-            </marker>
-            <marker id="ltArrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
-            </marker>
+            <marker id="ltB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1543A8"/></marker>
+            <marker id="ltG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#065F46"/></marker>
+            <marker id="ltA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/></marker>
           </defs>
 
-          <!-- 1. ReAct / Single-loop -->
-          <rect x="12" y="10" width="302" height="128" rx="10" fill="#0f172a" stroke="#475569"/>
-          <text x="163" y="32" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">1. ReAct / Single-loop</text>
-          <rect x="44" y="48" width="66" height="30" rx="6" fill="#1e293b" stroke="#38bdf8"/>
-          <text x="77" y="67" text-anchor="middle" fill="#bae6fd" font-size="11">Obs</text>
-          <line x1="110" y1="63" x2="128" y2="63" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#ltArr)"/>
-          <rect x="130" y="48" width="66" height="30" rx="6" fill="#1e293b" stroke="#38bdf8"/>
-          <text x="163" y="67" text-anchor="middle" fill="#bae6fd" font-size="11">Act</text>
-          <line x1="196" y1="63" x2="214" y2="63" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#ltArr)"/>
-          <rect x="216" y="48" width="66" height="30" rx="6" fill="#1e293b" stroke="#38bdf8"/>
-          <text x="249" y="67" text-anchor="middle" fill="#bae6fd" font-size="11">Verify</text>
-          <path d="M 249 78 L 249 92 L 77 92 L 77 80" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ltArr)"/>
-          <text x="163" y="111" text-anchor="middle" fill="#94a3b8" font-size="11">Tareas cortas / debug</text>
-          <text x="163" y="127" text-anchor="middle" fill="#fca5a5" font-size="10">Riesgo: bucles ciegos sin tope</text>
+          <!-- 1. ReAct -->
+          <rect x="12" y="10" width="302" height="130" rx="10" fill="#FFFFFF" stroke="#CFC8BA" stroke-width="1.5"/>
+          <text x="163" y="33" text-anchor="middle" fill="#11161D" font-size="14" font-weight="700">1. ReAct / Single-loop</text>
+          <rect x="44" y="49" width="66" height="30" rx="6" fill="#E8EEF9" stroke="#1543A8"/><text x="77" y="68" text-anchor="middle" fill="#1543A8" font-size="11" font-weight="700">Obs</text>
+          <line x1="110" y1="64" x2="128" y2="64" stroke="#1543A8" stroke-width="1.8" marker-end="url(#ltB)"/>
+          <rect x="130" y="49" width="66" height="30" rx="6" fill="#E8EEF9" stroke="#1543A8"/><text x="163" y="68" text-anchor="middle" fill="#1543A8" font-size="11" font-weight="700">Act</text>
+          <line x1="196" y1="64" x2="214" y2="64" stroke="#1543A8" stroke-width="1.8" marker-end="url(#ltB)"/>
+          <rect x="216" y="49" width="66" height="30" rx="6" fill="#E8EEF9" stroke="#1543A8"/><text x="249" y="68" text-anchor="middle" fill="#1543A8" font-size="11" font-weight="700">Verify</text>
+          <path d="M 249 79 L 249 94 L 77 94 L 77 81" fill="none" stroke="#1543A8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ltB)"/>
+          <text x="163" y="113" text-anchor="middle" fill="#3E4756" font-size="11">Tareas cortas / debug</text>
+          <text x="163" y="129" text-anchor="middle" fill="#9E2A1C" font-size="10.5" font-weight="600">Riesgo: bucles ciegos sin tope</text>
 
           <!-- 2. Pipeline / Handoff -->
-          <rect x="329" y="10" width="302" height="128" rx="10" fill="#0f172a" stroke="#475569"/>
-          <text x="480" y="32" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">2. Pipeline / Handoff</text>
-          <rect x="357" y="46" width="68" height="30" rx="6" fill="#1e293b" stroke="#38bdf8"/>
-          <text x="391" y="65" text-anchor="middle" fill="#bae6fd" font-size="11">Spec</text>
-          <line x1="425" y1="61" x2="444" y2="61" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#ltArr)"/>
-          <rect x="446" y="46" width="68" height="30" rx="6" fill="#1e293b" stroke="#38bdf8"/>
-          <text x="480" y="65" text-anchor="middle" fill="#bae6fd" font-size="11">Build</text>
-          <line x1="514" y1="61" x2="533" y2="61" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#ltArr)"/>
-          <rect x="535" y="46" width="68" height="30" rx="6" fill="#1e293b" stroke="#38bdf8"/>
-          <text x="569" y="65" text-anchor="middle" fill="#bae6fd" font-size="11">QA</text>
-          <path d="M 569 76 L 569 90 L 480 90 L 480 78" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ltArrA)"/>
-          <text x="525" y="100" text-anchor="middle" fill="#fcd34d" font-size="9">rework handoff</text>
-          <text x="480" y="114" text-anchor="middle" fill="#94a3b8" font-size="11">Pasos fijos / greenfield (ej. BMAD)</text>
-          <text x="480" y="128" text-anchor="middle" fill="#fca5a5" font-size="10">Riesgo: rigidez y pérdida en saltos</text>
+          <rect x="329" y="10" width="302" height="130" rx="10" fill="#FFFFFF" stroke="#CFC8BA" stroke-width="1.5"/>
+          <text x="480" y="33" text-anchor="middle" fill="#11161D" font-size="14" font-weight="700">2. Pipeline / Handoff</text>
+          <rect x="357" y="47" width="68" height="30" rx="6" fill="#ECE8DF" stroke="#64748B"/><text x="391" y="66" text-anchor="middle" fill="#11161D" font-size="11" font-weight="700">Spec</text>
+          <line x1="425" y1="62" x2="444" y2="62" stroke="#1543A8" stroke-width="1.8" marker-end="url(#ltB)"/>
+          <rect x="446" y="47" width="68" height="30" rx="6" fill="#ECE8DF" stroke="#64748B"/><text x="480" y="66" text-anchor="middle" fill="#11161D" font-size="11" font-weight="700">Build</text>
+          <line x1="514" y1="62" x2="533" y2="62" stroke="#1543A8" stroke-width="1.8" marker-end="url(#ltB)"/>
+          <rect x="535" y="47" width="68" height="30" rx="6" fill="#ECE8DF" stroke="#64748B"/><text x="569" y="66" text-anchor="middle" fill="#11161D" font-size="11" font-weight="700">QA</text>
+          <path d="M 569 77 L 569 91 L 480 91 L 480 79" fill="none" stroke="#B45309" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ltA)"/>
+          <text x="525" y="102" text-anchor="middle" fill="#92400E" font-size="9.5" font-weight="700">rework handoff</text>
+          <text x="480" y="116" text-anchor="middle" fill="#3E4756" font-size="11">Pasos fijos / greenfield (BMAD)</text>
+          <text x="480" y="131" text-anchor="middle" fill="#9E2A1C" font-size="10.5" font-weight="600">Riesgo: rigidez y pérdida en saltos</text>
 
           <!-- 3. Evaluator-Optimizer -->
-          <rect x="646" y="10" width="302" height="128" rx="10" fill="#0f172a" stroke="#475569"/>
-          <text x="797" y="32" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">3. Evaluator–Optimizer</text>
-          <rect x="684" y="48" width="90" height="34" rx="6" fill="#064e3b" stroke="#10b981"/>
-          <text x="729" y="69" text-anchor="middle" fill="#d1fae5" font-size="11">Maker</text>
-          <rect x="820" y="48" width="90" height="34" rx="6" fill="#78350f" stroke="#f59e0b"/>
-          <text x="865" y="69" text-anchor="middle" fill="#fef3c7" font-size="11">Checker</text>
-          <line x1="774" y1="58" x2="818" y2="58" stroke="#10b981" stroke-width="1.8" marker-end="url(#ltArrG)"/>
-          <line x1="820" y1="74" x2="776" y2="74" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#ltArrA)"/>
-          <text x="797" y="96" text-anchor="middle" fill="#fcd34d" font-size="10">tope ≤ 2–3 rondas</text>
-          <text x="797" y="112" text-anchor="middle" fill="#94a3b8" font-size="11">TDD y remediación de diffs</text>
-          <text x="797" y="127" text-anchor="middle" fill="#fca5a5" font-size="10">Riesgo: caro si no hay exit gate</text>
+          <rect x="646" y="10" width="302" height="130" rx="10" fill="#FFFFFF" stroke="#CFC8BA" stroke-width="1.5"/>
+          <text x="797" y="33" text-anchor="middle" fill="#11161D" font-size="14" font-weight="700">3. Evaluator–Optimizer</text>
+          <rect x="684" y="49" width="90" height="34" rx="6" fill="#E6F4EF" stroke="#065F46"/><text x="729" y="70" text-anchor="middle" fill="#065F46" font-size="11" font-weight="700">Maker</text>
+          <rect x="820" y="49" width="90" height="34" rx="6" fill="#FEF3DC" stroke="#B45309"/><text x="865" y="70" text-anchor="middle" fill="#78350F" font-size="11" font-weight="700">Checker</text>
+          <line x1="774" y1="59" x2="818" y2="59" stroke="#065F46" stroke-width="1.8" marker-end="url(#ltG)"/>
+          <line x1="820" y1="75" x2="776" y2="75" stroke="#B45309" stroke-width="1.8" marker-end="url(#ltA)"/>
+          <text x="797" y="97" text-anchor="middle" fill="#92400E" font-size="10.5" font-weight="700">tope ≤ 2–3 rondas</text>
+          <text x="797" y="114" text-anchor="middle" fill="#3E4756" font-size="11">TDD y remediación de diffs</text>
+          <text x="797" y="129" text-anchor="middle" fill="#9E2A1C" font-size="10.5" font-weight="600">Riesgo: caro si no hay exit gate</text>
 
           <!-- 4. Ralph Loop (AFK) -->
-          <rect x="12" y="152" width="302" height="128" rx="10" fill="#0f172a" stroke="#f59e0b"/>
-          <text x="163" y="174" text-anchor="middle" fill="#fef3c7" font-size="14" font-weight="700">4. Ralph Loop (Outer AFK)</text>
-          <rect x="34" y="190" width="92" height="34" rx="6" fill="#1e293b" stroke="#f59e0b"/>
-          <text x="80" y="211" text-anchor="middle" fill="#fde68a" font-size="11">while (ctx 0%)</text>
-          <line x1="126" y1="207" x2="148" y2="207" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#ltArrA)"/>
-          <rect x="150" y="190" width="142" height="34" rx="6" fill="#1e293b" stroke="#475569"/>
-          <text x="221" y="211" text-anchor="middle" fill="#e2e8f0" font-size="11">PRD + git + progress</text>
-          <path d="M 221 224 L 221 236 L 80 236 L 80 226" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ltArrA)"/>
-          <text x="163" y="254" text-anchor="middle" fill="#94a3b8" font-size="11">Backlogs largos sin stop-hook rot</text>
-          <text x="163" y="270" text-anchor="middle" fill="#fca5a5" font-size="10">Riesgo: re-lectura alta de tokens</text>
+          <rect x="12" y="154" width="302" height="130" rx="10" fill="#FEF3DC" stroke="#B45309" stroke-width="1.8"/>
+          <text x="163" y="177" text-anchor="middle" fill="#78350F" font-size="14" font-weight="700">4. Ralph Loop (Outer AFK)</text>
+          <rect x="34" y="193" width="92" height="34" rx="6" fill="#141A23"/><text x="80" y="214" text-anchor="middle" fill="#FCD34D" font-size="11" font-weight="700">while (ctx 0%)</text>
+          <line x1="126" y1="210" x2="148" y2="210" stroke="#B45309" stroke-width="1.8" marker-end="url(#ltA)"/>
+          <rect x="150" y="193" width="142" height="34" rx="6" fill="#FFFFFF" stroke="#B45309"/><text x="221" y="214" text-anchor="middle" fill="#11161D" font-size="11" font-weight="600">PRD + git + progress</text>
+          <path d="M 221 227 L 221 240 L 80 240 L 80 229" fill="none" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ltA)"/>
+          <text x="163" y="258" text-anchor="middle" fill="#3E4756" font-size="11">Backlogs largos sin stop-hook rot</text>
+          <text x="163" y="274" text-anchor="middle" fill="#9E2A1C" font-size="10.5" font-weight="600">Riesgo: re-lectura alta de tokens</text>
 
-          <!-- 5. Orchestrator + Fan-out (Recommended SDD) -->
-          <rect x="329" y="152" width="302" height="128" rx="10" fill="#064e3b" fill-opacity="0.32" stroke="#10b981" stroke-width="2"/>
-          <text x="480" y="174" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="700">5. Orchestrator + Fan-out ⭐</text>
-          <rect x="348" y="200" width="54" height="30" rx="6" fill="#0c4a6e" stroke="#38bdf8"/>
-          <text x="375" y="219" text-anchor="middle" fill="#e0f2fe" font-size="10">DAG</text>
-          <line x1="402" y1="208" x2="430" y2="196" stroke="#10b981" stroke-width="1.5" marker-end="url(#ltArrG)"/>
-          <line x1="402" y1="222" x2="430" y2="232" stroke="#10b981" stroke-width="1.5" marker-end="url(#ltArrG)"/>
-          <rect x="432" y="185" width="90" height="22" rx="5" fill="#0f172a" stroke="#10b981"/>
-          <text x="477" y="200" text-anchor="middle" fill="#d1fae5" font-size="10">Worker A (WT)</text>
-          <rect x="432" y="219" width="90" height="22" rx="5" fill="#0f172a" stroke="#10b981"/>
-          <text x="477" y="234" text-anchor="middle" fill="#d1fae5" font-size="10">Worker B (WT)</text>
-          <line x1="522" y1="196" x2="550" y2="208" stroke="#10b981" stroke-width="1.5" marker-end="url(#ltArrG)"/>
-          <line x1="522" y1="232" x2="550" y2="222" stroke="#10b981" stroke-width="1.5" marker-end="url(#ltArrG)"/>
-          <rect x="552" y="200" width="58" height="30" rx="6" fill="#78350f" stroke="#f59e0b"/>
-          <text x="581" y="219" text-anchor="middle" fill="#fef3c7" font-size="10">Merge</text>
-          <text x="480" y="256" text-anchor="middle" fill="#a7f3d0" font-size="11">Vertical slices en .worktrees/</text>
-          <text x="480" y="270" text-anchor="middle" fill="#fca5a5" font-size="10">Riesgo: conflictos al integrar</text>
+          <!-- 5. Orchestrator + Fan-out ⭐ -->
+          <rect x="329" y="154" width="302" height="130" rx="10" fill="#E6F4EF" stroke="#065F46" stroke-width="2.4"/>
+          <text x="480" y="177" text-anchor="middle" fill="#065F46" font-size="14" font-weight="700">5. Orchestrator + Fan-out ⭐</text>
+          <rect x="348" y="203" width="54" height="30" rx="6" fill="#1543A8"/><text x="375" y="222" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">DAG</text>
+          <line x1="402" y1="211" x2="430" y2="199" stroke="#065F46" stroke-width="1.6" marker-end="url(#ltG)"/>
+          <line x1="402" y1="225" x2="430" y2="235" stroke="#065F46" stroke-width="1.6" marker-end="url(#ltG)"/>
+          <rect x="432" y="188" width="90" height="22" rx="5" fill="#FFFFFF" stroke="#065F46"/><text x="477" y="203" text-anchor="middle" fill="#11161D" font-size="10" font-weight="600">Worker A (WT)</text>
+          <rect x="432" y="222" width="90" height="22" rx="5" fill="#FFFFFF" stroke="#065F46"/><text x="477" y="237" text-anchor="middle" fill="#11161D" font-size="10" font-weight="600">Worker B (WT)</text>
+          <line x1="522" y1="199" x2="550" y2="211" stroke="#065F46" stroke-width="1.6" marker-end="url(#ltG)"/>
+          <line x1="522" y1="235" x2="550" y2="225" stroke="#065F46" stroke-width="1.6" marker-end="url(#ltG)"/>
+          <rect x="552" y="203" width="58" height="30" rx="6" fill="#141A23"/><text x="581" y="222" text-anchor="middle" fill="#FCD34D" font-size="10" font-weight="700">Merge</text>
+          <text x="480" y="259" text-anchor="middle" fill="#065F46" font-size="11" font-weight="600">Vertical slices en .worktrees/</text>
+          <text x="480" y="274" text-anchor="middle" fill="#9E2A1C" font-size="10.5" font-weight="600">Riesgo: conflictos al integrar</text>
 
-          <!-- 6. Context Firewall + 2-Axis (Recommended SDD) -->
-          <rect x="646" y="152" width="302" height="128" rx="10" fill="#0c4a6e" fill-opacity="0.32" stroke="#38bdf8" stroke-width="2"/>
-          <text x="797" y="174" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700">6. Firewall + 2-Axis Review ⭐</text>
-          <rect x="668" y="200" width="68" height="30" rx="6" fill="#0f172a" stroke="#38bdf8"/>
-          <text x="702" y="219" text-anchor="middle" fill="#bae6fd" font-size="10">Diff+Spec</text>
-          <line x1="752" y1="184" x2="752" y2="244" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4,3"/>
-          <line x1="736" y1="208" x2="774" y2="196" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#ltArr)"/>
-          <line x1="736" y1="222" x2="774" y2="232" stroke="#10b981" stroke-width="1.5" marker-end="url(#ltArrG)"/>
-          <rect x="776" y="185" width="144" height="22" rx="5" fill="#0f172a" stroke="#38bdf8"/>
-          <text x="848" y="200" text-anchor="middle" fill="#bae6fd" font-size="10">Auditor Spec (fresco)</text>
-          <rect x="776" y="219" width="144" height="22" rx="5" fill="#0f172a" stroke="#10b981"/>
-          <text x="848" y="234" text-anchor="middle" fill="#d1fae5" font-size="10">Auditor Standards (fresco)</text>
-          <text x="797" y="256" text-anchor="middle" fill="#bae6fd" font-size="11">Calidad pre-PR sin sesgo</text>
-          <text x="797" y="270" text-anchor="middle" fill="#fca5a5" font-size="10">Riesgo: prompts largos (&gt;15k)</text>
+          <!-- 6. Firewall + 2-Axis ⭐ -->
+          <rect x="646" y="154" width="302" height="130" rx="10" fill="#E8EEF9" stroke="#1543A8" stroke-width="2.4"/>
+          <text x="797" y="177" text-anchor="middle" fill="#1543A8" font-size="14" font-weight="700">6. Firewall + 2-Axis Review ⭐</text>
+          <rect x="668" y="203" width="68" height="30" rx="6" fill="#141A23"/><text x="702" y="222" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">Diff+Spec</text>
+          <line x1="752" y1="187" x2="752" y2="247" stroke="#9E2A1C" stroke-width="2" stroke-dasharray="4,3"/>
+          <line x1="736" y1="211" x2="774" y2="199" stroke="#1543A8" stroke-width="1.6" marker-end="url(#ltB)"/>
+          <line x1="736" y1="225" x2="774" y2="235" stroke="#065F46" stroke-width="1.6" marker-end="url(#ltG)"/>
+          <rect x="776" y="188" width="144" height="22" rx="5" fill="#FFFFFF" stroke="#1543A8"/><text x="848" y="203" text-anchor="middle" fill="#1543A8" font-size="10" font-weight="700">Auditor Spec (fresco)</text>
+          <rect x="776" y="222" width="144" height="22" rx="5" fill="#FFFFFF" stroke="#065F46"/><text x="848" y="237" text-anchor="middle" fill="#065F46" font-size="10" font-weight="700">Auditor Standards (fresco)</text>
+          <text x="797" y="259" text-anchor="middle" fill="#1543A8" font-size="11" font-weight="600">Calidad pre-PR sin sesgo</text>
+          <text x="797" y="274" text-anchor="middle" fill="#9E2A1C" font-size="10.5" font-weight="600">Riesgo: prompts largos (&gt;15k)</text>
         </svg>
       </div>
-      <p style="font-size:0.84em; color:#cbd5e1;"><strong>Otras topologías:</strong> <em>Hierarchical</em> (árbol multi-dominio; debug alto) · <em>Swarm/Mesh</em> (peer-to-peer; rutas y costos difíciles de acotar) · <em>Blackboard</em> (repo/JSON compartido; riesgo <em>spec drift</em>).</p>
-      <p style="font-size:0.78em; color:#94a3b8;"><strong>Principio:</strong> <em>Own your control flow</em> (12-Factor Agents) · <strong>Fuentes:</strong> Anthropic (<em>Building Effective Agents</em>), LangGraph, Google ADK, MS Agent Framework, Huntley, Pocock v1.3.</p>
+      <p style="font-size:15px;"><strong>Otras topologías:</strong> <em>Hierarchical</em> (árbol multi-dominio; debug alto) · <em>Swarm/Mesh</em> (peer-to-peer; rutas y costos difíciles de acotar) · <em>Blackboard</em> (repo/JSON compartido; riesgo <em>spec drift</em>).</p>
+      <div class="cite-line"><strong>Principio:</strong> <em>Own your control flow</em> (12-Factor Agents) · <strong>Fuentes:</strong> Anthropic (<em>Building Effective Agents</em>), LangGraph, Google ADK, MS Agent Framework, Huntley, Pocock v1.3.</div>
     """},
-    {"id": "delegation-roles", "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Delegación y Modelos</span></div>
-      <h2>Cómo Escribir un Encargo (<em>Delegation Brief</em>) y Cuándo NO Paralelizar</h2>
-      <div class="grid-2">
-        <div class="card card-accent">
-          <h3>Anatomía de un encargo claro</h3>
-          <ul>
+    {"id": "delegation-roles", "archetype": "split", "html": """
+      <div class="split-grid">
+        <div class="split-light">
+          <div class="eyebrow-row">
+            <span class="eyebrow eyebrow-theory">Teoría · Delegación y Modelos</span>
+            <span class="step-index">__IDX__</span>
+          </div>
+          <h2>Cómo Escribir un Encargo (<em>Delegation Brief</em>)</h2>
+          <ul style="margin-top:12px;">
             <li><strong>Rol y aislamiento:</strong> el líder/supervisor (<strong>humano o agente orquestador</strong>) sigue un plan aprobado y emite el brief bajo esquema; un agente implementa; otro <em>sin ese contexto</em> revisa.</li>
             <li><strong>Alcance y archivos disjuntos:</strong> qué toca, qué NO toca y criterio de éxito verificable.</li>
             <li><strong>Modelo por fase:</strong> modelo fuerte para diseño/grilling/review; modelo rápido para cambios acotados y exploración.</li>
             <li><strong>Formato de reporte:</strong> diff resumido + evidencia ejecutada + riesgos pendientes.</li>
           </ul>
         </div>
-        <div class="card card-warn">
-          <h3>Límites y rigor proporcional</h3>
+        <div class="split-dark is-risk">
+          <span class="eyebrow">Rigor proporcional</span>
+          <h3>Límites y cuándo NO paralelizar</h3>
           <ul>
             <li><strong>Tope de rondas:</strong> si 2 rondas de fix fallan, <strong>detén el bucle</strong> y revisa la suposición de fondo en vez de iterar a ciegas.</li>
             <li><strong>Cuándo NO usar worktrees/subagentes:</strong> cambios de 1 archivo, bugs triviales o migraciones secuenciales de DB/lockfile.</li>
@@ -1071,169 +2208,281 @@ clase3_slides = [
         </div>
       </div>
     """},
-    {"id": "eval-layers", "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Evaluación por Capas</span></div>
+    {"id": "eval-layers", "archetype": "table", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Evaluación por Capas</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>¿Es válido, correcto y de calidad? (De lo más barato a lo más caro)</h2>
-      <table>
-        <thead><tr><th>Capa</th><th>Pregunta</th><th>Cómo se comprueba</th></tr></thead>
-        <tbody>
-          <tr><td><strong>1. Validez</strong></td><td>¿Cumple reglas mecánicas?</td><td>Gate local (<code>npm run gate</code>) con paridad CI + commit evaluado</td></tr>
-          <tr><td><strong>2. Corrección</strong></td><td>¿Cumple la spec?</td><td>Tests de criterios de aceptación + entorno desechable</td></tr>
-          <tr><td><strong>3. Fuerza de tests</strong></td><td>¿Detectarían un error?</td><td>Mutation testing sobre el diff / errores sembrados a mano</td></tr>
-          <tr><td><strong>4. Calidad</strong></td><td>¿Está bien hecho?</td><td>Revisor fresco en 2 ejes (Spec + Standards)</td></tr>
-          <tr><td><strong>5. Riesgo</strong></td><td>¿Bloquea el merge?</td><td>Severidad (P0/P1/P2) + Two-Way vs. One-Way Door</td></tr>
-          <tr><td><strong>6. Evidencia</strong></td><td>¿Cómo lo sabemos?</td><td>Salida real sobre el <strong>mismo commit</strong> (ejecutado vs. leído)</td></tr>
-        </tbody>
-      </table>
-      <p style="font-size:0.9em; color:#94a3b8;">Aplica solo las capas que exige el riesgo del cambio. Distingue siempre evidencia ejecutada de afirmaciones del agente.</p>
+      <div style="display:grid; grid-template-columns:1.55fr 0.75fr; gap:24px; align-items:center;">
+        <table class="arch-table" style="margin-top:0;">
+          <thead><tr><th>Capa</th><th>Pregunta</th><th>Cómo se comprueba</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Validez</strong></td><td>¿Cumple reglas mecánicas?</td><td>Gate local (<code>npm run gate</code>) paridad CI</td></tr>
+            <tr><td><strong>2. Corrección</strong></td><td>¿Cumple la spec?</td><td>Tests de criterios + entorno desechable</td></tr>
+            <tr><td><strong>3. Fuerza</strong></td><td>¿Detectarían un error?</td><td>Mutation testing / errores sembrados</td></tr>
+            <tr><td><strong>4. Calidad</strong></td><td>¿Está bien hecho?</td><td>Revisor fresco en 2 ejes (Spec + Standards)</td></tr>
+            <tr><td><strong>5. Riesgo</strong></td><td>¿Bloquea el merge?</td><td>Severidad (P0/P1/P2) + Doors</td></tr>
+            <tr><td class="col-accent"><strong>6. Evidencia</strong></td><td>¿Cómo lo sabemos?</td><td>Salida real sobre el <strong>mismo commit</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="diagram-stage" style="margin:0; padding:12px;">
+          <svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+            <text x="140" y="20" text-anchor="middle" fill="#525D6E" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">COSTO / CRITERIO ▲</text>
+            <polygon points="105,36 175,36 195,72 85,72" fill="#141A23"/>
+            <text x="140" y="59" text-anchor="middle" fill="#FCD34D" font-size="10.5" font-weight="700">6 · Evidencia</text>
+            <polygon points="82,78 198,78 216,114 64,114" fill="#92400E"/>
+            <text x="140" y="101" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">5 · Riesgo / Doors</text>
+            <polygon points="61,120 219,120 236,156 44,156" fill="#1543A8"/>
+            <text x="140" y="143" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">4 · Calidad (2 ejes)</text>
+            <polygon points="41,162 239,162 254,198 26,198" fill="#1E5D8C"/>
+            <text x="140" y="185" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">3 · Fuerza (Mutation)</text>
+            <polygon points="23,204 257,204 268,240 12,240" fill="#065F46"/>
+            <text x="140" y="227" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">2 · Corrección · 1 · Validez</text>
+            <text x="140" y="264" text-anchor="middle" fill="#065F46" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">▼ MÁS BARATO / DETERMINISTA</text>
+          </svg>
+        </div>
+      </div>
+      <div class="cite-line">Aplica solo las capas que exige el riesgo del cambio. Distingue siempre evidencia <code>[EJECUTADO]</code> de afirmaciones <code>[LEÍDO]</code>.</div>
     """},
-    {"id": "skill-lifecycle", "rot": 6, "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Ciclo de Vida de Skills</span></div>
+    {"id": "skill-lifecycle", "archetype": "diagram", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Ciclo de Vida de Skills</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>Una Skill es una Dependencia (No Solo un Prompt)</h2>
-      <div class="grid-3">
-        <div class="card card-accent"><h3>1. Incorporar</h3><p>Copiar al repo con <strong>versión fija (SHA)</strong>, licencia y registro en <code>VENDORED.md</code>. Evita <code>@latest</code> en equipos.</p></div>
-        <div class="card card-accent"><h3>2. Leer y adaptar</h3><p>Auditar cada paso al flujo del repo y añadir <code>disable-model-invocation: true</code> en skills que inician etapas.</p></div>
-        <div class="card card-ok"><h3>3. Evaluar (A/B)</h3><p>Misma tarea <strong>con y sin skill</strong> desde el mismo commit: comparar defectos, tokens, tiempo y correcciones.</p></div>
-      </div>
-      <div class="grid-2" style="margin-top:12px;">
-        <div class="card card-warn"><h3>4. Actualizar vía PR</h3><p>Revisar el diff del repositorio original en un PR; nunca actualizar a ciegas ni dejar que una skill haga commits sin revisión.</p></div>
-        <div class="card card-ok"><h3>5. Mover a check o retirar</h3><p>Todo lo que una máquina pueda verificar pasa a <code>gate</code> / linter; lo que no aporta valor se elimina del contexto.</p></div>
-      </div>
-    """},
-    {"id": "worktrees-tdd", "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Worktrees + TDD Anti-Trampa</span></div>
-      <h2>Aislamiento en <code>.worktrees/</code> y Tests que Sí Fallan</h2>
-      <div class="diagram-box">
-        <svg viewBox="0 0 940 148" xmlns="http://www.w3.org/2000/svg">
-          <rect x="20" y="38" width="250" height="72" rx="10" fill="#0f172a" stroke="#38bdf8"/>
-          <text x="145" y="68" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">Repo Principal (main)</text>
-          <text x="145" y="92" text-anchor="middle" fill="#94a3b8" font-size="13">Specs + GATE + Integración</text>
-          <line x1="270" y1="62" x2="345" y2="40" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="270" y1="86" x2="345" y2="108" stroke="#10b981" stroke-width="2"/>
-          <rect x="345" y="18" width="575" height="44" rx="8" fill="#0c4a6e" stroke="#38bdf8"/>
-          <text x="632" y="45" text-anchor="middle" fill="#e0f2fe" font-size="14">.worktrees/wp03-fix-reopen (Diagnóstico + regresión en rojo → verde)</text>
-          <rect x="345" y="86" width="575" height="44" rx="8" fill="#064e3b" stroke="#10b981"/>
-          <text x="632" y="113" text-anchor="middle" fill="#d1fae5" font-size="14">.worktrees/wp04-require-reason (TDD estricto: ReopenReason)</text>
+      <div class="diagram-stage">
+        <svg viewBox="0 0 980 185" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="skA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1543A8"/></marker>
+          </defs>
+          <rect x="16" y="34" width="166" height="96" rx="10" fill="#E8EEF9" stroke="#1543A8" stroke-width="2"/>
+          <text x="99" y="62" text-anchor="middle" fill="#1543A8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">01</text>
+          <text x="99" y="86" text-anchor="middle" fill="#11161D" font-size="15" font-weight="700">Incorporar</text>
+          <text x="99" y="108" text-anchor="middle" fill="#3E4756" font-size="12">SHA fijo + licencia</text>
+          <line class="svg-draw" pathLength="100" x1="182" y1="82" x2="210" y2="82" stroke="#1543A8" stroke-width="2.2" marker-end="url(#skA)"/>
+
+          <rect x="214" y="34" width="166" height="96" rx="10" fill="#FFFFFF" stroke="#1543A8" stroke-width="2"/>
+          <text x="297" y="62" text-anchor="middle" fill="#1543A8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">02</text>
+          <text x="297" y="86" text-anchor="middle" fill="#11161D" font-size="15" font-weight="700">Leer y adaptar</text>
+          <text x="297" y="108" text-anchor="middle" fill="#3E4756" font-size="12">disable-model-invoc.</text>
+          <line class="svg-draw" pathLength="100" x1="380" y1="82" x2="408" y2="82" stroke="#1543A8" stroke-width="2.2" marker-end="url(#skA)"/>
+
+          <rect x="412" y="34" width="166" height="96" rx="10" fill="#E6F4EF" stroke="#065F46" stroke-width="2"/>
+          <text x="495" y="62" text-anchor="middle" fill="#065F46" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">03</text>
+          <text x="495" y="86" text-anchor="middle" fill="#065F46" font-size="15" font-weight="700">Evaluar (A/B)</text>
+          <text x="495" y="108" text-anchor="middle" fill="#3E4756" font-size="12">Con vs. sin skill</text>
+          <line class="svg-draw" pathLength="100" x1="578" y1="82" x2="606" y2="82" stroke="#1543A8" stroke-width="2.2" marker-end="url(#skA)"/>
+
+          <rect x="610" y="34" width="166" height="96" rx="10" fill="#FEF3DC" stroke="#B45309" stroke-width="2"/>
+          <text x="693" y="62" text-anchor="middle" fill="#92400E" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">04</text>
+          <text x="693" y="86" text-anchor="middle" fill="#78350F" font-size="15" font-weight="700">Actualizar PR</text>
+          <text x="693" y="108" text-anchor="middle" fill="#3E4756" font-size="12">Revisar diff origen</text>
+          <line class="svg-draw" pathLength="100" x1="776" y1="82" x2="804" y2="82" stroke="#1543A8" stroke-width="2.2" marker-end="url(#skA)"/>
+
+          <rect x="808" y="34" width="156" height="96" rx="10" fill="#141A23"/>
+          <text x="886" y="62" text-anchor="middle" fill="#FCD34D" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">05</text>
+          <text x="886" y="86" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">Check / Retirar</text>
+          <text x="886" y="108" text-anchor="middle" fill="#CBD5E1" font-size="12">Podar contexto</text>
+
+          <path class="svg-draw" pathLength="100" d="M 886 130 C 886 170, 99 170, 99 134" fill="none" stroke="#92400E" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#skA)"/>
         </svg>
       </div>
-      <div class="grid-3">
-        <div class="card card-danger"><h3>Tautológicos</h3><p>Repiten la fórmula del código en el <code>assert</code>. Usar literales independientes.</p></div>
-        <div class="card card-danger"><h3>Estructurales</h3><p>Acoplados a detalles privados en vez del contrato público del módulo.</p></div>
-        <div class="card card-danger"><h3>Imposibles de fallar</h3><p>Sobre-mockeados o con aserciones relajadas; probar introduciendo un error a mano.</p></div>
+      <div class="diagram-notes cols-2">
+        <div class="note-col"><h3 class="c-blue"><code>VENDORED.md</code> (Evitar <code>@latest</code>)</h3><p>Registra origen, commit SHA fijo, licencia MIT, fecha y adaptaciones para que todo el equipo corra lo mismo.</p></div>
+        <div class="note-col"><h3 class="c-green">De prosa a check</h3><p>Todo lo que una máquina pueda verificar pasa a <code>gate</code> / linter; lo que no aporta valor se elimina del contexto.</p></div>
       </div>
     """},
-    {"id": "lab-3", "html": """
-      <div class="badge-row"><span class="badge badge-lab">Práctica Hands-on</span></div>
+    {"id": "worktrees-tdd", "archetype": "bridge", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Worktrees + TDD Anti-Trampa</span>
+        <span class="step-index">__IDX__</span>
+      </div>
+      <h2>Aislamiento en <code>.worktrees/</code> y Tests que Sí Fallan</h2>
+      <div class="diagram-stage" style="padding:10px 14px;">
+        <svg viewBox="0 0 960 132" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="wtA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1543A8"/></marker></defs>
+          <rect x="20" y="30" width="250" height="72" rx="10" fill="#141A23"/>
+          <text x="145" y="61" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">Repo Principal (main)</text>
+          <text x="145" y="84" text-anchor="middle" fill="#CBD5E1" font-size="12.5">Specs + GATE + Integración</text>
+          <line class="svg-draw" pathLength="100" x1="270" y1="54" x2="345" y2="34" stroke="#1543A8" stroke-width="2.2" marker-end="url(#wtA)"/>
+          <line class="svg-draw" pathLength="100" x1="270" y1="78" x2="345" y2="98" stroke="#065F46" stroke-width="2.2" marker-end="url(#wtA)"/>
+          <rect x="350" y="12" width="590" height="44" rx="8" fill="#E8EEF9" stroke="#1543A8" stroke-width="2"/>
+          <text x="645" y="39" text-anchor="middle" fill="#1543A8" font-size="14" font-weight="700">.worktrees/wp03-fix-reopen (Diagnóstico + regresión en rojo → verde)</text>
+          <rect x="350" y="76" width="590" height="44" rx="8" fill="#E6F4EF" stroke="#065F46" stroke-width="2"/>
+          <text x="645" y="103" text-anchor="middle" fill="#065F46" font-size="14" font-weight="700">.worktrees/wp04-require-reason (TDD estricto: ReopenReason)</text>
+        </svg>
+      </div>
+      <div class="editorial-matrix cols-3" style="margin-top:16px;">
+        <div class="matrix-item is-red"><div class="matrix-num">ANTI-PATRÓN 01</div><h3>Tautológicos</h3><p>Repiten la fórmula del código en el <code>assert</code>. Usar literales independientes.</p></div>
+        <div class="matrix-item is-red"><div class="matrix-num">ANTI-PATRÓN 02</div><h3>Estructurales</h3><p>Acoplados a detalles privados en vez del contrato público del módulo.</p></div>
+        <div class="matrix-item is-red"><div class="matrix-num">ANTI-PATRÓN 03</div><h3>Imposibles de fallar</h3><p>Sobre-mockeados o con aserciones relajadas; probar introduciendo un error a mano.</p></div>
+      </div>
+    """},
+    {"id": "lab-3", "archetype": "lab", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-lab">Práctica Hands-on</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>Laboratorio 3: Vendoring + <code>WP03 / WP04</code> + Mutation + Integración</h2>
       <p><strong>Lab único:</strong> <code>~/mindsoft-taskboard-lab</code> (correr primero <code>seed-clase3.sh</code> para preparar el bug sin borrar Clases 1–2).</p>
-      <ol>
-        <li><strong>Vendoring:</strong> fija <code>tdd</code> y <code>diagnosing-bugs</code> con SHA exacto, licencia MIT y <code>VENDORED.md</code>.</li>
-        <li><strong>Worktrees paralelos:</strong> delega <code>WP03</code> (bug sembrado en <code>reopenWorkPackage</code>) y <code>WP04</code> (rechazar reapertura sin <code>ReopenReason</code>).</li>
-        <li><strong>Fuerza de tests:</strong> introduce errores a propósito en <code>src/</code>, comprueba que <code>npm test</code> <strong>falla</strong> y revierte.</li>
-        <li><strong>Integrar y verificar:</strong> merge de ambas ramas, resuelve conflictos y corre <code>npm run gate</code> sobre el commit final.</li>
+      <ol class="lab-steps">
+        <li><div><strong>Vendoring:</strong> fija <code>tdd</code> y <code>diagnosing-bugs</code> con SHA exacto, licencia MIT y <code>VENDORED.md</code>.</div></li>
+        <li><div><strong>Worktrees paralelos:</strong> delega <code>WP03</code> (bug sembrado en <code>reopenWorkPackage</code>) y <code>WP04</code> (rechazar reapertura sin <code>ReopenReason</code>).</div></li>
+        <li><div><strong>Fuerza de tests:</strong> introduce errores a propósito en <code>src/</code>, comprueba que <code>npm test</code> <strong>falla</strong> y revierte.</div></li>
+        <li><div><strong>Integrar y verificar:</strong> merge de ambas ramas, resuelve conflictos y corre <code>npm run gate</code> sobre el commit final.</div></li>
       </ol>
-      <p style="font-size:0.9em; color:#94a3b8;"><strong>Entre clases:</strong> repite una tarea pequeña con y sin skill (mismo commit) y anota tokens, tiempo, correcciones y defectos.</p>
+      <div class="callout-bar is-green"><strong>Entre clases:</strong> repite una tarea pequeña con y sin skill (mismo commit) y anota tokens, tiempo, correcciones y defectos.</div>
     """},
-    {"id": "qa-3", "html": """
-      <div class="badge-row"><span class="badge badge-qa">Discusión y Cierre</span></div>
+    {"id": "qa-3", "archetype": "quiet", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-qa">Discusión y Cierre</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>Discusión abierta — Clase 3</h2>
-      <ul>
+      <ol class="quiet-list">
         <li>¿Qué tareas de Mindsoft justifican <em>worktrees</em> paralelos y cuáles deben ir secuenciales o sin agente?</li>
         <li>¿Cuántas rondas de corrección toleran antes de detener al agente y cuestionar la especificación o el diseño?</li>
         <li>¿Qué skills o instrucciones personales deberían pasar a <code>VENDORED.md</code> y compartirse en el repo?</li>
-      </ul>
+      </ol>
     """},
 ]
 
+
+# ==============================================================================
+# CLASE 4 (8 slides — rules map, 2-axis, defense-in-depth SVG, recorders, Q&A)
+# ==============================================================================
 clase4_slides = [
-    {"id": "portada", "html": """
-      <div class="badge-row"><span class="badge badge-meta">Clase 4 de 4</span><span class="badge badge-theory">Teoría</span><span class="badge badge-lab">Práctica</span><span class="badge badge-qa">Cierre</span></div>
-      <h1>Revisar, Proteger y Mejorar</h1>
-      <p>Dónde vive cada regla, cómo auditar código con <strong>contexto fresco</strong>, probar los <strong>límites reales de un hook</strong>, verificar UI con <strong><code>e2e</code></strong> y hacer retros basadas en datos.</p>
-      <div class="grid-3">
-        <div class="card card-accent"><h3>Teoría</h3><p>Mapa de reglas, severidad, review en 2 ejes, límites de hooks y UI repetible.</p></div>
-        <div class="card card-ok"><h3>Práctica</h3><p>Gate sobre PR con defectos + prueba UI + hook y bypass + retro → check real.</p></div>
-        <div class="card card-warn"><h3>Discusión y Cierre</h3><p>Acuerdos de equipo y 5 principios transversales para Mindsoft.</p></div>
+    {"id": "portada", "archetype": "hero", "html": """
+      <div class="eyebrow-row">
+        <div class="eyebrow-group"><span class="eyebrow eyebrow-meta">Clase 4 de 4</span><span class="eyebrow eyebrow-theory">Teoría</span><span class="eyebrow eyebrow-lab">Práctica</span><span class="eyebrow eyebrow-qa">Cierre</span></div>
+        <span class="step-index">__IDX__</span>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Revisar, Proteger y Mejorar</h1>
+          <p class="lead">Dónde vive cada regla, cómo auditar código con <strong>contexto fresco</strong>, probar los <strong>límites reales de un hook</strong>, verificar UI con <strong><code>e2e</code></strong> y grabadores deterministas, y hacer retros basadas en datos.</p>
+        </div>
+        <div class="hero-visual">
+          <img class="editorial-img" src="/shared/img/clase4-gates.png" alt="Ilustración conceptual de puente con calibradores automáticos y compuerta humana">
+          <span class="img-caption">Ilustración conceptual · Gates y control humano</span>
+        </div>
+      </div>
+      <div class="roadmap-strip">
+        <div class="roadmap-item"><div class="k">Teoría</div><p>Mapa de reglas, severidad, review en 2 ejes, límites de hooks y UI repetible.</p></div>
+        <div class="roadmap-item is-lab"><div class="k">Práctica</div><p>Gate sobre PR con defectos + prueba UI + hook y bypass + retro → check real.</p></div>
+        <div class="roadmap-item is-qa"><div class="k">Reflexión final</div><p>Cuestionar qué rigor, checks y acuerdos adopta Mindsoft.</p></div>
       </div>
     """},
-    {"id": "rules-placement", "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Dónde Va Cada Regla</span></div>
+    {"id": "rules-placement", "archetype": "table", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Dónde Va Cada Regla</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>Mapa de Reglas, Severidad y Riesgo de Merge</h2>
-      <table>
+      <table class="arch-table">
         <thead><tr><th>Tipo de regla</th><th>Dónde vive</th><th>Por qué</th></tr></thead>
         <tbody>
-          <tr><td><strong>Mecánica</strong> (formato, imports, secretos, <code>.skip</code>)</td><td><code>scripts/gate.mjs</code> / CI / hooks</td><td>Falla el build; no depende de que el modelo la recuerde</td></tr>
-          <tr><td><strong>De rol / flujo</strong> (alcance, modelo, reporte)</td><td>Definición de subagente / skill</td><td>Con <code>disable-model-invocation: true</code> para etapas clave</td></tr>
+          <tr><td><strong>Mecánica</strong> (formato, imports, secretos, <code>.skip</code>)</td><td class="col-accent"><code>scripts/gate.mjs</code> / CI / hooks</td><td>Falla el build; no depende de que el modelo la recuerde</td></tr>
+          <tr><td><strong>De rol / flujo</strong> (alcance, modelo, reporte)</td><td class="col-accent">Definición de subagente / skill</td><td>Con <code>disable-model-invocation: true</code> para etapas clave</td></tr>
           <tr><td><strong>De criterio</strong> (smells, diseño, estilo)</td><td><code>CODING_STANDARDS.md</code></td><td>Solo la lee el <strong>revisor</strong>; protege la Smart Zone al implementar</td></tr>
           <tr><td><strong>Operativa global</strong> (comandos, límites)</td><td><code>AGENTS.md</code> (&lt; 80 líneas)</td><td>Solo lo que no se infiere del repo (guía <em>probabilística</em>)</td></tr>
         </tbody>
       </table>
-      <div class="card card-warn" style="margin-top:12px;">
-        <p style="margin:0;"><strong>⚠️ <code>AGENTS.md</code> no es un límite duro:</strong> bajo contexto saturado o compactación, el agente puede omitir sus reglas. Los límites críticos (comandos destructivos, rutas protegidas, secretos) deben reforzarse con <strong>hooks a nivel de <em>harness</em></strong> (<code>PreToolUse</code> / <code>PostToolUse</code>), CI y sandbox.</p>
+      <div class="callout-bar is-amber">
+        <strong>⚠️ <code>AGENTS.md</code> no es un límite duro:</strong> bajo contexto saturado o compactación, el agente puede omitir sus reglas. Los límites críticos (comandos destructivos, rutas protegidas, secretos) deben reforzarse con <strong>hooks a nivel de <em>harness</em></strong> (<code>PreToolUse</code> / <code>PostToolUse</code>), CI y sandbox.
       </div>
-      <p style="margin-top:10px;"><strong>Umbral de severidad:</strong> <code>P0</code> bloquea merge (seguridad, pérdida de datos, spec rota) · <code>P1</code> exige fix o excepción explícita · <code>P2</code> mejora opcional. En <em>One-Way Doors</em> (auth, pagos, migraciones), firma humana obligatoria.</p>
+      <div class="cite-line"><strong>Umbral de severidad:</strong> <code>P0</code> bloquea merge (seguridad, pérdida de datos, spec rota) · <code>P1</code> exige fix o excepción explícita · <code>P2</code> mejora opcional. En <em>One-Way Doors</em> (auth, pagos, migraciones), firma humana obligatoria.</div>
     """},
-    {"id": "code-review-2axis", "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · /code-review + /pr</span></div>
+    {"id": "code-review-2axis", "archetype": "diagram", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · /code-review + /pr</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>Revisión en Dos Ejes con Contexto Fresco + Evidencia en el Commit</h2>
-      <div class="diagram-box">
-        <svg viewBox="0 0 940 155" xmlns="http://www.w3.org/2000/svg">
-          <rect x="20" y="47" width="185" height="60" rx="10" fill="#1e293b" stroke="#64748b"/>
-          <text x="112" y="74" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">PR + Gate PASS</text>
-          <text x="112" y="95" text-anchor="middle" fill="#7dd3fc" font-size="13">mismo commit SHA</text>
-          <line x1="205" y1="65" x2="290" y2="43" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="205" y1="90" x2="290" y2="112" stroke="#10b981" stroke-width="2"/>
-          <rect x="290" y="12" width="385" height="58" rx="10" fill="#0c4a6e" stroke="#38bdf8"/>
-          <text x="482" y="37" text-anchor="middle" fill="#e0f2fe" font-size="15" font-weight="700">Eje 1 · Spec Compliance (Subagente A)</text>
-          <text x="482" y="57" text-anchor="middle" fill="#cbd5e1" font-size="13">Fidelidad a spec.md · Casos borde · Sin scope creep</text>
-          <rect x="290" y="84" width="385" height="58" rx="10" fill="#064e3b" stroke="#10b981"/>
-          <text x="482" y="109" text-anchor="middle" fill="#d1fae5" font-size="15" font-weight="700">Eje 2 · Standards &amp; Security (Subagente B)</text>
-          <text x="482" y="129" text-anchor="middle" fill="#cbd5e1" font-size="13">CODING_STANDARDS.md · Smells · Validación / secretos</text>
-          <line x1="675" y1="41" x2="740" y2="68" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="675" y1="113" x2="740" y2="87" stroke="#10b981" stroke-width="2"/>
-          <rect x="740" y="45" width="180" height="64" rx="10" fill="#0f172a" stroke="#f59e0b"/>
-          <text x="830" y="72" text-anchor="middle" fill="#fcd34d" font-size="14" font-weight="700">Veredicto + P0–P2</text>
-          <text x="830" y="94" text-anchor="middle" fill="#cbd5e1" font-size="12">¿Ejecutado o leído?</text>
+      <div class="diagram-stage">
+        <svg viewBox="0 0 960 190" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="crB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1543A8"/></marker>
+            <marker id="crG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#065F46"/></marker>
+          </defs>
+          <rect x="20" y="60" width="188" height="70" rx="10" fill="#141A23"/>
+          <text x="114" y="90" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">PR + Gate PASS</text>
+          <text x="114" y="113" text-anchor="middle" fill="#8AB4FF" font-family="JetBrains Mono, monospace" font-size="12">mismo commit SHA</text>
+
+          <line class="svg-draw" pathLength="100" x1="208" y1="80" x2="294" y2="50" stroke="#1543A8" stroke-width="2.4" marker-end="url(#crB)"/>
+          <line class="svg-draw" pathLength="100" x1="208" y1="110" x2="294" y2="140" stroke="#065F46" stroke-width="2.4" marker-end="url(#crG)"/>
+
+          <rect x="298" y="16" width="380" height="68" rx="10" fill="#E8EEF9" stroke="#1543A8" stroke-width="2"/>
+          <text x="488" y="45" text-anchor="middle" fill="#1543A8" font-size="16" font-weight="700">Eje 1 · Spec Compliance (Subagente A)</text>
+          <text x="488" y="68" text-anchor="middle" fill="#3E4756" font-size="13">Fidelidad a spec.md · Casos borde · Sin scope creep</text>
+
+          <rect x="298" y="106" width="380" height="68" rx="10" fill="#E6F4EF" stroke="#065F46" stroke-width="2"/>
+          <text x="488" y="135" text-anchor="middle" fill="#065F46" font-size="16" font-weight="700">Eje 2 · Standards &amp; Security (Subagente B)</text>
+          <text x="488" y="158" text-anchor="middle" fill="#3E4756" font-size="13">CODING_STANDARDS.md · Smells · Validación / secretos</text>
+
+          <line class="svg-draw" pathLength="100" x1="678" y1="50" x2="742" y2="82" stroke="#1543A8" stroke-width="2.4" marker-end="url(#crB)"/>
+          <line class="svg-draw" pathLength="100" x1="678" y1="140" x2="742" y2="108" stroke="#065F46" stroke-width="2.4" marker-end="url(#crG)"/>
+
+          <rect x="746" y="58" width="194" height="74" rx="10" fill="#FEF3DC" stroke="#B45309" stroke-width="2"/>
+          <text x="843" y="90" text-anchor="middle" fill="#78350F" font-size="15" font-weight="700">Veredicto + P0–P2</text>
+          <text x="843" y="114" text-anchor="middle" fill="#3E4756" font-size="12.5">¿Ejecutado o leído?</text>
         </svg>
       </div>
-      <p><strong>Formato <code>/pr</code> (leer de abajo hacia arriba):</strong> <em>Merge Danger</em> (Two-Way vs. One-Way Door + Blast Radius) → <em>Evidence</em> (salida real sobre ese commit) → <em>Summary</em> visual.</p>
+      <div class="callout-bar">
+        <strong>Formato <code>/pr</code> (leer de abajo hacia arriba):</strong> <em>Merge Danger</em> (Two-Way vs. One-Way Door + Blast Radius) → <em>Evidence</em> (salida real sobre ese commit) → <em>Summary</em> visual.
+      </div>
     """},
-    {"id": "hooks-and-limits", "rot": 6, "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Seguridad Práctica</span></div>
-      <h2>Hooks Deterministas, sus Límites Reales y <em>Prompt Injection</em></h2>
-      <div class="grid-2">
-        <div class="card card-danger">
-          <h3>Qué NO detiene un hook local</h3>
+    {"id": "hooks-and-limits", "archetype": "split", "html": """
+      <div class="split-grid">
+        <div class="split-light">
+          <div class="eyebrow-row">
+            <span class="eyebrow eyebrow-risk">Teoría · Seguridad Práctica</span>
+            <span class="step-index">__IDX__</span>
+          </div>
+          <h2>Hooks Deterministas, Límites Reales y <em>Prompt Injection</em></h2>
+          <div class="diagram-stage" style="padding:10px 12px; margin:8px 0 10px 0;">
+            <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg">
+              <!-- Outer to inner defense in depth -->
+              <rect x="10" y="10" width="620" height="190" rx="12" fill="#ECE8DF" stroke="#92400E" stroke-width="2"/>
+              <text x="28" y="34" fill="#78350F" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">CAPA 1 · HOOK LOCAL (pre-commit-guard.sh) — frenos rápidos</text>
+              <rect x="34" y="48" width="572" height="136" rx="10" fill="#E8EEF9" stroke="#1543A8" stroke-width="2"/>
+              <text x="52" y="72" fill="#1543A8" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">CAPA 2 · BRANCH PROTECTION + CI GATE (inmune a --no-verify)</text>
+              <rect x="58" y="88" width="524" height="80" rx="8" fill="#141A23"/>
+              <text x="320" y="122" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">CAPA 3 · SANDBOX AISLADO (Límite Real)</text>
+              <text x="320" y="146" text-anchor="middle" fill="#CBD5E1" font-size="12.5">Sin credenciales de prod · Sin red interna · Permisos mínimos</text>
+            </svg>
+          </div>
+          <div class="cite-line" style="border-top:none; padding-top:4px;">OWASP LLM Top 10 (2025) completo en <code>recursos/lectura-previa-clases-3-4.md</code>.</div>
+        </div>
+        <div class="split-dark is-risk">
+          <span class="eyebrow">Qué NO detiene un hook local</span>
+          <h3>Vectores de bypass reales</h3>
           <ul>
             <li><code>git commit --no-verify</code> o desactivar <code>core.hooksPath</code>.</li>
             <li>Scripts indirectos, subprocesos o llamadas directas a API/MCP.</li>
             <li><strong>Indirect Prompt Injection:</strong> texto oculto en issues/HTML puede usar al agente como <em>confused deputy</em>.</li>
           </ul>
         </div>
-        <div class="card card-ok">
-          <h3>Defensa real por capas</h3>
-          <ul>
-            <li><strong>Hook local:</strong> evita errores accidentales rápido (<code>pre-commit-guard.sh</code>).</li>
-            <li><strong>Branch protection + CI gate:</strong> no se salta con <code>--no-verify</code>.</li>
-            <li><strong>Sandbox aislado:</strong> contenedor/VM sin credenciales de prod ni acceso a red interna (el límite real).</li>
-          </ul>
-        </div>
       </div>
-      <p style="font-size:0.88em; color:#94a3b8;">OWASP LLM Top 10 (2025) completo disponible en <code>recursos/lectura-previa-clases-3-4.md</code>.</p>
     """},
-    {"id": "e2e-ui-retro", "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Pruebas UI + Retro con Datos</span></div>
+    {"id": "e2e-ui-retro", "archetype": "bridge", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Pruebas UI + Retro con Datos</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>UI Repetible (<code>e2e</code>) y Retrospectivas que Terminan en Checks</h2>
-      <div class="grid-2">
-        <div class="card card-accent">
-          <h3><a href="https://github.com/e2e-inc/e2e" style="color:#7dd3fc;"><code>e2e</code></a> — Pruebas de interfaz repetibles</h3>
+      <div class="bridge-grid">
+        <div class="bridge-col bridge-after" style="border-left-color: var(--accent-blueprint);">
+          <h3 style="color: var(--accent-blueprint);"><a href="https://github.com/e2e-inc/e2e"><code>e2e</code></a> — Pruebas de interfaz repetibles</h3>
           <ul>
             <li>Recorrido agéntico + <strong>aserciones exactas</strong> + diff visual.</li>
             <li><strong>Caché/repetición:</strong> graba pasos verificados y los repite en CI sin llamar al LLM.</li>
             <li><strong>Límites:</strong> aún es <em>pre-1.0</em> (fijar versión exacta) y tiene telemetría anónima (desactivable).</li>
           </ul>
         </div>
-        <div class="card card-ok">
+        <div class="bridge-mid">⇄</div>
+        <div class="bridge-col bridge-after">
           <h3>Retro basada en datos (no en sensaciones)</h3>
           <ul>
             <li>Audita logs reales, retrabajo y qué capa atrapó cada defecto (<code>experimento A/B</code>).</li>
@@ -1243,47 +2492,46 @@ clase4_slides = [
         </div>
       </div>
     """},
-    {"id": "e2e-deterministic-recorders", "html": """
-      <div class="badge-row"><span class="badge badge-theory">Teoría · E2E Determinista (Sin LLM)</span></div>
-      <h2>Testing E2E Determinista Guiado por el Usuario</h2>
-      <div class="grid-2">
-        <div class="card card-accent">
-          <h3>Playwright Codegen</h3>
-          <p><code>npx playwright codegen &lt;url&gt;</code></p>
-          <p>Graba clics/inputs y genera tests con locators semánticos (<code>getByRole</code>, <code>getByLabel</code>) listos para CI.</p>
-        </div>
-        <div class="card card-accent">
-          <h3>Chrome DevTools Recorder</h3>
-          <p>Nativo en DevTools (cero instalación). Exporta flujos a JSON, Puppeteer, <code>@puppeteer/replay</code> o Playwright.</p>
-        </div>
-        <div class="card">
-          <h3>Cypress Studio</h3>
-          <p>Integrado en el runner de Cypress: permite extender un spec existente grabando pasos directo en la app.</p>
-        </div>
-        <div class="card">
-          <h3>Selenium IDE</h3>
-          <p>Extensión clásica multi-navegador con exportación a WebDriver (JS, Python, Java, C#) para stacks legacy.</p>
-        </div>
+    {"id": "e2e-deterministic-recorders", "archetype": "table", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · E2E Determinista (Sin LLM)</span>
+        <span class="step-index">__IDX__</span>
       </div>
-      <div class="card card-ok" style="margin-top:12px;">
-        <p style="margin:0;"><strong>Flujo híbrido recomendado:</strong> el <strong>humano graba</strong> el recorrido crítico (<em>login</em>, pagos, <em>checkout</em>) → el <strong>agente limpia locators</strong> y agrega aserciones explícitas y casos negativos → <strong>CI corre determinista</strong> sin LLM ni tokens.</p>
+      <h2>Testing E2E Determinista Guiado por el Usuario</h2>
+      <table class="arch-table">
+        <thead><tr><th>Herramienta</th><th>Cómo funciona</th><th>Fortaleza principal</th></tr></thead>
+        <tbody>
+          <tr><td class="col-accent"><strong>Playwright Codegen</strong></td><td><code>npx playwright codegen &lt;url&gt;</code></td><td>Locators semánticos (<code>getByRole</code>, <code>getByLabel</code>) listos para CI</td></tr>
+          <tr><td class="col-accent"><strong>Chrome DevTools Recorder</strong></td><td>Nativo en DevTools (cero instalación)</td><td>Exporta a JSON, Puppeteer, <code>@puppeteer/replay</code> o Playwright</td></tr>
+          <tr><td><strong>Cypress Studio</strong></td><td>Integrado en el runner de Cypress</td><td>Extiende specs existentes grabando pasos directo en la app</td></tr>
+          <tr><td><strong>Selenium IDE</strong></td><td>Extensión clásica multi-navegador</td><td>Exporta a WebDriver (JS, Python, Java, C#) para stacks legacy</td></tr>
+        </tbody>
+      </table>
+      <div class="callout-bar is-green" style="margin-top:20px;">
+        <strong>Flujo híbrido recomendado:</strong> el <strong>humano graba</strong> el recorrido crítico (<em>login</em>, pagos, <em>checkout</em>) → el <strong>agente limpia locators</strong> y agrega aserciones explícitas y casos negativos → <strong>CI corre determinista</strong> sin LLM ni tokens.
       </div>
     """},
-    {"id": "lab-4", "html": """
-      <div class="badge-row"><span class="badge badge-lab">Práctica Hands-on</span></div>
+    {"id": "lab-4", "archetype": "lab", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-lab">Práctica Hands-on</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>Laboratorio 4: Gate + UI + Hook/Bypass + Retro con Datos</h2>
       <p><strong>Lab único:</strong> <code>~/mindsoft-taskboard-lab</code> (correr <code>seed-clase4-pr.sh</code> para crear <code>review/seeded-defects</code>).</p>
-      <ol>
-        <li><strong>Gate + Review 2 ejes:</strong> corre <code>npm run gate</code> en <code>review/seeded-defects</code> + review fresco; cuenta <strong>qué capa atrapó cada defecto</strong> (ejecutado vs. leído).</li>
-        <li><strong>UI repetible:</strong> levanta <code>npm start</code> (puerto <code>4173</code>) y verifica un recorrido real con aserciones exactas (con <code>e2e</code> fijado o test HTTP/Playwright).</li>
-        <li><strong>Hook + bypass + injection:</strong> activa <code>pre-commit-guard.sh</code>, intenta saltarlo (documenta qué NO detiene) y lee <code>pi-issue.md</code>.</li>
-        <li><strong>Retro con datos:</strong> usa tus números de Clase 3→4 y convierte <strong>1 regla en prosa</strong> en un check real dentro de <code>scripts/gate.mjs</code>.</li>
+      <ol class="lab-steps">
+        <li><div><strong>Gate + Review 2 ejes:</strong> corre <code>npm run gate</code> en <code>review/seeded-defects</code> + review fresco; cuenta <strong>qué capa atrapó cada defecto</strong> (ejecutado vs. leído).</div></li>
+        <li><div><strong>UI repetible:</strong> levanta <code>npm start</code> (puerto <code>4173</code>) y verifica un recorrido real con aserciones exactas (con <code>e2e</code> fijado o test HTTP/Playwright).</div></li>
+        <li><div><strong>Hook + bypass + injection:</strong> activa <code>pre-commit-guard.sh</code>, intenta saltarlo (documenta qué NO detiene) y lee <code>pi-issue.md</code>.</div></li>
+        <li><div><strong>Retro con datos:</strong> usa tus números de Clase 3→4 y convierte <strong>1 regla en prosa</strong> en un check real dentro de <code>scripts/gate.mjs</code>.</div></li>
       </ol>
     """},
-    {"id": "qa-4", "html": """
-      <div class="badge-row"><span class="badge badge-qa">Cierre del Curso</span></div>
+    {"id": "qa-4", "archetype": "quiet", "html": """
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-qa">Cierre del Curso</span>
+        <span class="step-index">__IDX__</span>
+      </div>
       <h2>Reflexión final para el equipo</h2>
-      <ol>
+      <ol class="quiet-list">
         <li><strong>Rigor proporcional al riesgo:</strong> ¿en qué cambios de Mindsoft vale la pena usar spec, tickets y worktrees — y dónde conviene un flujo ligero o sin agente?</li>
         <li><strong>Evidencia antes que autoridad:</strong> ¿qué cambios pasarían hoy sin comprobar ejecutando lo que afirmó el agente (o quien revisó)?</li>
         <li><strong>Checks deterministas:</strong> ¿cuáles de sus reglas actuales en prosa podrían convertirse en un check automático?</li>
@@ -1297,6 +2545,18 @@ clase4_slides = [
 (P / "clase-2/index.html").write_text(render_deck(2, "Especificación, Grilling y Descomposición en Tasks", clase2_slides), encoding="utf-8")
 (P / "clase-3/index.html").write_text(render_deck(3, "Delegar, Verificar e Integrar", clase3_slides), encoding="utf-8")
 (P / "clase-4/index.html").write_text(render_deck(4, "Revisar, Proteger y Mejorar", clase4_slides), encoding="utf-8")
+
+# Automated build-time checks: zero time labels + all referenced images exist
+import re as _re
+for _html_file in sorted(P.glob("**/index.html")):
+    _txt = _html_file.read_text(encoding="utf-8")
+    _m = _re.search(r"\b(\d+\s*min|minutos?)\b", _txt, _re.IGNORECASE)
+    if _m:
+        raise AssertionError(f"Time label found in {_html_file}: {_m.group(0)}")
+    for _img in _re.findall(r'src="(/shared/img/[^"]+)"', _txt):
+        _img_path = P / _img.lstrip("/")
+        if not _img_path.exists():
+            print(f"WARNING: Missing image {_img_path} referenced by {_html_file}")
 
 write("scripts/bootstrap-lab.sh", r"""
 #!/usr/bin/env bash

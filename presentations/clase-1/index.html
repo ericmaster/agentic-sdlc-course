@@ -4,292 +4,398 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clase 1: SDLC Antes vs. Ahora, Context Engineering y Skills</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231543A8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='700' font-size='15' fill='%23fff'%3EC1%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/shared/curso.css">
 </head>
 <body class="impress-not-supported">
   <div class="fallback-message">Tu navegador no soporta las transformaciones 3D requeridas por impress.js.</div>
-  <div id="impress" data-transition-duration="650">
-    <div id="portada" class="step" data-x="0" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+  <div id="hud-live" class="sr-only" aria-live="polite"></div>
+  <div id="impress" data-transition-duration="750" data-perspective="1100">
+    <svg id="world-canvas" class="world-canvas" style="left:-960px; top:-620px; width:6960px; height:3320px;" viewBox="-960 -620 6960 3320" xmlns="http://www.w3.org/2000/svg"><path class="world-edge-base" d="M 0 0 C 588 -440, 1092 -440, 1680 0"/><path class="world-edge-live" data-from="0" data-to="1" pathLength="100" d="M 0 0 C 588 -440, 1092 -440, 1680 0"/><path class="world-edge-base" d="M 1680 0 C 2268 440, 2772 440, 3360 0"/><path class="world-edge-live" data-from="1" data-to="2" pathLength="100" d="M 1680 0 C 2268 440, 2772 440, 3360 0"/><path class="world-edge-base" d="M 3360 0 C 3948 -440, 4452 -440, 5040 0"/><path class="world-edge-live" data-from="2" data-to="3" pathLength="100" d="M 3360 0 C 3948 -440, 4452 -440, 5040 0"/><path class="world-edge-base" d="M 5040 0 C 5820 220, 5820 820, 5040 1040"/><path class="world-edge-live" data-from="3" data-to="4" pathLength="100" d="M 5040 0 C 5820 220, 5820 820, 5040 1040"/><path class="world-edge-base" d="M 5040 1040 C 4452 600, 3948 600, 3360 1040"/><path class="world-edge-live" data-from="4" data-to="5" pathLength="100" d="M 5040 1040 C 4452 600, 3948 600, 3360 1040"/><path class="world-edge-base" d="M 3360 1040 C 2772 1480, 2268 1480, 1680 1040"/><path class="world-edge-live" data-from="5" data-to="6" pathLength="100" d="M 3360 1040 C 2772 1480, 2268 1480, 1680 1040"/><path class="world-edge-base" d="M 1680 1040 C 1092 600, 588 600, 0 1040"/><path class="world-edge-live" data-from="6" data-to="7" pathLength="100" d="M 1680 1040 C 1092 600, 588 600, 0 1040"/><path class="world-edge-base" d="M 0 1040 C -780 1260, -780 1860, 0 2080"/><path class="world-edge-live" data-from="7" data-to="8" pathLength="100" d="M 0 1040 C -780 1260, -780 1860, 0 2080"/><path class="world-edge-base" d="M 0 2080 C 588 1640, 1092 1640, 1680 2080"/><path class="world-edge-live" data-from="8" data-to="9" pathLength="100" d="M 0 2080 C 588 1640, 1092 1640, 1680 2080"/><path class="world-edge-base" d="M 1680 2080 C 2268 2520, 2772 2520, 3360 2080"/><path class="world-edge-live" data-from="9" data-to="10" pathLength="100" d="M 1680 2080 C 2268 2520, 2772 2520, 3360 2080"/></svg>
+<div id="portada" class="step is-hero-surface" data-x="0" data-y="0" data-z="0" data-scale="1.0">
+<span class="step-pin" aria-hidden="true">01</span>
 
-      <div class="badge-row"><span class="badge badge-meta">Clase 1 de 4</span><span class="badge badge-theory">Teoría</span><span class="badge badge-lab">Práctica</span><span class="badge badge-qa">Dudas</span></div>
-      <h1>Del SDLC Tradicional al SDLC Agéntico, Context Engineering y <em>Skills</em></h1>
-      <p>Cómo cambió la ingeniería de software con agentes autónomos y cómo potenciar <strong>SDD / <code>spec-kitty</code></strong> con <strong>skills modulares estilo Matt Pocock</strong>.</p>
-      <div class="grid-3">
-        <div class="card card-accent"><h3>Diagnóstico + Teoría</h3><p>SDLC antes vs. ahora, 3 niveles de SDD, Smart Zone y anatomía de skills.</p></div>
-        <div class="card card-ok"><h3>Práctica Hands-on</h3><p><code>AGENTS.md</code>, <code>GLOSSARY.md</code> y primera skill sobre <code>mindsoft-taskboard</code>.</p></div>
-        <div class="card card-warn"><h3>Dudas y Preguntas</h3><p>Fricciones reales del equipo de Mindsoft en sus repositorios.</p></div>
+      <div class="eyebrow-row">
+        <div class="eyebrow-group"><span class="eyebrow eyebrow-meta">Clase 1 de 4</span><span class="eyebrow eyebrow-theory">Teoría</span><span class="eyebrow eyebrow-lab">Práctica</span><span class="eyebrow eyebrow-qa">Dudas</span></div>
+        <span class="step-index">01 / 11</span>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Del SDLC Tradicional al SDLC Agéntico, Context Engineering y <em>Skills</em></h1>
+          <p class="lead">Cómo cambió la ingeniería de software con agentes autónomos y cómo potenciar <strong>SDD / <code>spec-kitty</code></strong> con <strong>skills modulares estilo Matt Pocock</strong>.</p>
+        </div>
+        <div class="hero-visual">
+          <img class="editorial-img" src="/shared/img/clase1-sdlc.png" alt="Ilustración conceptual del paso de línea manual a flujo modular en paralelo">
+          <span class="img-caption">Ilustración conceptual · Evolución SDLC</span>
+        </div>
+      </div>
+      <div class="roadmap-strip">
+        <div class="roadmap-item"><div class="k">Diagnóstico + Teoría</div><p>SDLC antes vs. ahora, 3 niveles de SDD, Smart Zone y anatomía de skills.</p></div>
+        <div class="roadmap-item is-lab"><div class="k">Práctica Hands-on</div><p><code>AGENTS.md</code>, <code>GLOSSARY.md</code> y primera skill sobre <code>mindsoft-taskboard</code>.</p></div>
+        <div class="roadmap-item is-qa"><div class="k">Dudas y Preguntas</div><p>Fricciones reales del equipo de Mindsoft en sus repositorios.</p></div>
       </div>
     
 </div>
-<div id="diagnostico-inicial" class="step" data-x="1460" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="diagnostico-inicial" class="step is-split-surface" data-x="1680" data-y="0" data-z="-120" data-scale="0.94">
+<span class="step-pin" aria-hidden="true">02</span>
 
-      <div class="badge-row"><span class="badge badge-meta">Diagnóstico Inicial</span></div>
-      <h2>Punto de partida del equipo</h2>
-      <p>Antes de entrar en teoría, alineemos cómo trabaja hoy el equipo de Mindsoft:</p>
-      <div class="grid-2">
-        <div class="card card-accent">
-          <h3>Uso actual de Agentes y SDD</h3>
-          <ul>
-            <li>¿Qué herramientas usan más (Claude Code, Codex, Cursor, Copilot, Gemini CLI)?</li>
-            <li>¿En qué nivel sienten que están usando <code>spec-kitty</code>: <em>Spec-first</em> o <em>Spec-anchored</em>?</li>
-          </ul>
+      <div class="split-grid">
+        <div class="split-light">
+          <div class="eyebrow-row">
+            <span class="eyebrow eyebrow-meta">Diagnóstico Inicial</span>
+            <span class="step-index">02 / 11</span>
+          </div>
+          <h2>Punto de partida del equipo</h2>
+          <p style="margin-bottom:14px;">Antes de entrar en teoría, alineemos cómo trabaja hoy el equipo de Mindsoft:</p>
+          <div class="matrix-item is-blue" style="margin-top:8px;">
+            <h3>Uso actual de Agentes y SDD</h3>
+            <ul>
+              <li>¿Qué herramientas usan más (<code>agy</code>, Claude Code, Codex, Cursor, Copilot)?</li>
+              <li>¿En qué nivel sienten que están usando <code>spec-kitty</code>: <em>Spec-first</em> o <em>Spec-anchored</em>?</li>
+            </ul>
+          </div>
         </div>
-        <div class="card card-warn">
-          <h3>Fricciones reales</h3>
+        <div class="split-dark is-risk">
+          <span class="eyebrow">Fricciones reales</span>
+          <h3>Dónde duele hoy</h3>
           <ul>
-            <li>¿Dónde pierden más tiempo hoy: al escribir specs, al corregir código generado o en <em>Code Review</em>?</li>
+            <li>¿Dónde pierden más tiempo: al escribir specs, al corregir código generado o en <em>Code Review</em>?</li>
             <li>¿Qué errores repite su agente aunque ya se los hayan explicado antes?</li>
           </ul>
+          <div style="margin-top:auto; padding-top:16px; border-top:1px solid rgba(255,255,255,0.14);">
+            <p style="font-size:15px;">Anotemos los 2 bloqueos principales para contrastarlos en el laboratorio de hoy.</p>
+          </div>
         </div>
       </div>
     
 </div>
-<div id="sdlc-antes-ahora" class="step" data-x="2920" data-y="0" data-z="0" data-rotate-y="6" data-scale="1">
+<div id="sdlc-antes-ahora" class="step" data-x="3360" data-y="0" data-z="-220" data-scale="0.88">
+<span class="step-pin" aria-hidden="true">03</span>
 
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Evolución del SDLC</span></div>
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Evolución del SDLC</span>
+        <span class="step-index">03 / 11</span>
+      </div>
       <h2>SDLC Antes de los Agentes vs. SDLC Agéntico</h2>
-      <div class="diagram-box">
-        <svg viewBox="0 0 980 230" xmlns="http://www.w3.org/2000/svg">
-          <rect x="10" y="15" width="960" height="82" rx="12" fill="#1e293b" stroke="#475569"/>
-          <text x="28" y="42" fill="#94a3b8" font-size="14" font-weight="700">ANTES (SDLC TRADICIONAL — CUELLO DE BOTELLA: ESCRIBIR CÓDIGO)</text>
-          <rect x="28" y="54" width="150" height="30" rx="6" fill="#334155"/><text x="103" y="74" text-anchor="middle" fill="#e2e8f0" font-size="14">Ticket / PM</text>
-          <text x="192" y="74" fill="#64748b" font-size="18">→</text>
-          <rect x="210" y="54" width="180" height="30" rx="6" fill="#334155"/><text x="300" y="74" text-anchor="middle" fill="#e2e8f0" font-size="14">Diseño humano</text>
-          <text x="404" y="74" fill="#64748b" font-size="18">→</text>
-          <rect x="422" y="54" width="220" height="30" rx="6" fill="#7c2d12" stroke="#f97316"/><text x="532" y="74" text-anchor="middle" fill="#fed7aa" font-size="14" font-weight="700">Codear línea a línea (Lento)</text>
-          <text x="656" y="74" fill="#64748b" font-size="18">→</text>
-          <rect x="674" y="54" width="130" height="30" rx="6" fill="#334155"/><text x="739" y="74" text-anchor="middle" fill="#e2e8f0" font-size="14">PR pequeño</text>
-          <text x="818" y="74" fill="#64748b" font-size="18">→</text>
-          <rect x="836" y="54" width="115" height="30" rx="6" fill="#334155"/><text x="893" y="74" text-anchor="middle" fill="#e2e8f0" font-size="14">QA / Ops</text>
-
-          <rect x="10" y="122" width="960" height="92" rx="12" fill="#0f172a" stroke="#38bdf8"/>
-          <text x="28" y="148" fill="#7dd3fc" font-size="14" font-weight="700">AHORA (SDLC AGÉNTICO — CUELLO DE BOTELLA: SPEC, VERIFICACIÓN Y REVIEW)</text>
-          <rect x="28" y="162" width="215" height="36" rx="6" fill="#0c4a6e" stroke="#38bdf8"/><text x="135" y="185" text-anchor="middle" fill="#e0f2fe" font-size="14" font-weight="700">Spec + Contexto (Humano)</text>
-          <text x="255" y="185" fill="#38bdf8" font-size="18">→</text>
-          <rect x="272" y="162" width="245" height="36" rx="6" fill="#1e293b" stroke="#64748b"/><text x="394" y="185" text-anchor="middle" fill="#cbd5e1" font-size="14">Agente en Worktree + TDD</text>
-          <text x="529" y="185" fill="#38bdf8" font-size="18">→</text>
-          <rect x="546" y="162" width="215" height="36" rx="6" fill="#78350f" stroke="#f59e0b"/><text x="653" y="185" text-anchor="middle" fill="#fef3c7" font-size="14" font-weight="700">Review 2 Ejes + Gates</text>
-          <text x="773" y="185" fill="#38bdf8" font-size="18">→</text>
-          <rect x="790" y="162" width="160" height="36" rx="6" fill="#064e3b" stroke="#10b981"/><text x="870" y="185" text-anchor="middle" fill="#d1fae5" font-size="14" font-weight="700">Merge + Retro</text>
-        </svg>
-      </div>
-      <ul>
-        <li><strong>Inversión estructural:</strong> generar código pasó a ser rápido y barato; el valor humano se mueve a <strong>especificar intención</strong>, diseñar fronteras y gobernar el bucle.</li>
-        <li><strong>Riesgo real:</strong> PRs gigantes de miles de líneas que saturan la revisión humana y multiplican deuda técnica si no hay tests deterministas.</li>
-      </ul>
-    
-</div>
-<div id="sdd-niveles" class="step" data-x="4380" data-y="0" data-z="0" data-rotate-y="0" data-scale="1">
-
-      <div class="badge-row"><span class="badge badge-theory">Teoría · SDD (Martin Fowler / Böckeler)</span></div>
-      <h2>Los 3 Niveles de Spec-Driven Development y <code>spec-kitty</code></h2>
-      <div class="grid-3">
-        <div class="card"><h3>1. Spec-first</h3><p>Spec escrita antes de codear para una tarea puntual, pero luego se archiva o queda desactualizada.</p></div>
-        <div class="card card-accent"><h3>2. Spec-anchored</h3><p>La spec vive en Git (<code>specs/</code>; o <code>kitty-specs/</code> si usas <code>spec-kitty</code> CLI) y se actualiza en cada cambio posterior.</p></div>
-        <div class="card"><h3>3. Spec-as-source</h3><p>Solo se edita la spec; el código se regenera por completo como artefacto derivado (aún experimental).</p></div>
-      </div>
-      <div class="card card-ok" style="margin-top:14px;">
-        <h3><code>spec-kitty</code>: "Bright Software Factory, Not a Black Box"</h3>
-        <p>Flujo en repositorio: <code>charter → specify → clarify → plan → tasks → next → review → accept → merge</code> + retrospectiva automática. <em>Specs dicen qué construir; Charter gobierna cómo construirlo.</em></p>
-      </div>
-    
-</div>
-<div id="dag-paralelizacion" class="step" data-x="0" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
-
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Flujo y Paralelización (DAG / ADG)</span></div>
-      <h2>Grafo Acíclico Dirigido (DAG / ADG): Dependencias y Paralelización</h2>
-      <div class="diagram-box">
-        <svg viewBox="0 0 960 225" xmlns="http://www.w3.org/2000/svg">
+      <div class="diagram-stage">
+        <svg viewBox="0 0 1020 250" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            <marker id="c1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+            </marker>
+            <marker id="c1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1543A8"/>
             </marker>
           </defs>
-          <text x="20" y="22" fill="#94a3b8" font-size="13" font-weight="700">FASE 1 · RAÍZ (BLOQUEANTE)</text>
-          <text x="315" y="22" fill="#6ee7b7" font-size="13" font-weight="700">FASE 2 · READY FRONTIER (EN PARALELO · .worktrees/)</text>
-          <text x="745" y="22" fill="#fcd34d" font-size="13" font-weight="700">FASE 3 · CONVERGENCIA</text>
+          <!-- BEFORE -->
+          <rect x="14" y="16" width="992" height="92" rx="10" fill="#ECE8DF" stroke="#CFC8BA" stroke-width="1.5"/>
+          <text x="34" y="42" fill="#3E4756" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">ANTES · CUELLO DE BOTELLA: ESCRIBIR CÓDIGO</text>
+          <rect x="34" y="54" width="146" height="38" rx="6" fill="#FFFFFF" stroke="#94A3B8"/><text x="107" y="78" text-anchor="middle" fill="#11161D" font-size="14" font-weight="600">Ticket / PM</text>
+          <line class="svg-draw" pathLength="100" x1="180" y1="73" x2="206" y2="73" stroke="#64748B" stroke-width="2" marker-end="url(#c1a)"/>
+          <rect x="210" y="54" width="174" height="38" rx="6" fill="#FFFFFF" stroke="#94A3B8"/><text x="297" y="78" text-anchor="middle" fill="#11161D" font-size="14" font-weight="600">Diseño humano</text>
+          <line class="svg-draw" pathLength="100" x1="384" y1="73" x2="410" y2="73" stroke="#64748B" stroke-width="2" marker-end="url(#c1a)"/>
+          <rect x="414" y="54" width="246" height="38" rx="6" fill="#FBECE9" stroke="#9E2A1C" stroke-width="2"/><text x="537" y="78" text-anchor="middle" fill="#9E2A1C" font-size="14" font-weight="700">Codear línea a línea (Lento)</text>
+          <line class="svg-draw" pathLength="100" x1="660" y1="73" x2="686" y2="73" stroke="#64748B" stroke-width="2" marker-end="url(#c1a)"/>
+          <rect x="690" y="54" width="136" height="38" rx="6" fill="#FFFFFF" stroke="#94A3B8"/><text x="758" y="78" text-anchor="middle" fill="#11161D" font-size="14" font-weight="600">PR pequeño</text>
+          <line class="svg-draw" pathLength="100" x1="826" y1="73" x2="852" y2="73" stroke="#64748B" stroke-width="2" marker-end="url(#c1a)"/>
+          <rect x="856" y="54" width="128" height="38" rx="6" fill="#FFFFFF" stroke="#94A3B8"/><text x="920" y="78" text-anchor="middle" fill="#11161D" font-size="14" font-weight="600">QA / Ops</text>
 
-          <rect x="20" y="82" width="210" height="72" rx="10" fill="#0c4a6e" stroke="#38bdf8"/>
-          <text x="125" y="109" text-anchor="middle" fill="#e0f2fe" font-size="15" font-weight="700">WP01 · Contrato / DB</text>
-          <text x="125" y="132" text-anchor="middle" fill="#bae6fd" font-size="13">Schema + API + Tipos</text>
-
-          <line x1="230" y1="104" x2="310" y2="62" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
-          <line x1="230" y1="118" x2="310" y2="118" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
-          <line x1="230" y1="132" x2="310" y2="174" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
-
-          <rect x="315" y="38" width="275" height="48" rx="8" fill="#064e3b" stroke="#10b981"/>
-          <text x="452" y="60" text-anchor="middle" fill="#d1fae5" font-size="14" font-weight="700">WP02 · Lógica de Dominio</text>
-          <text x="452" y="77" text-anchor="middle" fill="#a7f3d0" font-size="12">Agente A · Blocked by: WP01</text>
-
-          <rect x="315" y="94" width="275" height="48" rx="8" fill="#064e3b" stroke="#10b981"/>
-          <text x="452" y="116" text-anchor="middle" fill="#d1fae5" font-size="14" font-weight="700">WP03 · UI / Adaptador</text>
-          <text x="452" y="133" text-anchor="middle" fill="#a7f3d0" font-size="12">Agente B · Blocked by: WP01</text>
-
-          <rect x="315" y="150" width="275" height="48" rx="8" fill="#064e3b" stroke="#10b981"/>
-          <text x="452" y="172" text-anchor="middle" fill="#d1fae5" font-size="14" font-weight="700">WP04 · Suite E2E / Fixtures</text>
-          <text x="452" y="189" text-anchor="middle" fill="#a7f3d0" font-size="12">Agente C · Blocked by: WP01</text>
-
-          <line x1="590" y1="62" x2="735" y2="104" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
-          <line x1="590" y1="118" x2="735" y2="118" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
-          <line x1="590" y1="174" x2="735" y2="132" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
-
-          <rect x="740" y="82" width="205" height="72" rx="10" fill="#78350f" stroke="#f59e0b"/>
-          <text x="842" y="109" text-anchor="middle" fill="#fef3c7" font-size="15" font-weight="700">WP05 · Integración</text>
-          <text x="842" y="132" text-anchor="middle" fill="#fde68a" font-size="13">Review 2 Ejes + Merge</text>
+          <!-- AFTER -->
+          <rect x="14" y="130" width="992" height="104" rx="10" fill="#FFFFFF" stroke="#1543A8" stroke-width="2"/>
+          <text x="34" y="158" fill="#1543A8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">AHORA · CUELLO DE BOTELLA: SPEC, VERIFICACIÓN Y REVIEW</text>
+          <rect x="34" y="172" width="224" height="44" rx="6" fill="#E8EEF9" stroke="#1543A8" stroke-width="2"/><text x="146" y="199" text-anchor="middle" fill="#11161D" font-size="14" font-weight="700">Spec + Contexto (Humano)</text>
+          <line class="svg-draw" pathLength="100" x1="258" y1="194" x2="286" y2="194" stroke="#1543A8" stroke-width="2.5" marker-end="url(#c1b)"/>
+          <rect x="290" y="172" width="234" height="44" rx="6" fill="#141A23"/><text x="407" y="199" text-anchor="middle" fill="#F4F1EA" font-size="14" font-weight="600">Agente en Worktree + TDD</text>
+          <line class="svg-draw" pathLength="100" x1="524" y1="194" x2="552" y2="194" stroke="#1543A8" stroke-width="2.5" marker-end="url(#c1b)"/>
+          <rect x="556" y="172" width="224" height="44" rx="6" fill="#FEF3DC" stroke="#92400E" stroke-width="2"/><text x="668" y="199" text-anchor="middle" fill="#78350F" font-size="14" font-weight="700">Review 2 Ejes + Gates</text>
+          <line class="svg-draw" pathLength="100" x1="780" y1="194" x2="808" y2="194" stroke="#1543A8" stroke-width="2.5" marker-end="url(#c1b)"/>
+          <rect x="812" y="172" width="172" height="44" rx="6" fill="#E6F4EF" stroke="#065F46" stroke-width="2"/><text x="898" y="199" text-anchor="middle" fill="#065F46" font-size="14" font-weight="700">Merge + Retro</text>
         </svg>
       </div>
-      <div class="grid-3">
-        <div class="card card-accent"><h3>Aristas <code>Blocked by</code></h3><p>Definen el orden real: qué contrato o migración debe existir antes de liberar dependientes.</p></div>
-        <div class="card card-ok"><h3><em>Ready Frontier</em></h3><p>Todos los nodos sin bloqueadores pendientes pueden ejecutarse en paralelo en <code>.worktrees/</code>.</p></div>
-        <div class="card card-warn"><h3>Acíclico = Sin Deadlocks</h3><p>Si dos tareas se bloquean entre sí, falta extraer un contrato común en un nodo previo.</p></div>
+      <div class="diagram-notes cols-2">
+        <div class="note-col"><h3 class="c-blue">Inversión estructural</h3><p>Generar código pasó a ser rápido y barato; el valor humano se mueve a <strong>especificar intención</strong>, diseñar fronteras y gobernar el bucle.</p></div>
+        <div class="note-col"><h3 class="c-red">Riesgo real</h3><p>PRs gigantes de miles de líneas saturan la revisión humana y multiplican deuda técnica si faltan tests deterministas.</p></div>
       </div>
     
 </div>
-<div id="smart-zone" class="step" data-x="1460" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="sdd-niveles" class="step" data-x="5040" data-y="0" data-z="0" data-scale="1.0">
+<span class="step-pin" aria-hidden="true">04</span>
 
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Context Engineering</span></div>
-      <h2>La <em>Smart Zone</em> vs. <em>Dumb Zone</em> (Dex Horthy / Matt Pocock)</h2>
-      <div class="diagram-box">
-        <svg viewBox="0 0 940 160" xmlns="http://www.w3.org/2000/svg">
-          <rect x="20" y="25" width="440" height="90" rx="12" fill="#064e3b" stroke="#10b981"/>
-          <text x="240" y="58" text-anchor="middle" fill="#6ee7b7" font-size="18" font-weight="700">SMART ZONE (&lt; ~125k tokens útiles)</text>
-          <text x="240" y="88" text-anchor="middle" fill="#d1fae5" font-size="15">Alta precisión · Obedece reglas · Contexto curado</text>
-          <rect x="480" y="25" width="440" height="90" rx="12" fill="#7f1d1d" stroke="#ef4444"/>
-          <text x="700" y="58" text-anchor="middle" fill="#fca5a5" font-size="18" font-weight="700">DUMB ZONE (Contexto saturado / ruidoso)</text>
-          <text x="700" y="88" text-anchor="middle" fill="#fecaca" font-size="15">Olvida reglas · Alucina APIs · Repite parches rotos</text>
-          <text x="470" y="146" text-anchor="middle" fill="#94a3b8" font-size="15">Un agente sin estado solo conoce lo que está en la conversación actual → usar /clear o /handoff entre tareas.</text>
-        </svg>
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · SDD (Martin Fowler / Böckeler)</span>
+        <span class="step-index">04 / 11</span>
       </div>
-      <p style="font-size:0.88em; color:#94a3b8;"><strong>Fuentes:</strong> Matt Pocock — <em>"Smart zone"</em> (AI Hero, ~125k–150k tokens) · Dex Horthy / HumanLayer (<em>Context-Efficient Backpressure</em>, ~40% / ~75k–100k tokens).</p>
-      <p><strong>Ejemplo típico de caída a Dumb Zone:</strong> pegar 600 líneas de logs + 3 archivos de reglas contradictorias → el agente ignora la regla de usar el logger del proyecto e inventa un <code>console.log</code> o endpoint inexistente.</p>
+      <h2>Los 3 Niveles de Spec-Driven Development y <code>spec-kitty</code></h2>
+      <table class="arch-table">
+        <thead><tr><th>Nivel</th><th>Rol de la Spec</th><th>Ciclo de vida en Git</th><th>Ejemplos</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Spec-first</strong></td><td>Guía una tarea puntual</td><td>Luego se archiva o queda desactualizada</td><td>AWS Kiro, Spec Kit por rama</td></tr>
+          <tr><td class="col-accent"><strong>2. Spec-anchored ⭐</strong></td><td>Fuente de verdad viva</td><td>Vive en Git (<code>specs/</code>; o <code>kitty-specs/</code> con CLI) y se actualiza en cada cambio</td><td><strong><code>spec-kitty</code></strong>, OpenSpec</td></tr>
+          <tr><td><strong>3. Spec-as-source</strong></td><td>Único artefacto editable</td><td>El código se regenera por completo como salida compilada</td><td>Tessl (experimental)</td></tr>
+        </tbody>
+      </table>
+      <div class="callout-bar is-green" style="margin-top:22px;">
+        <strong><code>spec-kitty</code> — "Bright Software Factory, Not a Black Box":</strong><br>
+        <code>charter → specify → clarify → plan → tasks → next → review → accept → merge</code> + retrospectiva. <em>Specs dicen qué construir; Charter gobierna cómo construirlo.</em>
+      </div>
     
 </div>
-<div id="tres-capas-contexto" class="step" data-x="2920" data-y="980" data-z="0" data-rotate-y="-6" data-scale="1">
+<div id="dag-paralelizacion" class="step" data-x="5040" data-y="1040" data-z="-220" data-scale="0.88">
+<span class="step-pin" aria-hidden="true">05</span>
 
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Memoria del Repositorio</span></div>
-      <h2><code>AGENTS.md</code>, <em>Charter</em> y <code>GLOSSARY.md</code></h2>
-      <div class="grid-3">
-        <div class="card card-accent">
-          <h3><code>AGENTS.md</code> (&lt; 80 líneas)</h3>
-          <p>Solo lo que el agente <strong>no puede inferir</strong> del código: comandos exactos (<code>npm test</code>), fronteras de módulos y rutas intocables.</p>
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Flujo y Paralelización (DAG / ADG)</span>
+        <span class="step-index">05 / 11</span>
+      </div>
+      <h2>Grafo Acíclico Dirigido (DAG / ADG): Dependencias y Paralelización</h2>
+      <div class="diagram-stage">
+        <svg viewBox="0 0 1000 236" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="dag-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1543A8"/>
+            </marker>
+          </defs>
+          <text x="20" y="24" fill="#525D6E" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">FASE 1 · RAÍZ (BLOQUEANTE)</text>
+          <text x="328" y="24" fill="#065F46" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">FASE 2 · READY FRONTIER (PARALELO · .worktrees/)</text>
+          <text x="765" y="24" fill="#92400E" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">FASE 3 · CONVERGENCIA</text>
+
+          <rect x="20" y="84" width="220" height="76" rx="10" fill="#E8EEF9" stroke="#1543A8" stroke-width="2"/>
+          <text x="130" y="114" text-anchor="middle" fill="#11161D" font-size="16" font-weight="700">WP01 · Contrato / DB</text>
+          <text x="130" y="138" text-anchor="middle" fill="#3E4756" font-size="13">Schema + API + Tipos</text>
+
+          <path class="svg-draw" pathLength="100" d="M 240 106 L 322 64" stroke="#1543A8" stroke-width="2.2" fill="none" marker-end="url(#dag-arr)"/>
+          <path class="svg-draw" pathLength="100" d="M 240 122 L 322 122" stroke="#1543A8" stroke-width="2.2" fill="none" marker-end="url(#dag-arr)"/>
+          <path class="svg-draw" pathLength="100" d="M 240 138 L 322 180" stroke="#1543A8" stroke-width="2.2" fill="none" marker-end="url(#dag-arr)"/>
+
+          <rect x="328" y="38" width="290" height="50" rx="8" fill="#E6F4EF" stroke="#065F46" stroke-width="2"/>
+          <text x="473" y="61" text-anchor="middle" fill="#065F46" font-size="14" font-weight="700">WP02 · Lógica de Dominio</text>
+          <text x="473" y="79" text-anchor="middle" fill="#3E4756" font-size="12">Agente A · Blocked by: WP01</text>
+
+          <rect x="328" y="97" width="290" height="50" rx="8" fill="#E6F4EF" stroke="#065F46" stroke-width="2"/>
+          <text x="473" y="120" text-anchor="middle" fill="#065F46" font-size="14" font-weight="700">WP03 · UI / Adaptador</text>
+          <text x="473" y="138" text-anchor="middle" fill="#3E4756" font-size="12">Agente B · Blocked by: WP01</text>
+
+          <rect x="328" y="156" width="290" height="50" rx="8" fill="#E6F4EF" stroke="#065F46" stroke-width="2"/>
+          <text x="473" y="179" text-anchor="middle" fill="#065F46" font-size="14" font-weight="700">WP04 · Suite E2E / Fixtures</text>
+          <text x="473" y="197" text-anchor="middle" fill="#3E4756" font-size="12">Agente C · Blocked by: WP01</text>
+
+          <path class="svg-draw" pathLength="100" d="M 618 64 L 758 106" stroke="#1543A8" stroke-width="2.2" fill="none" marker-end="url(#dag-arr)"/>
+          <path class="svg-draw" pathLength="100" d="M 618 122 L 758 122" stroke="#1543A8" stroke-width="2.2" fill="none" marker-end="url(#dag-arr)"/>
+          <path class="svg-draw" pathLength="100" d="M 618 180 L 758 138" stroke="#1543A8" stroke-width="2.2" fill="none" marker-end="url(#dag-arr)"/>
+
+          <rect x="764" y="84" width="216" height="76" rx="10" fill="#FEF3DC" stroke="#92400E" stroke-width="2"/>
+          <text x="872" y="114" text-anchor="middle" fill="#78350F" font-size="16" font-weight="700">WP05 · Integración</text>
+          <text x="872" y="138" text-anchor="middle" fill="#3E4756" font-size="13">Review 2 Ejes + Merge</text>
+        </svg>
+      </div>
+      <div class="diagram-notes">
+        <div class="note-col"><h3 class="c-blue">Aristas <code>Blocked by</code></h3><p>Definen el orden real: qué contrato o migración debe existir antes de liberar dependientes.</p></div>
+        <div class="note-col"><h3 class="c-green"><em>Ready Frontier</em></h3><p>Todos los nodos sin bloqueadores pendientes corren en paralelo en <code>.worktrees/</code>.</p></div>
+        <div class="note-col"><h3 class="c-amber">Acíclico = Sin Deadlocks</h3><p>Si dos tareas se bloquean entre sí, falta extraer un contrato común en un nodo previo.</p></div>
+      </div>
+    
+</div>
+<div id="smart-zone" class="step" data-x="3360" data-y="1040" data-z="-150" data-scale="0.92">
+<span class="step-pin" aria-hidden="true">06</span>
+
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Context Engineering</span>
+        <span class="step-index">06 / 11</span>
+      </div>
+      <h2>La <em>Smart Zone</em> vs. <em>Dumb Zone</em></h2>
+      <div class="diagram-stage" style="padding:10px 14px; margin-bottom:10px;">
+        <svg viewBox="0 0 980 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="18" width="948" height="44" rx="8" fill="#ECE8DF"/>
+          <rect x="16" y="18" width="388" height="44" rx="8" fill="#065F46"/>
+          <rect x="404" y="18" width="220" height="44" fill="#B45309"/>
+          <rect x="624" y="18" width="340" height="44" rx="8" fill="#9E2A1C"/>
+          <text x="210" y="46" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">SMART ZONE (0–40% · &lt; ~125k)</text>
+          <text x="514" y="46" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">DERIVA (40–70%)</text>
+          <text x="794" y="46" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">DUMB ZONE (70%+)</text>
+          <text x="490" y="96" text-anchor="middle" fill="#3E4756" font-size="15">Un agente sin estado solo conoce lo que está en la conversación actual → usar /clear o /handoff entre tareas.</text>
+        </svg>
+      </div>
+      <div class="bridge-grid" style="margin-top:4px;">
+        <div class="bridge-col bridge-after">
+          <h3>En Smart Zone</h3>
+          <p>Alta precisión, obedece restricciones y respeta el glosario porque el contexto está curado y enfocado en una sola tarea.</p>
         </div>
-        <div class="card">
-          <h3><code>Charter</code> (<code>spec-kitty</code>)</h3>
-          <p>Gobernanza transversal del proyecto: estándares arquitectónicos, políticas de pruebas y criterios de calidad en <code>.kittify/</code>.</p>
+        <div class="bridge-mid">⇄</div>
+        <div class="bridge-col bridge-before">
+          <h3>Caída típica a Dumb Zone</h3>
+          <p>Pegar 600 líneas de logs + 3 archivos de reglas contradictorias → el agente ignora el logger del proyecto e inventa un <code>console.log</code> o endpoint inexistente.</p>
         </div>
-        <div class="card card-ok">
-          <h3><code>GLOSSARY.md</code> (Matt Pocock)</h3>
-          <p>Renombrado desde <code>CONTEXT.md</code> (v1.3) para cargar con precisión. Unifica el lenguaje ubicuo DDD y ahorra tokens.</p>
-        </div>
+      </div>
+      <div class="cite-line"><strong>Fuentes:</strong> Matt Pocock — <em>"Smart zone"</em> (AI Hero, ~125k–150k tokens) · Dex Horthy / HumanLayer (<em>Context-Efficient Backpressure</em>, ~40% / ~75k–100k tokens).</div>
+    
+</div>
+<div id="tres-capas-contexto" class="step" data-x="1680" data-y="1040" data-z="-220" data-scale="0.88">
+<span class="step-pin" aria-hidden="true">07</span>
+
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · Memoria del Repositorio</span>
+        <span class="step-index">07 / 11</span>
+      </div>
+      <h2>3 Capas de Contexto: <code>AGENTS.md</code>, <em>Charter</em> y <code>GLOSSARY.md</code></h2>
+      <div class="diagram-stage">
+        <svg viewBox="0 0 980 218" xmlns="http://www.w3.org/2000/svg">
+          <!-- Concentric / layered memory architecture -->
+          <rect x="20" y="18" width="940" height="182" rx="14" fill="#ECE8DF" stroke="#B45309" stroke-width="2" stroke-dasharray="7 5"/>
+          <text x="44" y="46" fill="#92400E" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">CARGA BAJO DEMANDA · SKILLS (.agents/skills/) &amp; SPECS (specs/)</text>
+          <rect x="44" y="64" width="286" height="114" rx="10" fill="#FFFFFF" stroke="#1543A8" stroke-width="2"/>
+          <text x="64" y="96" fill="#1543A8" font-family="Space Grotesk, sans-serif" font-size="19" font-weight="700">AGENTS.md (&lt; 80 líneas)</text>
+          <text x="64" y="124" fill="#3E4756" font-size="14">Siempre activo. Solo lo que no</text>
+          <text x="64" y="146" fill="#3E4756" font-size="14">se infiere: npm test, fronteras</text>
+          <text x="64" y="166" fill="#3E4756" font-size="14">y rutas intocables.</text>
+
+          <rect x="348" y="64" width="284" height="114" rx="10" fill="#FFFFFF" stroke="#3E4756" stroke-width="2"/>
+          <text x="368" y="96" fill="#11161D" font-family="Space Grotesk, sans-serif" font-size="19" font-weight="700">Charter (spec-kitty)</text>
+          <text x="368" y="124" fill="#3E4756" font-size="14">Gobernanza transversal en</text>
+          <text x="368" y="146" fill="#3E4756" font-size="14">.kittify/: estándares, políticas</text>
+          <text x="368" y="166" fill="#3E4756" font-size="14">de prueba y calidad.</text>
+
+          <rect x="650" y="64" width="286" height="114" rx="10" fill="#E6F4EF" stroke="#065F46" stroke-width="2"/>
+          <text x="670" y="96" fill="#065F46" font-family="Space Grotesk, sans-serif" font-size="19" font-weight="700">GLOSSARY.md (Pocock)</text>
+          <text x="670" y="124" fill="#3E4756" font-size="14">Renombrado desde CONTEXT.md</text>
+          <text x="670" y="146" fill="#3E4756" font-size="14">(v1.3). Unifica lenguaje ubicuo</text>
+          <text x="670" y="166" fill="#3E4756" font-size="14">DDD y ahorra tokens.</text>
+        </svg>
       </div>
       <pre># Ejemplo real de GLOSSARY.md:
 - ❌ "Cuando un WorkPackage vuelve de revisión porque falló algo..." (20 palabras)
 - ✅ "Al disparar ReopenTransition con ReopenReason..." (término canónico único)</pre>
     
 </div>
-<div id="matt-pocock-skills" class="step" data-x="4380" data-y="980" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="matt-pocock-skills" class="step is-split-surface" data-x="0" data-y="1040" data-z="-120" data-scale="0.94">
+<span class="step-pin" aria-hidden="true">08</span>
 
-      <div class="badge-row"><span class="badge badge-theory">Teoría · Matt Pocock</span></div>
-      <h2>Skills Modulares (<code>mattpocock/skills</code>) + <code>spec-kitty</code> + MCP</h2>
-      <div class="grid-2">
-        <div class="card card-accent">
-          <h3>User-invoked vs. Model-invoked</h3>
-          <ul>
-            <li><strong>User-invoked</strong> (<code>/grill-me</code>, <code>/to-spec</code>, <code>/retro</code>): tú decides cuándo orquestan un flujo. Nunca llaman a otra skill <em>user-invoked</em>.</li>
-            <li><strong>Model-invoked</strong> (<code>tdd</code>, <code>code-review</code>, <code>diagnosing-bugs</code>): disciplina reutilizable que el agente carga bajo demanda.</li>
-          </ul>
+      <div class="split-grid">
+        <div class="split-light">
+          <div class="eyebrow-row">
+            <span class="eyebrow eyebrow-theory">Teoría · Matt Pocock</span>
+            <span class="step-index">08 / 11</span>
+          </div>
+          <h2>Skills Modulares (<code>mattpocock/skills</code>) + <code>spec-kitty</code> + MCP</h2>
+          <div class="matrix-item is-blue" style="margin-top:16px;">
+            <h3>User-invoked</h3>
+            <p><code>/grill-me</code>, <code>/to-spec</code>, <code>/retro</code>: tú decides cuándo orquestan un flujo. Nunca llaman a otra skill <em>user-invoked</em>.</p>
+          </div>
+          <div class="matrix-item is-green" style="margin-top:18px;">
+            <h3>Model-invoked</h3>
+            <p><code>tdd</code>, <code>code-review</code>, <code>diagnosing-bugs</code>: disciplina reutilizable que el agente carga bajo demanda.</p>
+          </div>
         </div>
-        <div class="card card-ok">
-          <h3>Convivencia práctica</h3>
+        <div class="split-dark">
+          <span class="eyebrow">Convivencia práctica</span>
+          <h3>Cómo encajan las 3 piezas</h3>
           <ul>
-            <li><code>spec-kitty</code> gestiona misiones, carriles y <code>.worktrees/</code> en Git.</li>
-            <li>Las <strong>skills</strong> aportan rigor de ingeniería paso a paso.</li>
+            <li><strong><code>spec-kitty</code></strong> gestiona misiones, carriles y <code>.worktrees/</code> en Git.</li>
+            <li>Las <strong>skills</strong> aportan rigor de ingeniería paso a paso sin inflar <code>AGENTS.md</code>.</li>
             <li><strong>MCP</strong> conecta herramientas externas (GitHub, DB, docs, navegador) sin copiar/pegar manual.</li>
           </ul>
         </div>
       </div>
     
 </div>
-<div id="mcp-vs-api" class="step" data-x="0" data-y="1960" data-z="0" data-rotate-y="6" data-scale="1">
+<div id="mcp-vs-api" class="step" data-x="0" data-y="2080" data-z="-220" data-scale="0.88">
+<span class="step-pin" aria-hidden="true">09</span>
 
-      <div class="badge-row"><span class="badge badge-theory">Teoría · MCP vs. API Tradicional</span></div>
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-theory">Teoría · MCP vs. API Tradicional</span>
+        <span class="step-index">09 / 11</span>
+      </div>
       <h2>MCP vs. API: No compiten, se complementan (M×N → M+N)</h2>
-      <div class="diagram-box">
-        <svg viewBox="0 0 960 118" xmlns="http://www.w3.org/2000/svg">
+      <div class="diagram-stage" style="padding:10px 14px;">
+        <svg viewBox="0 0 1000 128" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <marker id="mcp-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            <marker id="mcp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1543A8"/>
             </marker>
           </defs>
-          <rect x="15" y="18" width="155" height="58" rx="10" fill="#0c4a6e" stroke="#38bdf8"/>
-          <text x="92" y="43" text-anchor="middle" fill="#e0f2fe" font-size="14" font-weight="700">Agente IA / Host</text>
-          <text x="92" y="63" text-anchor="middle" fill="#bae6fd" font-size="12">Intención en runtime</text>
-          <line x1="170" y1="47" x2="205" y2="47" stroke="#38bdf8" stroke-width="2" marker-end="url(#mcp-arr)"/>
+          <rect x="16" y="18" width="175" height="66" rx="10" fill="#E8EEF9" stroke="#1543A8" stroke-width="2"/>
+          <text x="103" y="46" text-anchor="middle" fill="#11161D" font-size="14" font-weight="700">Agente IA / Host</text>
+          <text x="103" y="67" text-anchor="middle" fill="#3E4756" font-size="12">Intención en runtime</text>
+          <line class="svg-draw" pathLength="100" x1="191" y1="51" x2="226" y2="51" stroke="#1543A8" stroke-width="2.2" marker-end="url(#mcp-a)"/>
 
-          <rect x="210" y="14" width="275" height="66" rx="10" fill="#064e3b" stroke="#10b981"/>
-          <text x="347" y="38" text-anchor="middle" fill="#d1fae5" font-size="14" font-weight="700">MCP Server (JSON-RPC 2.0)</text>
-          <text x="347" y="57" text-anchor="middle" fill="#a7f3d0" font-size="12">Tools · Resources · Prompts (tools/list)</text>
-          <line x1="485" y1="47" x2="520" y2="47" stroke="#38bdf8" stroke-width="2" marker-end="url(#mcp-arr)"/>
+          <rect x="230" y="14" width="278" height="74" rx="10" fill="#E6F4EF" stroke="#065F46" stroke-width="2"/>
+          <text x="369" y="44" text-anchor="middle" fill="#065F46" font-size="14" font-weight="700">MCP Server (JSON-RPC 2.0)</text>
+          <text x="369" y="66" text-anchor="middle" fill="#3E4756" font-size="12">Tools · Resources · Prompts (tools/list)</text>
+          <line class="svg-draw" pathLength="100" x1="508" y1="51" x2="543" y2="51" stroke="#1543A8" stroke-width="2.2" marker-end="url(#mcp-a)"/>
 
-          <rect x="525" y="18" width="195" height="58" rx="10" fill="#1e293b" stroke="#64748b"/>
-          <text x="622" y="43" text-anchor="middle" fill="#f1f5f9" font-size="14" font-weight="700">Lógica de Negocio</text>
-          <text x="622" y="63" text-anchor="middle" fill="#94a3b8" font-size="12">Auth · Retries · Validación</text>
-          <line x1="720" y1="47" x2="755" y2="47" stroke="#38bdf8" stroke-width="2" marker-end="url(#mcp-arr)"/>
+          <rect x="547" y="18" width="205" height="66" rx="10" fill="#FFFFFF" stroke="#3E4756" stroke-width="1.8"/>
+          <text x="649" y="46" text-anchor="middle" fill="#11161D" font-size="14" font-weight="700">Lógica de Negocio</text>
+          <text x="649" y="67" text-anchor="middle" fill="#3E4756" font-size="12">Auth · Retries · Validación</text>
+          <line class="svg-draw" pathLength="100" x1="752" y1="51" x2="787" y2="51" stroke="#1543A8" stroke-width="2.2" marker-end="url(#mcp-a)"/>
 
-          <rect x="760" y="18" width="185" height="58" rx="10" fill="#78350f" stroke="#f59e0b"/>
-          <text x="852" y="43" text-anchor="middle" fill="#fef3c7" font-size="14" font-weight="700">API REST / gRPC / DB</text>
-          <text x="852" y="63" text-anchor="middle" fill="#fde68a" font-size="12">Ejecución determinista</text>
+          <rect x="791" y="18" width="193" height="66" rx="10" fill="#FEF3DC" stroke="#92400E" stroke-width="2"/>
+          <text x="887" y="46" text-anchor="middle" fill="#78350F" font-size="14" font-weight="700">API REST / gRPC / DB</text>
+          <text x="887" y="67" text-anchor="middle" fill="#3E4756" font-size="12">Ejecución determinista</text>
 
-          <text x="480" y="106" text-anchor="middle" fill="#94a3b8" font-size="13">MCP no reemplaza APIs: las envuelve con descubrimiento en runtime (5 clientes × 10 servicios: 50 integraciones → 15).</text>
+          <text x="500" y="112" text-anchor="middle" fill="#525D6E" font-size="13">MCP no reemplaza APIs: las envuelve con descubrimiento en runtime (5 clientes × 10 servicios: 50 → 15 integraciones).</text>
         </svg>
       </div>
-      <table>
+      <table class="arch-table" style="margin-top:4px;">
         <thead><tr><th>Dimensión</th><th>API Tradicional (REST / GraphQL / gRPC)</th><th>Model Context Protocol (MCP)</th></tr></thead>
         <tbody>
-          <tr><td><strong>Consumidor y Decisión</strong></td><td>Código determinista (<em>design-time</em>: OpenAPI/docs)</td><td>Agente IA (<em>runtime</em>: <code>tools/list</code> + JSON Schema)</td></tr>
-          <tr><td><strong>Cuándo elegirla</strong></td><td>Webhooks, <em>bulk</em>/paginación, alto volumen, &lt; 5 integraciones</td><td>Selección dinámica de herramientas y portabilidad entre hosts</td></tr>
+          <tr><td><strong>Consumidor y Decisión</strong></td><td>Código determinista (<em>design-time</em>: OpenAPI/docs)</td><td class="col-accent">Agente IA (<em>runtime</em>: <code>tools/list</code> + JSON Schema)</td></tr>
+          <tr><td><strong>Cuándo elegirla</strong></td><td>Webhooks, <em>bulk</em>/paginación, alto volumen, &lt; 5 integraciones</td><td class="col-accent">Selección dinámica de herramientas y portabilidad entre hosts</td></tr>
         </tbody>
       </table>
-      <div class="grid-2">
-        <div class="card card-ok"><h3>Buenas prácticas</h3><p>Exponer <em>Tools</em> orientadas a <strong>resultados</strong> (ej. <code>replace_customer_order</code>), no wrappers 1:1 de endpoints. Usar patrón híbrido.</p></div>
-        <div class="card card-danger"><h3>Trampas: Token Bloat y Seguridad</h3><p>Cargar 40+ schemas en <code>tools/list</code> consume <strong>4×–32× más tokens</strong> (empuja a la <em>Dumb Zone</em>). Credenciales siempre fuera del contexto.</p></div>
+      <div class="diagram-notes cols-2">
+        <div class="note-col"><h3 class="c-green">Buenas prácticas</h3><p>Exponer <em>Tools</em> orientadas a <strong>resultados</strong> (ej. <code>replace_customer_order</code>), no wrappers 1:1 de endpoints. Patrón híbrido.</p></div>
+        <div class="note-col"><h3 class="c-red">Trampas: Token Bloat y Seguridad</h3><p>40+ schemas en <code>tools/list</code> consumen <strong>4×–32× más tokens</strong> (empuja a la <em>Dumb Zone</em>). Credenciales siempre fuera del contexto.</p></div>
       </div>
     
 </div>
-<div id="lab-1" class="step" data-x="1460" data-y="1960" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="lab-1" class="step" data-x="1680" data-y="2080" data-z="-280" data-scale="0.85">
+<span class="step-pin" aria-hidden="true">10</span>
 
-      <div class="badge-row"><span class="badge badge-lab">Práctica Hands-on</span></div>
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-lab">Práctica Hands-on</span>
+        <span class="step-index">10 / 11</span>
+      </div>
       <h2>Laboratorio 1: Context Engineering + Skill Agéntica vs. Matt Pocock</h2>
-      <ol>
-        <li><strong>Bootstrap aislado + Baseline (SIN contexto):</strong> corre <code>./scripts/bootstrap-lab.sh</code> y entra a <code>~/mindsoft-taskboard-lab</code> (repo aparte con su propio <code>.git</code> y sin spoilers). Ejecuta <code>npm test</code> y lanza el prompt <em>"Propón cómo agregar una regla de validación cuando una tarea cambia de estado"</em> antes de crear archivos.</li>
-        <li><strong>Crea <code>AGENTS.md</code> (&lt; 80 líneas) y <code>GLOSSARY.md</code>:</strong> reglas siempre activas (<code>npm test</code>, fronteras de dominio) + 5 términos canónicos (<code>WorkPackage</code>, <code>Lane</code>, <code>WipLimit</code>, <code>ReviewGate</code>, <code>ReopenReason</code>) y sinónimos prohibidos.</li>
-        <li><strong>Crea la skill de forma agéntica (<code>.agents/skills/grill-me-sdd/SKILL.md</code>):</strong> pide a tu agente (<code>agy</code> / <code>claude</code> / <code>codex</code> / <code>opencode</code>) que genere la skill (entrevista SDD <em>user-invoked</em>, usa <code>GLOSSARY.md</code>, prohibido codear antes de cerrar decisiones).</li>
-        <li><strong>Instala y contrasta con <code>mattpocock/skills</code>:</strong> ejecuta <code>npx skills@latest add mattpocock/skills</code> (ej. <code>grill-me</code>) y compara frontmatter, concisión, <em>decision frontier</em> con recomendación y ahorro en la <em>Smart Zone</em>.</li>
-        <li><strong>Comparativa en <code>/clear</code>:</strong> repite el mismo prompt del Paso 1 en sesión fresca invocando la skill y contrasta contra el Baseline.</li>
+      <ol class="lab-steps">
+        <li><div><strong>Bootstrap aislado + Baseline (SIN contexto):</strong> corre <code>./scripts/bootstrap-lab.sh</code> → <code>~/mindsoft-taskboard-lab</code> (repo aparte sin spoilers). Ejecuta <code>npm test</code> y lanza el prompt <em>"Propón cómo agregar una regla de validación cuando una tarea cambia de estado"</em>.</div></li>
+        <li><div><strong>Crea <code>AGENTS.md</code> (&lt; 80 líneas) y <code>GLOSSARY.md</code>:</strong> reglas siempre activas (<code>npm test</code>, fronteras de dominio) + 5 términos canónicos (<code>WorkPackage</code>, <code>Lane</code>, <code>WipLimit</code>, <code>ReviewGate</code>, <code>ReopenReason</code>) y sinónimos prohibidos.</div></li>
+        <li><div><strong>Crea la skill de forma agéntica (<code>.agents/skills/grill-me-sdd/SKILL.md</code>):</strong> pide a tu agente (<code>agy</code> / <code>claude</code> / <code>codex</code> / <code>opencode</code>) que genere la skill (entrevista SDD <em>user-invoked</em>, usa <code>GLOSSARY.md</code>, prohibido codear antes de cerrar decisiones).</div></li>
+        <li><div><strong>Instala y contrasta con <code>mattpocock/skills</code>:</strong> ejecuta <code>npx skills@latest add mattpocock/skills</code> (ej. <code>grill-me</code>) y compara frontmatter, concisión, <em>decision frontier</em> y ahorro en la <em>Smart Zone</em>.</div></li>
+        <li><div><strong>Comparativa en <code>/clear</code>:</strong> repite el prompt del Paso 1 en sesión fresca invocando la skill y contrasta contra el Baseline.</div></li>
       </ol>
     
 </div>
-<div id="qa-1" class="step" data-x="2920" data-y="1960" data-z="0" data-rotate-y="0" data-scale="1">
+<div id="qa-1" class="step is-quiet-surface" data-x="3360" data-y="2080" data-z="0" data-scale="1.0">
+<span class="step-pin" aria-hidden="true">11</span>
 
-      <div class="badge-row"><span class="badge badge-qa">Dudas y Preguntas</span></div>
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-qa">Dudas y Preguntas</span>
+        <span class="step-index">11 / 11</span>
+      </div>
       <h2>Discusión abierta — Clase 1</h2>
-      <ul>
-        <li>¿Qué conocimiento "tribal" en los proyectos de Mindsoft (p. ej. Drupal, APIs o deploys) obliga hoy a corregir al agente manualmente?</li>
+      <ol class="quiet-list">
+        <li>¿Qué conocimiento "tribal" en los proyectos de Mindsoft (Drupal, APIs o deploys) obliga hoy a corregir al agente manualmente?</li>
         <li>¿Sus archivos <code>AGENTS.md</code> o <em>Charter</em> actuales sufren de <em>instruction bloat</em>?</li>
         <li>¿Qué términos de negocio se nombran distinto entre clientes, specs y código?</li>
-      </ul>
+      </ol>
     
 </div>
-<div id="overview" class="step overview-step" data-x="2190" data-y="1020" data-scale="4.7"></div>
+<div id="overview" class="step overview-step" data-x="2520" data-y="1040" data-z="240" data-scale="5.9"></div>
   </div>
-  <div class="hud">
+  <nav class="hud" aria-label="Navegación de presentación">
     <a href="/">← Índice</a>
-    <span><strong>Clase 1</strong></span>
-    <span id="hud-counter">Slide 1 / 11</span>
-    <button id="hud-prev" type="button">← Ant</button>
-    <button id="hud-next" type="button">Sig →</button>
+    <span class="hud-sep"></span>
+    <span><strong>C1</strong></span>
+    <div class="hud-dots"><button type="button" class="hud-dot" data-target="portada" aria-label="Ir a diapositiva 1"></button><button type="button" class="hud-dot" data-target="diagnostico-inicial" aria-label="Ir a diapositiva 2"></button><button type="button" class="hud-dot" data-target="sdlc-antes-ahora" aria-label="Ir a diapositiva 3"></button><button type="button" class="hud-dot" data-target="sdd-niveles" aria-label="Ir a diapositiva 4"></button><button type="button" class="hud-dot" data-target="dag-paralelizacion" aria-label="Ir a diapositiva 5"></button><button type="button" class="hud-dot" data-target="smart-zone" aria-label="Ir a diapositiva 6"></button><button type="button" class="hud-dot" data-target="tres-capas-contexto" aria-label="Ir a diapositiva 7"></button><button type="button" class="hud-dot" data-target="matt-pocock-skills" aria-label="Ir a diapositiva 8"></button><button type="button" class="hud-dot" data-target="mcp-vs-api" aria-label="Ir a diapositiva 9"></button><button type="button" class="hud-dot" data-target="lab-1" aria-label="Ir a diapositiva 10"></button><button type="button" class="hud-dot" data-target="qa-1" aria-label="Ir a diapositiva 11"></button></div>
+    <span id="hud-counter" class="hud-counter">01 / 11</span>
+    <span class="hud-sep"></span>
+    <button id="hud-prev" type="button" aria-label="Anterior">←</button>
+    <button id="hud-next" type="button" aria-label="Siguiente">→</button>
     <button id="hud-overview" type="button">Mapa (O)</button>
-  </div>
+    <button id="hud-motion" type="button" aria-pressed="false">3D</button>
+  </nav>
   <script src="/shared/impress.js"></script>
   <script src="/shared/deck.js"></script>
 </body>

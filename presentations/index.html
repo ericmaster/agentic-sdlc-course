@@ -3,56 +3,121 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agentic Coding para el SDLC — Presentaciones (impress.js)</title>
+  <title>Agentic Coding para el SDLC — Presentaciones</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231543A8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='700' font-size='15' fill='%23fff'%3EAG%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/shared/curso.css">
   <style>
-    body { padding: 44px 24px; }
-    .container { max-width: 1080px; margin: 0 auto; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 26px; }
-    .deck-card {
-      display: block; text-decoration: none;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 18px;
-      padding: 24px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+    body { padding: 24px 28px 24px 28px; }
+    .index-wrap { max-width: 1180px; margin: 0 auto; }
+    .index-hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--ink-primary);
     }
-    .deck-card:hover { transform: translateY(-3px); border-color: #38bdf8; }
-    .deck-card h2 { font-size: 24px; margin-bottom: 10px; }
-    .deck-card p { font-size: 17px; margin: 0; }
+    .index-hero h1 { font-size: 42px; margin: 8px 0 8px 0; }
+    .index-hero p { font-size: 17px; color: var(--ink-secondary); max-width: 52ch; margin: 0; }
+    .index-hero img { width: 100%; max-height: 215px; object-fit: contain; }
+    .deck-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 24px;
+      margin-top: 20px;
+    }
+    .deck-row {
+      display: block;
+      text-decoration: none;
+      background: var(--surface-elevated);
+      border: 1px solid var(--rule-hairline);
+      border-top: 4px solid var(--accent-blueprint);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .deck-row.is-lab { border-top-color: var(--accent-gate); }
+    .deck-row.is-amber { border-top-color: #B45309; }
+    .deck-row:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-blueprint);
+      box-shadow: 0 16px 38px rgba(17, 22, 29, 0.1);
+    }
+    .deck-row h2 { font-size: 21px; margin: 6px 0 6px 0; color: var(--ink-primary); }
+    .deck-row p { font-size: 15px; color: var(--ink-secondary); line-height: 1.4; margin: 0; }
+    .deck-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-blueprint);
+    }
+    .deck-row.is-lab .deck-meta { color: var(--accent-gate); }
+    .deck-row.is-amber .deck-meta { color: var(--accent-amber); }
+    .deck-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule-hairline);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    @media (max-width: 860px) {
+      .index-hero, .deck-list { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="badge-row">
-      <span class="badge badge-meta">Mindsoft × Nimblersoft</span>
-      <span class="badge badge-theory">4 Clases</span>
-      <span class="badge badge-lab">impress.js</span>
-    </div>
-    <h1>Mejores Prácticas de Agentic Coding para el SDLC</h1>
-    <p>Presentaciones interactivas por clase. Cada sesión combina teoría con ejemplos concretos, práctica <em>hands-on</em> y espacio abierto para dudas y preguntas. Usa flechas <code>←</code> / <code>→</code> o <code>O</code> para vista general.</p>
+  <div class="index-wrap">
+    <section class="index-hero">
+      <div>
+        <div class="eyebrow-group">
+          <span class="eyebrow eyebrow-meta">Mindsoft × Nimblersoft</span>
+          <span class="eyebrow eyebrow-theory">4 Clases · Canvas 3D</span>
+        </div>
+        <h1>Mejores Prácticas de Agentic Coding para el SDLC</h1>
+        <p>Presentaciones interactivas con navegación espacial, diagramas progresivos y modo de movimiento reducido. Usa flechas <code>←</code> / <code>→</code> o <code>O</code> para abrir el mapa general.</p>
+      </div>
+      <div>
+        <img src="/shared/img/hero-course.png" alt="Ilustración editorial de planos modulares convergiendo en un sistema ordenado">
+      </div>
+    </section>
 
-    <div class="cards">
-      <a class="deck-card" href="/clase-1/">
-        <div class="badge-row"><span class="badge badge-theory">Clase 1</span></div>
+    <div class="deck-list">
+      <a class="deck-row" href="/clase-1/">
+        <div class="deck-meta"><span>Clase 01</span><span>Fundamentos →</span></div>
         <h2>SDLC Antes vs. Ahora, Context Engineering y Skills</h2>
-        <p>Diagnóstico inicial, evolución del SDLC tradicional al agéntico, 3 niveles de SDD, <code>spec-kitty</code>, Smart Zone, <code>AGENTS.md</code>, <code>GLOSSARY.md</code> y skills de Matt Pocock.</p>
+        <p>Diagnóstico inicial, evolución del SDLC, 3 niveles de SDD, DAG/ADG, Smart Zone, <code>AGENTS.md</code>, <code>GLOSSARY.md</code>, MCP vs. API y skills de Matt Pocock.</p>
       </a>
-      <a class="deck-card" href="/clase-2/">
-        <div class="badge-row"><span class="badge badge-theory">Clase 2</span></div>
+      <a class="deck-row is-lab" href="/clase-2/">
+        <div class="deck-meta"><span>Clase 02</span><span>Especificación →</span></div>
         <h2>Especificación, Grilling y Descomposición en Tasks</h2>
-        <p>4 modos de fallo, <code>/grill-me</code> y <code>/grill-with-docs</code> hacia <em>Specify &amp; Clarify</em>, ADRs, <em>vertical tracer bullets</em> y módulos profundos en <em>brownfield</em>.</p>
+        <p>Niveles SDD y <em>Testing Gap</em> (Bug0), 4 modos de fallo, <code>/grill-with-docs</code> → <code>/to-spec</code>, invariantes, <em>tracer bullets</em> y módulos profundos en <em>brownfield</em>.</p>
       </a>
-      <a class="deck-card" href="/clase-3/">
-        <div class="badge-row"><span class="badge badge-theory">Clase 3</span></div>
+      <a class="deck-row is-amber" href="/clase-3/">
+        <div class="deck-meta"><span>Clase 03</span><span>Ejecución →</span></div>
         <h2>Delegar, Verificar e Integrar</h2>
-        <p>Encargo de delegación, modelos por rol, capas de evaluación, ciclo de vida de skills (<code>VENDORED.md</code>), <code>WP03 / WP04</code> en <code>.worktrees/</code>, mutation manual e integración.</p>
+        <p>Flujo de delegación con supervisor bajo esquema, <em>loop engineering topologies</em>, capas de evaluación, <code>VENDORED.md</code>, <code>WP03 / WP04</code> en <code>.worktrees/</code> y mutation manual.</p>
       </a>
-      <a class="deck-card" href="/clase-4/">
-        <div class="badge-row"><span class="badge badge-theory">Clase 4</span></div>
+      <a class="deck-row" href="/clase-4/">
+        <div class="deck-meta"><span>Clase 04</span><span>Gobernanza →</span></div>
         <h2>Revisar, Proteger y Mejorar</h2>
-        <p>Dónde va cada regla, severidad, revisión en 2 ejes con contexto fresco, hooks y sus límites reales, <code>e2e</code> UI repetible y retrospectivas basadas en datos.</p>
+        <p>Mapa de reglas y hooks a nivel de <em>harness</em>, revisión en 2 ejes con contexto fresco, límites de hooks, <em>prompt injection</em>, <code>e2e</code>, grabadores deterministas y reflexión final.</p>
       </a>
+    </div>
+
+    <div class="deck-footer">
+      <span>Teclado: ← / → navegar · O mapa general · Botón 3D/Plano accesible</span>
+      <span>impress.js v2.0.0 · Contraste proyector AAA</span>
     </div>
   </div>
 </body>
